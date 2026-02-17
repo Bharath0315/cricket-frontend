@@ -51,6 +51,11 @@ function updateNavAuth() {
 }
 
 // Auto-update nav on page load
-document.addEventListener('DOMContentLoaded', updateNavAuth);
-
-console.log('Auth module loaded (no authentication required)');
+(function() {
+    if (typeof window !== 'undefined') {
+        document.addEventListener('DOMContentLoaded', updateNavAuth);
+        if (window.console) {
+            console.log('Auth module loaded (no authentication required)');
+        }
+    }
+})();

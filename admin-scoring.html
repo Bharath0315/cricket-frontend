@@ -1362,6 +1362,44 @@
                     </div>
                 </div>
 
+                <!-- Team Players Selection -->
+                <div style="margin-bottom: 24px; background: linear-gradient(135deg, rgba(16, 185, 129, 0.2) 0%, rgba(5, 150, 105, 0.1) 100%); border-radius: 16px; padding: 20px; border: 1px solid rgba(16, 185, 129, 0.4);">
+                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 16px;">
+                        <div style="width: 36px; height: 36px; background: linear-gradient(135deg, #10b981, #059669); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">👥</div>
+                        <label style="font-weight: 700; color: #34d399; font-size: 1.1rem;">Select from Team Players</label>
+                        <span style="background: rgba(16, 185, 129, 0.3); color: #6ee7b7; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; margin-left: auto;">QUICK SELECT</span>
+                    </div>
+                    
+                    <!-- Team 1 Players -->
+                    <div style="margin-bottom: 16px;">
+                        <label style="display: block; margin-bottom: 8px; font-size: 0.875rem; color: #ffffff; font-weight: 600;">
+                            <span id="cricketTeam1NameDisplay">Team 1</span> Players
+                        </label>
+                        <div id="cricketTeam1PlayersList" style="display: flex; flex-wrap: wrap; gap: 8px; max-height: 150px; overflow-y: auto; padding: 8px; background: rgba(0,0,0,0.3); border-radius: 8px;">
+                            <div style="text-align: center; color: rgba(255,255,255,0.5); font-size: 0.875rem; padding: 20px; width: 100%;">
+                                <i class="fas fa-spinner fa-spin"></i> Loading players...
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Team 2 Players -->
+                    <div>
+                        <label style="display: block; margin-bottom: 8px; font-size: 0.875rem; color: #ffffff; font-weight: 600;">
+                            <span id="cricketTeam2NameDisplay">Team 2</span> Players
+                        </label>
+                        <div id="cricketTeam2PlayersList" style="display: flex; flex-wrap: wrap; gap: 8px; max-height: 150px; overflow-y: auto; padding: 8px; background: rgba(0,0,0,0.3); border-radius: 8px;">
+                            <div style="text-align: center; color: rgba(255,255,255,0.5); font-size: 0.875rem; padding: 20px; width: 100%;">
+                                <i class="fas fa-spinner fa-spin"></i> Loading players...
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 12px; font-size: 0.8rem; color: rgba(255,255,255,0.6); text-align: center;">
+                        <i class="fas fa-lightbulb" style="color: #10b981; margin-right: 6px;"></i>
+                        Click on a player name to add them to the input field above
+                    </div>
+                </div>
+
                 <!-- Action Button -->
                 <div style="background: rgba(255,255,255,0.05); border-radius: 12px; padding: 16px; margin-bottom: 16px; border: 1px solid rgba(255,255,255,0.1);">
                     <p style="margin: 0 0 12px 0; font-size: 0.875rem; color: #ffffff; text-align: center;">
@@ -1702,10 +1740,14 @@
             setupSportSpecificUI();
             loadSportConfig();
             
-            // Pre-fetch team players for Kabaddi
+            // Pre-fetch team players for Kabaddi and Cricket
             if (matchState.sport === 'kabaddi') {
                 setTimeout(() => {
                     fetchTeamPlayers();
+                }, 500);
+            } else if (matchState.sport === 'cricket') {
+                setTimeout(() => {
+                    fetchCricketTeamPlayers();
                 }, 500);
             }
             
@@ -1979,6 +2021,168 @@
             document.querySelector(`input[name="nonStrikerHand"][value="${nonStrikerHand}"]`).checked = true;
             
             document.getElementById('bowlerType').value = cricketState.bowler.type;
+            
+            // Fetch and display team players
+            fetchCricketTeamPlayers();
+            
+            // Update team names in the display
+            document.getElementById('cricketTeam1NameDisplay').textContent = matchState.team1.name;
+            document.getElementById('cricketTeam2NameDisplay').textContent = matchState.team2.name;
+        }
+        
+        // Fetch team players for Cricket
+        async function fetchCricketTeamPlayers() {
+            try {
+                // Get team IDs from matchState
+                const team1Id = matchState.team1.id;
+                const team2Id = matchState.team2.id;
+                
+                console.log('Fetching cricket players for teams:', team1Id, team2Id);
+                
+                // Show loading state
+                document.getElementById('cricketTeam1PlayersList').innerHTML = '<div style="text-align: center; color: rgba(255,255,255,0.5); font-size: 0.875rem; padding: 20px; width: 100%;"><i class="fas fa-spinner fa-spin"></i> Loading players...</div>';
+                document.getElementById('cricketTeam2PlayersList').innerHTML = '<div style="text-align: center; color: rgba(255,255,255,0.5); font-size: 0.875rem; padding: 20px; width: 100%;"><i class="fas fa-spinner fa-spin"></i> Loading players...</div>';
+                
+                // Fetch Team 1 players
+                if (team1Id && cricketState.team1Players.length === 0) {
+                    try {
+                        const response1 = await fetch(`${API_BASE_URL}/api/players?team_id=${team1Id}`);
+                        if (response1.ok) {
+                            const data1 = await response1.json();
+                            if (data1.players && data1.players.length > 0) {
+                                cricketState.team1Players = data1.players.map(player => ({
+                                    name: player.name,
+                                    role: player.position || 'Batsman'
+                                }));
+                                console.log('Loaded Team 1 players:', cricketState.team1Players);
+                            } else {
+                                console.log('No players found for Team 1');
+                                cricketState.team1Players = [];
+                            }
+                        } else {
+                            console.error('Failed to fetch Team 1 players');
+                            cricketState.team1Players = [];
+                        }
+                    } catch (err) {
+                        console.error('Error fetching Team 1 players:', err);
+                        cricketState.team1Players = [];
+                    }
+                }
+                
+                // Fetch Team 2 players
+                if (team2Id && cricketState.team2Players.length === 0) {
+                    try {
+                        const response2 = await fetch(`${API_BASE_URL}/api/players?team_id=${team2Id}`);
+                        if (response2.ok) {
+                            const data2 = await response2.json();
+                            if (data2.players && data2.players.length > 0) {
+                                cricketState.team2Players = data2.players.map(player => ({
+                                    name: player.name,
+                                    role: player.position || 'Bowler'
+                                }));
+                                console.log('Loaded Team 2 players:', cricketState.team2Players);
+                            } else {
+                                console.log('No players found for Team 2');
+                                cricketState.team2Players = [];
+                            }
+                        } else {
+                            console.error('Failed to fetch Team 2 players');
+                            cricketState.team2Players = [];
+                        }
+                    } catch (err) {
+                        console.error('Error fetching Team 2 players:', err);
+                        cricketState.team2Players = [];
+                    }
+                }
+                
+                // Update the displays
+                updateCricketTeam1PlayerList();
+                updateCricketTeam2PlayerList();
+                
+            } catch (error) {
+                console.error('Error fetching cricket team players:', error);
+                document.getElementById('cricketTeam1PlayersList').innerHTML = '<div style="text-align: center; color: rgba(255,255,255,0.5); font-size: 0.875rem; padding: 20px; width: 100%;">Failed to load players. You can type player names manually.</div>';
+                document.getElementById('cricketTeam2PlayersList').innerHTML = '<div style="text-align: center; color: rgba(255,255,255,0.5); font-size: 0.875rem; padding: 20px; width: 100%;">Failed to load players. You can type player names manually.</div>';
+            }
+        }
+        
+        // Update Team 1 player list display
+        function updateCricketTeam1PlayerList() {
+            const container = document.getElementById('cricketTeam1PlayersList');
+            if (!container) return;
+            
+            if (cricketState.team1Players.length === 0) {
+                container.innerHTML = '<div style="text-align: center; color: rgba(255,255,255,0.5); font-size: 0.875rem; padding: 20px; width: 100%;">No registered players found for ' + matchState.team1.name + '</div>';
+                return;
+            }
+            
+            container.innerHTML = cricketState.team1Players.map((player, index) => `
+                <div onclick="selectCricketPlayer('${player.name.replace(/'/g, "\\'")}', 1)" 
+                     style="padding: 8px 12px; background: rgba(59, 130, 246, 0.2); border: 1px solid rgba(59, 130, 246, 0.4); border-radius: 8px; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 8px;"
+                     onmouseover="this.style.background='rgba(59, 130, 246, 0.4)'; this.style.transform='translateY(-2px)';"
+                     onmouseout="this.style.background='rgba(59, 130, 246, 0.2)'; this.style.transform='translateY(0)';">
+                    <span style="font-size: 1.1rem;">🏏</span>
+                    <div>
+                        <div style="font-weight: 600; color: #ffffff; font-size: 0.9rem;">${player.name}</div>
+                        <div style="font-size: 0.75rem; color: rgba(255,255,255,0.6);">${player.role}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // Update Team 2 player list display
+        function updateCricketTeam2PlayerList() {
+            const container = document.getElementById('cricketTeam2PlayersList');
+            if (!container) return;
+            
+            if (cricketState.team2Players.length === 0) {
+                container.innerHTML = '<div style="text-align: center; color: rgba(255,255,255,0.5); font-size: 0.875rem; padding: 20px; width: 100%;">No registered players found for ' + matchState.team2.name + '</div>';
+                return;
+            }
+            
+            container.innerHTML = cricketState.team2Players.map((player, index) => `
+                <div onclick="selectCricketPlayer('${player.name.replace(/'/g, "\\'")}', 2)" 
+                     style="padding: 8px 12px; background: rgba(239, 68, 68, 0.2); border: 1px solid rgba(239, 68, 68, 0.4); border-radius: 8px; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 8px;"
+                     onmouseover="this.style.background='rgba(239, 68, 68, 0.4)'; this.style.transform='translateY(-2px)';"
+                     onmouseout="this.style.background='rgba(239, 68, 68, 0.2)'; this.style.transform='translateY(0)';">
+                    <span style="font-size: 1.1rem;">🎯</span>
+                    <div>
+                        <div style="font-weight: 600; color: #ffffff; font-size: 0.9rem;">${player.name}</div>
+                        <div style="font-size: 0.75rem; color: rgba(255,255,255,0.6);">${player.role}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // Select a player from the list
+        function selectCricketPlayer(playerName, teamNum) {
+            // Determine which input field is currently focused or has a value
+            const strikerInput = document.getElementById('strikerInput');
+            const nonStrikerInput = document.getElementById('nonStrikerInput');
+            const bowlerInput = document.getElementById('bowlerInput');
+            
+            // Determine which team is currently batting
+            const battingTeam = cricketState.battingTeam;
+            
+            // If the player is from the batting team, add to striker or non-striker
+            if (teamNum === battingTeam) {
+                // If striker is empty or was the last focused, add there
+                if (!strikerInput.value || strikerInput === document.activeElement) {
+                    strikerInput.value = playerName;
+                    strikerInput.focus();
+                } else if (!nonStrikerInput.value || nonStrikerInput === document.activeElement) {
+                    nonStrikerInput.value = playerName;
+                    nonStrikerInput.focus();
+                } else {
+                    // Both are filled, replace striker
+                    strikerInput.value = playerName;
+                    strikerInput.focus();
+                }
+            } else {
+                // Player is from bowling team, add to bowler
+                bowlerInput.value = playerName;
+                bowlerInput.focus();
+            }
         }
         
         function closePlayerModal() {

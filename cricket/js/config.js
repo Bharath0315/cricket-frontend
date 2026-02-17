@@ -75,8 +75,10 @@ function getApiUrl(endpoint) {
 }
 
 // Log configuration on load
-if (typeof console !== 'undefined') {
-    console.log('[Config] API Base URL:', API_BASE_URL);
-    console.log('[Config] Environment: browser');
-    console.log('[Config] Version: 1.1.0');
-}
+(function() {
+    if (typeof window !== 'undefined' && window.console) {
+        console.log('[Config] API Base URL:', API_BASE_URL);
+        console.log('[Config] Environment: browser');
+        console.log('[Config] Version: 1.1.0');
+    }
+})();
