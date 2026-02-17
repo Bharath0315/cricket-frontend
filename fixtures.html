@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fixtures - Cricket League Hub</title>
+  <link rel="stylesheet" href="modern-style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    /* Fixtures Page Specific Styles */
+    .fixtures-hero {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: white;
+      padding: 5rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .fixtures-hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 80%;
+      height: 200%;
+      background: radial-gradient(ellipse, rgba(230, 57, 70, 0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .fixtures-hero h1 {
+      font-size: 2.75rem;
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .fixtures-hero p {
+      font-size: 1.2rem;
+      color: rgba(255, 255, 255, 0.8);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Section Headers */
+    .section-header-enhanced {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .section-title-enhanced {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-title-enhanced i {
+      color: var(--accent);
+    }
+
+    .section-subtitle {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    /* Enhanced Fixture Cards */
+    .fixtures-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+      gap: 24px;
+      margin-bottom: 4rem;
+    }
+
+    .fixture-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: var(--transition-base);
+      position: relative;
+    }
+
+    .fixture-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), #ff6b6b);
+      opacity: 0;
+      transition: var(--transition-base);
+    }
+
+    .fixture-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-xl);
+      border-color: var(--accent);
+    }
+
+    .fixture-card:hover::before {
+      opacity: 1;
+    }
+
+    .fixture-header {
+      background: linear-gradient(135deg, rgba(220, 38, 38, 0.08) 0%, rgba(220, 38, 38, 0.03) 100%);
+      padding: 1.5rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .fixture-datetime {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .fixture-date {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .fixture-date i {
+      color: var(--accent);
+    }
+
+    .fixture-venue {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .fixture-venue i {
+      color: var(--text-light);
+    }
+
+    .fixture-body {
+      padding: 1.75rem;
+    }
+
+    .fixture-teams {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .fixture-team {
+      text-align: center;
+      flex: 1;
+    }
+
+    .fixture-team-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .fixture-team-name {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .fixture-vs {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--accent);
+      background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+      padding: 8px 16px;
+      border-radius: var(--radius-full);
+      border: 1px solid #fecaca;
+    }
+
+    .fixture-footer {
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .fixture-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px;
+      background: var(--accent);
+      color: white;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      text-decoration: none;
+      transition: var(--transition-base);
+    }
+
+    .fixture-btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(230, 57, 70, 0.3);
+    }
+
+    /* Enhanced Results Table */
+    .results-container {
+      background: var(--card-bg);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    .results-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .results-table thead {
+      background: linear-gradient(135deg, var(--light-bg) 0%, var(--card-bg-alt) 100%);
+    }
+
+    .results-table th {
+      padding: 1.25rem 1.5rem;
+      text-align: left;
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-secondary);
+      border-bottom: 2px solid var(--border);
+    }
+
+    .results-table th:first-child {
+      border-top-left-radius: var(--radius-xl);
+    }
+
+    .results-table th:last-child {
+      border-top-right-radius: var(--radius-xl);
+    }
+
+    .results-table td {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border-light);
+      font-size: 0.95rem;
+      color: var(--text-primary);
+    }
+
+    .results-table tbody tr {
+      transition: var(--transition-fast);
+    }
+
+    .results-table tbody tr:hover {
+      background: var(--card-bg-alt);
+    }
+
+    .results-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .result-date {
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .result-date i {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .result-match {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .result-venue {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .result-venue i {
+      color: var(--text-light);
+    }
+
+    .result-winner {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+      color: var(--success-dark);
+      border-radius: var(--radius-full);
+      font-weight: 700;
+      font-size: 0.85rem;
+      border: 1px solid #86efac;
+    }
+
+    .result-winner i {
+      font-size: 0.75rem;
+    }
+
+    /* Match Stats Badges */
+    .match-stats {
+      display: flex;
+      gap: 12px;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .stat-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background: var(--light-bg);
+      border-radius: var(--radius-full);
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .stat-badge i {
+      color: var(--accent);
+    }
+
+    @media (max-width: 768px) {
+      .fixtures-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .fixtures-hero h1 {
+        font-size: 1.75rem;
+      }
+
+      .section-header-enhanced {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      .results-table {
+        font-size: 0.85rem;
+      }
+
+      .results-table th,
+      .results-table td {
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="index.html" class="logo">
+          <div class="logo-icon">🏏</div>
+          Cricket League Hub
+        </a>
+        <nav class="nav">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="teams.html" class="nav-link">Teams</a>
+          <a href="points.html" class="nav-link">Points Table</a>
+          <a href="fixtures.html" class="nav-link active">Fixtures</a>
+          <a href="register.html" class="nav-link">Register Team</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <section class="fixtures-hero">
+    <div class="container">
+      <h1>Match Fixtures & Schedule</h1>
+      <p>Upcoming matches and past results</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <!-- Upcoming Matches Section -->
+      <div class="section-header-enhanced">
+        <h2 class="section-title-enhanced">
+          <i class="far fa-calendar-alt"></i>
+          Upcoming Matches
+        </h2>
+        <span class="section-subtitle">Next 3 scheduled matches</span>
+      </div>
+
+      <div class="fixtures-grid">
+        <div class="fixture-card">
+          <div class="fixture-header">
+            <div class="fixture-datetime">
+              <div class="fixture-date">
+                <i class="far fa-calendar"></i>
+                <span>January 28, 2026 • 7:00 PM</span>
+              </div>
+              <div class="fixture-venue">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Bengaluru Cricket Ground</span>
+              </div>
+            </div>
+          </div>
+          <div class="fixture-body">
+            <div class="fixture-teams">
+              <div class="fixture-team">
+                <div class="fixture-team-label">Team A</div>
+                <div class="fixture-team-name">Phoenix Warriors</div>
+              </div>
+              <div class="fixture-vs">VS</div>
+              <div class="fixture-team">
+                <div class="fixture-team-label">Team B</div>
+                <div class="fixture-team-name">Thunder Strikers</div>
+              </div>
+            </div>
+            <div class="match-stats">
+              <div class="stat-badge">
+                <i class="fas fa-clock"></i>
+                20 Overs
+              </div>
+              <div class="stat-badge">
+                <i class="fas fa-cricket"></i>
+                T20 Format
+              </div>
+            </div>
+          </div>
+          <div class="fixture-footer">
+            <a href="#" class="fixture-btn">
+              <i class="far fa-eye"></i>
+              View Details
+            </a>
+          </div>
+        </div>
+
+        <div class="fixture-card">
+          <div class="fixture-header">
+            <div class="fixture-datetime">
+              <div class="fixture-date">
+                <i class="far fa-calendar"></i>
+                <span>January 29, 2026 • 6:30 PM</span>
+              </div>
+              <div class="fixture-venue">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Indiranagar Sports Complex</span>
+              </div>
+            </div>
+          </div>
+          <div class="fixture-body">
+            <div class="fixture-teams">
+              <div class="fixture-team">
+                <div class="fixture-team-label">Team A</div>
+                <div class="fixture-team-name">Green Dragons</div>
+              </div>
+              <div class="fixture-vs">VS</div>
+              <div class="fixture-team">
+                <div class="fixture-team-label">Team B</div>
+                <div class="fixture-team-name">Golden Tigers</div>
+              </div>
+            </div>
+            <div class="match-stats">
+              <div class="stat-badge">
+                <i class="fas fa-clock"></i>
+                20 Overs
+              </div>
+              <div class="stat-badge">
+                <i class="fas fa-cricket"></i>
+                T20 Format
+              </div>
+            </div>
+          </div>
+          <div class="fixture-footer">
+            <a href="#" class="fixture-btn">
+              <i class="far fa-eye"></i>
+              View Details
+            </a>
+          </div>
+        </div>
+
+        <div class="fixture-card">
+          <div class="fixture-header">
+            <div class="fixture-datetime">
+              <div class="fixture-date">
+                <i class="far fa-calendar"></i>
+                <span>January 30, 2026 • 7:00 PM</span>
+              </div>
+              <div class="fixture-venue">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Cubbon Park Grounds</span>
+              </div>
+            </div>
+          </div>
+          <div class="fixture-body">
+            <div class="fixture-teams">
+              <div class="fixture-team">
+                <div class="fixture-team-label">Team A</div>
+                <div class="fixture-team-name">Blue Sharks</div>
+              </div>
+              <div class="fixture-vs">VS</div>
+              <div class="fixture-team">
+                <div class="fixture-team-label">Team B</div>
+                <div class="fixture-team-name">Royal Challengers</div>
+              </div>
+            </div>
+            <div class="match-stats">
+              <div class="stat-badge">
+                <i class="fas fa-clock"></i>
+                20 Overs
+              </div>
+              <div class="stat-badge">
+                <i class="fas fa-cricket"></i>
+                T20 Format
+              </div>
+            </div>
+          </div>
+          <div class="fixture-footer">
+            <a href="#" class="fixture-btn">
+              <i class="far fa-eye"></i>
+              View Details
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Past Results Section -->
+      <div class="section-header-enhanced" style="margin-top: 3rem;">
+        <h2 class="section-title-enhanced">
+          <i class="fas fa-history"></i>
+          Past Results
+        </h2>
+        <span class="section-subtitle">Recent match outcomes</span>
+      </div>
+
+      <div class="results-container">
+        <table class="results-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Match</th>
+              <th>Venue</th>
+              <th>Result</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div class="result-date">
+                  <i class="far fa-calendar-check"></i>
+                  Dec 18, 2025
+                </div>
+              </td>
+              <td class="result-match">Phoenix Warriors vs Thunder Strikers</td>
+              <td>
+                <div class="result-venue">
+                  <i class="fas fa-map-marker-alt"></i>
+                  Bengaluru Cricket Ground
+                </div>
+              </td>
+              <td>
+                <span class="result-winner">
+                  <i class="fas fa-trophy"></i>
+                  Phoenix by 8 runs
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="result-date">
+                  <i class="far fa-calendar-check"></i>
+                  Dec 17, 2025
+                </div>
+              </td>
+              <td class="result-match">Golden Tigers vs Blue Sharks</td>
+              <td>
+                <div class="result-venue">
+                  <i class="fas fa-map-marker-alt"></i>
+                  Indiranagar Sports Complex
+                </div>
+              </td>
+              <td>
+                <span class="result-winner">
+                  <i class="fas fa-trophy"></i>
+                  Golden Tigers Won
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="result-date">
+                  <i class="far fa-calendar-check"></i>
+                  Dec 16, 2025
+                </div>
+              </td>
+              <td class="result-match">Green Dragons vs Royal Challengers</td>
+              <td>
+                <div class="result-venue">
+                  <i class="fas fa-map-marker-alt"></i>
+                  Cubbon Park Grounds
+                </div>
+              </td>
+              <td>
+                <span class="result-winner">
+                  <i class="fas fa-trophy"></i>
+                  Green Dragons by 2 runs
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="result-date">
+                  <i class="far fa-calendar-check"></i>
+                  Dec 15, 2025
+                </div>
+              </td>
+              <td class="result-match">Thunder Strikers vs Blue Sharks</td>
+              <td>
+                <div class="result-venue">
+                  <i class="fas fa-map-marker-alt"></i>
+                  Bengaluru Cricket Ground
+                </div>
+              </td>
+              <td>
+                <span class="result-winner">
+                  <i class="fas fa-trophy"></i>
+                  Thunder Strikers Won
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+        <p class="footer-copyright">© 2026 Cricket League Hub • Made with ❤️ in Bengaluru</p>
+        <div class="footer-social">
+          <a href="#" class="footer-social-link"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="footer-social-link"><i class="fab fa-facebook"></i></a>
+          <a href="#" class="footer-social-link"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="footer-social-link"><i class="fas fa-envelope"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="cricket/js/config.js?v=2"></script>
+  <script src="cricket/js/auth.js"></script>
+  <script src="cricket/js/script.js"></script>
+</body>
+
+</html>

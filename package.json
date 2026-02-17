@@ -2,32 +2,32 @@
   "name": "sports-arena-hub",
   "version": "1.0.0",
   "description": "Professional live scoring platform for Cricket, Kabaddi, and Volleyball",
-  "main": "frontend/server.js",
+  "main": "server.js",
   "private": true,
   "scripts": {
-    "start": "python backend/app.py",
-    "frontend": "node frontend/server.js",
-    "dev": "concurrently \"npm run start\" \"npm run frontend\"",
-    "build": "node frontend/build.js",
-    "init-db": "python backend/init_database.py",
-    "test": "python backend/test_integration.py"
+    "start": "node server.js",
+    "dev": "node server.js",
+    "build": "node build.js && npm run build:css",
+    "build:css": "cleancss -o style.min.css style.css",
+    "mock-api": "python backend/mock_api.py",
+    "appwrite-api": "python backend/appwrite_api.py",
+    "test": "echo \"Error: no test specified\" && exit 1"
   },
   "dependencies": {
     "appwrite": "^13.0.0",
     "compression": "^1.8.1",
     "cors": "^2.8.5",
     "dotenv": "^16.3.1",
-    "express": "^4.18.2",
-    "terser": "^5.46.0"
+    "express": "^4.18.2"
   },
   "devDependencies": {
-    "concurrently": "^8.2.2",
-    "nodemon": "^3.0.2"
+    "clean-css-cli": "^5.6.3",
+    "nodemon": "^3.0.2",
+    "terser": "^5.46.0"
   },
   "engines": {
     "node": ">=14.0.0",
-    "npm": ">=6.0.0",
-    "python": ">=3.8.0"
+    "npm": ">=6.0.0"
   },
   "keywords": [
     "sports",
@@ -36,17 +36,12 @@
     "volleyball",
     "live-scoring",
     "real-time",
-    "appwrite",
-    "tournament-management"
+    "appwrite"
   ],
   "author": "Sports Arena Hub Team",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/yourusername/sports-arena-hub"
-  },
-  "bugs": {
-    "url": "https://github.com/yourusername/sports-arena-hub/issues"
-  },
-  "homepage": "https://sportsarenahub.com"
+    "url": "TBD"
+  }
 }

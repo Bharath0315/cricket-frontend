@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Achievements - Sports Arena Hub</title>
+    <link rel="stylesheet" href="modern-style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        /* Achievements Page Specific Styles */
+        .achievements-hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .achievements-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 80%;
+            height: 200%;
+            background: radial-gradient(ellipse, rgba(230, 57, 70, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .achievements-hero h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.75rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .achievements-hero p {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.8);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Sport Tabs */
+        .sport-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 3rem;
+            padding: 10px;
+            background: var(--card-bg-alt);
+            border-radius: var(--radius-lg);
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .sport-tab {
+            padding: 14px 28px;
+            border: none;
+            background: transparent;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition-base);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sport-tab:hover {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .sport-tab.active {
+            background: var(--card-bg);
+            color: var(--accent);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Achievement Categories */
+        .achievement-category {
+            margin-bottom: 3rem;
+        }
+
+        .achievement-category-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .achievement-category-title i {
+            color: var(--accent);
+            font-size: 1.1rem;
+        }
+
+        /* Enhanced Achievement Cards */
+        .achievements-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .achievement-card-enhanced {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px 24px;
+            background: var(--card-bg);
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border);
+            transition: var(--transition-base);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .achievement-card-enhanced::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(180deg, var(--accent), #ff6b6b);
+            opacity: 0;
+            transition: var(--transition-base);
+        }
+
+        .achievement-card-enhanced:hover {
+            transform: translateX(8px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--accent);
+        }
+
+        .achievement-card-enhanced:hover::before {
+            opacity: 1;
+        }
+
+        .achievement-rank-enhanced {
+            width: 56px;
+            height: 56px;
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            flex-shrink: 0;
+            transition: var(--transition-base);
+        }
+
+        .rank-gold {
+            background: linear-gradient(135deg, #fef9c3 0%, #fbbf24 100%);
+            box-shadow: 0 4px 12px rgba(251, 191, 36, 0.3);
+        }
+
+        .rank-silver {
+            background: linear-gradient(135deg, #f3f4f6 0%, #d1d5db 100%);
+            box-shadow: 0 4px 12px rgba(209, 213, 219, 0.3);
+        }
+
+        .rank-bronze {
+            background: linear-gradient(135deg, #ffedd5 0%, #fed7aa 100%);
+            box-shadow: 0 4px 12px rgba(254, 215, 170, 0.3);
+        }
+
+        .rank-other {
+            background: var(--light-bg);
+            color: var(--text-muted);
+            font-size: 1.25rem;
+            font-weight: 800;
+        }
+
+        .achievement-info-enhanced {
+            flex: 1;
+        }
+
+        .achievement-name-enhanced {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .achievement-meta-enhanced {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .achievement-stat-enhanced {
+            text-align: right;
+            padding: 12px 20px;
+            background: var(--light-bg);
+            border-radius: var(--radius-lg);
+            min-width: 100px;
+        }
+
+        .achievement-value-enhanced {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--accent);
+            line-height: 1;
+        }
+
+        .achievement-label-enhanced {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 4px;
+        }
+
+        /* Sport-specific colors */
+        .cricket-section .achievement-category-title {
+            border-bottom-color: var(--sport-cricket);
+        }
+
+        .cricket-section .achievement-category-title i {
+            color: var(--sport-cricket);
+        }
+
+        .kabaddi-section .achievement-category-title {
+            border-bottom-color: var(--sport-kabaddi);
+        }
+
+        .kabaddi-section .achievement-category-title i {
+            color: var(--sport-kabaddi);
+        }
+
+        .volleyball-section .achievement-category-title {
+            border-bottom-color: var(--sport-volleyball);
+        }
+
+        .volleyball-section .achievement-category-title i {
+            color: var(--sport-volleyball);
+        }
+
+        /* Achievements Container */
+        .achievements-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* Recent Matches Section */
+        .recent-matches-section {
+            margin-top: 4rem;
+        }
+
+        .recent-matches-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .recent-match-card-mini {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            padding: 1.25rem;
+            transition: var(--transition-base);
+            cursor: pointer;
+        }
+
+        .recent-match-card-mini:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--accent);
+        }
+
+        .match-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .sport-badge {
+            padding: 4px 12px;
+            border-radius: var(--radius-full);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .sport-badge.cricket {
+            background: var(--sport-cricket-bg);
+            color: var(--sport-cricket);
+        }
+
+        .sport-badge.kabaddi {
+            background: var(--sport-kabaddi-bg);
+            color: var(--sport-kabaddi);
+        }
+
+        .sport-badge.volleyball {
+            background: var(--sport-volleyball-bg);
+            color: var(--sport-volleyball);
+        }
+
+        .match-status-badge {
+            padding: 4px 10px;
+            border-radius: var(--radius-full);
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+
+        .match-status-badge.live {
+            background: #fef2f2;
+            color: var(--accent);
+        }
+
+        .match-status-badge.completed {
+            background: #f0fdf4;
+            color: var(--success-dark);
+        }
+
+        .match-card-teams {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .match-card-score {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            background: var(--card-bg);
+            border-radius: var(--radius-xl);
+            border: 2px dashed var(--border);
+        }
+
+        .empty-state-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        .empty-state h4 {
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .empty-state p {
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 768px) {
+            .achievements-hero h1 {
+                font-size: 1.75rem;
+            }
+
+            .sport-tabs {
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+
+            .sport-tab {
+                padding: 10px 18px;
+                font-size: 0.9rem;
+            }
+
+            .achievement-card-enhanced {
+                flex-direction: column;
+                text-align: center;
+                gap: 16px;
+            }
+
+            .achievement-stat-enhanced {
+                text-align: center;
+                width: 100%;
+            }
+
+            .recent-matches-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container">
+            <div class="header-inner">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">🏆</div>
+                    Sports Arena Hub
+                </a>
+                <nav class="nav">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="register.html" class="nav-link">Register Team</a>
+                    <a href="live_score.html" class="nav-link">Live Matches</a>
+                    <a href="achievements.html" class="nav-link active">Achievements</a>
+                    <a href="admin.html" class="nav-link nav-cta">🎮 Host Match</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="achievements-hero">
+        <div class="container">
+            <h1>🏆 Achievements & Stats</h1>
+            <p>Top performers across all sports</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <!-- Sport Tabs -->
+            <div class="sport-tabs">
+                <button class="sport-tab active" onclick="showSport('cricket')">
+                    🏏 Cricket
+                </button>
+                <button class="sport-tab" onclick="showSport('kabaddi')">
+                    🤼 Kabaddi
+                </button>
+                <button class="sport-tab" onclick="showSport('volleyball')">
+                    🏐 Volleyball
+                </button>
+            </div>
+
+            <div class="achievements-container">
+                <!-- Cricket Achievements -->
+                <div id="cricketTab" class="tab-content active">
+                    <div class="cricket-section">
+                        <!-- Highest Scorer -->
+                        <div class="achievement-category">
+                            <h3 class="achievement-category-title">
+                                <i class="fas fa-trophy"></i>
+                                Highest Individual Score
+                            </h3>
+                            <div id="cricketHighestScore" class="achievements-list">
+                                <div class="achievement-card-enhanced">
+                                    <div class="achievement-rank-enhanced rank-gold">🥇</div>
+                                    <div class="achievement-info-enhanced">
+                                        <div class="achievement-name-enhanced">Loading...</div>
+                                        <div class="achievement-meta-enhanced">Fetching data from server</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Most Wickets -->
+                        <div class="achievement-category">
+                            <h3 class="achievement-category-title">
+                                <i class="fas fa-bowling-ball"></i>
+                                Most Wickets in a Match
+                            </h3>
+                            <div id="cricketMostWickets" class="achievements-list">
+                                <div class="achievement-card-enhanced">
+                                    <div class="achievement-rank-enhanced rank-gold">🥇</div>
+                                    <div class="achievement-info-enhanced">
+                                        <div class="achievement-name-enhanced">Loading...</div>
+                                        <div class="achievement-meta-enhanced">Fetching data from server</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Highest Team Score -->
+                        <div class="achievement-category">
+                            <h3 class="achievement-category-title">
+                                <i class="fas fa-users"></i>
+                                Highest Team Score
+                            </h3>
+                            <div id="cricketHighestTeam" class="achievements-list">
+                                <div class="achievement-card-enhanced">
+                                    <div class="achievement-rank-enhanced rank-gold">🥇</div>
+                                    <div class="achievement-info-enhanced">
+                                        <div class="achievement-name-enhanced">Loading...</div>
+                                        <div class="achievement-meta-enhanced">Fetching data from server</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kabaddi Achievements -->
+                <div id="kabaddiTab" class="tab-content">
+                    <div class="kabaddi-section">
+                        <!-- Highest Raid Points -->
+                        <div class="achievement-category">
+                            <h3 class="achievement-category-title">
+                                <i class="fas fa-running"></i>
+                                Highest Raid Points
+                            </h3>
+                            <div id="kabaddiHighestRaid" class="achievements-list">
+                                <div class="achievement-card-enhanced">
+                                    <div class="achievement-rank-enhanced rank-gold">🥇</div>
+                                    <div class="achievement-info-enhanced">
+                                        <div class="achievement-name-enhanced">Loading...</div>
+                                        <div class="achievement-meta-enhanced">Fetching data from server</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Most Tackles -->
+                        <div class="achievement-category">
+                            <h3 class="achievement-category-title">
+                                <i class="fas fa-hand-rock"></i>
+                                Most Tackles in a Match
+                            </h3>
+                            <div id="kabaddiMostTackles" class="achievements-list">
+                                <div class="achievement-card-enhanced">
+                                    <div class="achievement-rank-enhanced rank-gold">🥇</div>
+                                    <div class="achievement-info-enhanced">
+                                        <div class="achievement-name-enhanced">Loading...</div>
+                                        <div class="achievement-meta-enhanced">Fetching data from server</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Highest Team Score -->
+                        <div class="achievement-category">
+                            <h3 class="achievement-category-title">
+                                <i class="fas fa-users"></i>
+                                Highest Team Score
+                            </h3>
+                            <div id="kabaddiHighestTeam" class="achievements-list">
+                                <div class="achievement-card-enhanced">
+                                    <div class="achievement-rank-enhanced rank-gold">🥇</div>
+                                    <div class="achievement-info-enhanced">
+                                        <div class="achievement-name-enhanced">Loading...</div>
+                                        <div class="achievement-meta-enhanced">Fetching data from server</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Volleyball Achievements -->
+                <div id="volleyballTab" class="tab-content">
+                    <div class="volleyball-section">
+                        <!-- Best Rally Win Margin -->
+                        <div class="achievement-category">
+                            <h3 class="achievement-category-title">
+                                <i class="fas fa-volleyball-ball"></i>
+                                Best Rally Win Margin
+                            </h3>
+                            <div id="volleyballHighestMargin" class="achievements-list">
+                                <div class="achievement-card-enhanced">
+                                    <div class="achievement-rank-enhanced rank-gold">🥇</div>
+                                    <div class="achievement-info-enhanced">
+                                        <div class="achievement-name-enhanced">Loading...</div>
+                                        <div class="achievement-meta-enhanced">Fetching data from server</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Highest Point Total -->
+                        <div class="achievement-category">
+                            <h3 class="achievement-category-title">
+                                <i class="fas fa-trophy"></i>
+                                Highest Point Total
+                            </h3>
+                            <div id="volleyballMostPoints" class="achievements-list">
+                                <div class="achievement-card-enhanced">
+                                    <div class="achievement-rank-enhanced rank-gold">🥇</div>
+                                    <div class="achievement-info-enhanced">
+                                        <div class="achievement-name-enhanced">Loading...</div>
+                                        <div class="achievement-meta-enhanced">Fetching data from server</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Matches Section -->
+            <div class="recent-matches-section">
+                <div class="section-header" style="margin-bottom: 2rem;">
+                    <h2 class="section-title" style="font-size: 1.75rem;">
+                        <i class="fas fa-history" style="color: var(--accent); margin-right: 10px;"></i>
+                        Recent Matches
+                    </h2>
+                </div>
+                <div id="recentMatches" class="recent-matches-grid">
+                    <div class="loading-state" style="grid-column: 1 / -1; text-align: center; padding: 3rem;">
+                        <i class="fas fa-spinner fa-spin" style="font-size: 2rem; color: var(--accent);"></i>
+                        <p style="margin-top: 1rem; color: var(--text-muted);">Loading recent matches...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+                <p class="footer-copyright">© 2026 Sports Arena Hub • Made with ❤️ for Sports Lovers</p>
+                <div class="footer-social">
+                    <a href="#" class="footer-social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="footer-social-link"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="footer-social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="footer-social-link"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="cricket/js/config.js?v=2"></script>
+    <script src="cricket/js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof updateNavAuth === 'function') updateNavAuth();
+            loadAchievements();
+            loadRecentMatches();
+        });
+
+        function showSport(sport) {
+            document.querySelectorAll('.sport-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+
+            event.target.classList.add('active');
+            document.getElementById(`${sport}Tab`).classList.add('active');
+        }
+
+        async function loadAchievements() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/achievements`);
+
+                if (response.ok) {
+                    const data = await response.json();
+                    renderAchievements(data);
+                } else {
+                    showPlaceholderAchievements();
+                }
+            } catch (error) {
+                console.error('Error loading achievements:', error);
+                showPlaceholderAchievements();
+            }
+        }
+
+        function renderAchievements(data) {
+            // Render Cricket
+            if (data.cricket) {
+                renderAchievementList('cricketHighestScore', data.cricket.highest_scores || []);
+                renderAchievementList('cricketMostWickets', data.cricket.most_wickets || []);
+                renderAchievementList('cricketHighestTeam', data.cricket.highest_team || []);
+            }
+
+            // Render Kabaddi
+            if (data.kabaddi) {
+                renderAchievementList('kabaddiHighestRaid', data.kabaddi.highest_raids || []);
+                renderAchievementList('kabaddiMostTackles', data.kabaddi.most_tackles || []);
+                renderAchievementList('kabaddiHighestTeam', data.kabaddi.highest_team || []);
+            }
+
+            // Render Volleyball
+            if (data.volleyball) {
+                renderAchievementList('volleyballHighestMargin', data.volleyball.highest_margin || []);
+                renderAchievementList('volleyballMostPoints', data.volleyball.most_points || []);
+            }
+        }
+
+        function renderAchievementList(containerId, achievements) {
+            const container = document.getElementById(containerId);
+            const ranks = ['🥇', '🥈', '🥉'];
+            const rankClasses = ['rank-gold', 'rank-silver', 'rank-bronze'];
+
+            if (!achievements || achievements.length === 0) {
+                container.innerHTML = `
+          <div class="achievement-card-enhanced" style="opacity: 0.6;">
+            <div class="achievement-rank-enhanced rank-other">—</div>
+            <div class="achievement-info-enhanced">
+              <div class="achievement-name-enhanced">No data yet</div>
+              <div class="achievement-meta-enhanced">Play matches to earn achievements!</div>
+            </div>
+          </div>
+        `;
+                return;
+            }
+
+            container.innerHTML = achievements.slice(0, 3).map((a, i) => `
+        <div class="achievement-card-enhanced">
+          <div class="achievement-rank-enhanced ${rankClasses[i] || 'rank-other'}">${ranks[i] || (i + 1)}</div>
+          <div class="achievement-info-enhanced">
+            <div class="achievement-name-enhanced">${a.player || a.team || 'Unknown'}</div>
+            <div class="achievement-meta-enhanced">vs ${a.opponent || 'N/A'} • ${a.match_date || ''}</div>
+          </div>
+          <div class="achievement-stat-enhanced">
+            <div class="achievement-value-enhanced">${a.value || 0}</div>
+            <div class="achievement-label-enhanced">${a.label || 'points'}</div>
+          </div>
+        </div>
+      `).join('');
+        }
+
+        function showPlaceholderAchievements() {
+            const placeholder = `
+        <div class="achievement-card-enhanced" style="opacity: 0.6;">
+          <div class="achievement-rank-enhanced rank-other">—</div>
+          <div class="achievement-info-enhanced">
+            <div class="achievement-name-enhanced">No data yet</div>
+            <div class="achievement-meta-enhanced">Play matches to earn achievements!</div>
+          </div>
+        </div>
+      `;
+
+            document.getElementById('cricketHighestScore').innerHTML = placeholder;
+            document.getElementById('cricketMostWickets').innerHTML = placeholder;
+            document.getElementById('cricketHighestTeam').innerHTML = placeholder;
+            document.getElementById('kabaddiHighestRaid').innerHTML = placeholder;
+            document.getElementById('kabaddiMostTackles').innerHTML = placeholder;
+            document.getElementById('kabaddiHighestTeam').innerHTML = placeholder;
+            document.getElementById('volleyballHighestMargin').innerHTML = placeholder;
+            document.getElementById('volleyballMostPoints').innerHTML = placeholder;
+        }
+
+        async function loadRecentMatches() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/matches?limit=6`);
+
+                if (response.ok) {
+                    const matches = await response.json();
+                    renderRecentMatches(matches);
+                } else {
+                    showNoRecentMatches();
+                }
+            } catch (error) {
+                console.error('Error loading matches:', error);
+                showNoRecentMatches();
+            }
+        }
+
+        function renderRecentMatches(matches) {
+            const container = document.getElementById('recentMatches');
+
+            if (!matches || matches.length === 0) {
+                showNoRecentMatches();
+                return;
+            }
+
+            container.innerHTML = matches.map(match => `
+        <div class="recent-match-card-mini ${match.status}" onclick="window.location.href='match-details.html?id=${match.id}'">
+          <div class="match-card-header">
+            <span class="sport-badge ${match.sport}">${capitalize(match.sport)}</span>
+            <span class="match-status-badge ${match.status}">${match.status === 'live' ? '● LIVE' : '✓ Completed'}</span>
+          </div>
+          <div class="match-card-teams">${match.team1_name || match.team1} vs ${match.team2_name || match.team2}</div>
+          <div class="match-card-score">${formatScore(match)}</div>
+        </div>
+      `).join('');
+        }
+
+        function formatScore(match) {
+            // Use score_summary from API if available
+            if (match.score_summary) {
+                return match.score_summary;
+            }
+            if (match.result) {
+                return match.result;
+            }
+            if (match.status === 'UPCOMING') {
+                return 'Upcoming';
+            }
+            return 'N/A';
+        }
+
+        function capitalize(str) {
+            return str ? str.charAt(0).toUpperCase() + str.slice(1) : '';
+        }
+
+        function showNoRecentMatches() {
+            document.getElementById('recentMatches').innerHTML = `
+        <div class="empty-state" style="grid-column: 1 / -1;">
+          <div class="empty-state-icon">🏟️</div>
+          <h4>No Recent Matches</h4>
+          <p>Check back later for completed matches</p>
+        </div>
+      `;
+        }
+    </script>
+</body>
+
+</html>

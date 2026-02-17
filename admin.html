@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Host Match - Sports Arena Hub</title>
+    <link rel="stylesheet" href="modern-style.css?v=4" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Admin Page Custom Styles */
+        :root {
+            --accent-rgb: 230, 57, 70;
+        }
+
+        .admin-hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .admin-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 80%;
+            height: 200%;
+            background: radial-gradient(ellipse, rgba(230, 57, 70, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .admin-hero h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .admin-hero p {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.8);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Progress Steps */
+        .progress-container {
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            padding: 0 1rem;
+        }
+
+        .progress-bar {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .progress-bar::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--border);
+            z-index: 0;
+        }
+
+        .progress-line {
+            position: absolute;
+            top: 20px;
+            left: 0;
+            height: 4px;
+            background: var(--accent);
+            z-index: 1;
+            transition: width 0.5s ease;
+        }
+
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+        }
+
+        .step-circle {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--card-bg);
+            border: 3px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .step.active .step-circle {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: white;
+            box-shadow: 0 4px 15px rgba(230, 57, 70, 0.4);
+            transform: scale(1.1);
+        }
+
+        .step.completed .step-circle {
+            background: var(--success);
+            border-color: var(--success);
+            color: white;
+        }
+
+        .step-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            transition: color 0.3s ease;
+        }
+
+        .step.active .step-label {
+            color: var(--accent);
+        }
+
+        .step.completed .step-label {
+            color: var(--success);
+        }
+
+        /* Form Card */
+        .form-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border);
+            padding: 2.5rem;
+            box-shadow: var(--shadow-lg);
+            max-width: 700px;
+            margin: 0 auto;
+            animation: slideInUp 0.5s ease;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .form-header h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-header p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* Form Groups */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+        }
+
+        .form-group label i {
+            color: var(--accent);
+            width: 20px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            color: var(--text-primary);
+            background: var(--card-bg);
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(230, 57, 70, 0.1);
+        }
+
+        .form-group input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .form-hint {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+        }
+
+        /* Sport Cards */
+        .sport-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .sport-option {
+            background: var(--light-bg);
+            border: 2px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 2rem 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sport-option::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--accent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .sport-option:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--accent);
+        }
+
+        .sport-option.selected {
+            border-color: var(--accent);
+            background: linear-gradient(135deg, rgba(230, 57, 70, 0.05) 0%, rgba(230, 57, 70, 0.02) 100%);
+        }
+
+        .sport-option.selected::before {
+            opacity: 1;
+        }
+
+        .sport-option .check-mark {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 28px;
+            height: 28px;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+
+        .sport-option.selected .check-mark {
+            display: flex;
+            animation: scaleIn 0.3s ease;
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0); }
+            to { transform: scale(1); }
+        }
+
+        .sport-icon-lg {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .sport-option h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .sport-option p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Team Cards */
+        .team-selection-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .team-selection-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .team-column {
+            background: var(--light-bg);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+        }
+
+        .team-column-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .team-column-header i {
+            color: var(--accent);
+        }
+
+        .team-column-header h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 1rem;
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 0.5rem;
+        }
+
+        .team-card {
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 1.25rem 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .team-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .team-card.selected {
+            border-color: var(--accent);
+            background: linear-gradient(135deg, rgba(230, 57, 70, 0.05) 0%, rgba(230, 57, 70, 0.02) 100%);
+        }
+
+        .team-card.selected::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: var(--accent);
+            border-radius: var(--radius-md);
+            z-index: -1;
+            opacity: 0.1;
+        }
+
+        .team-card .team-emoji {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .team-card h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 0 0 0.25rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .team-card .captain-name {
+            font-size: 0.8rem;
+            color: var(--accent);
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+        }
+
+        .team-card .player-count {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* VS Divider */
+        .vs-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+
+        .vs-badge {
+            background: var(--accent);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 15px rgba(230, 57, 70, 0.3);
+        }
+
+        /* Selected Teams Summary */
+        .match-preview {
+            background: linear-gradient(135deg, var(--light-bg) 0%, var(--card-bg) 100%);
+            border: 2px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        .preview-team {
+            text-align: center;
+            flex: 1;
+        }
+
+        .preview-team .emoji {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .preview-team .name {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--text-primary);
+        }
+
+        .preview-vs {
+            font-weight: 800;
+            color: var(--accent);
+            font-size: 1.5rem;
+        }
+
+        /* Radio Group */
+        .radio-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .radio-option {
+            flex: 1;
+            min-width: 140px;
+        }
+
+        .radio-option input[type="radio"] {
+            display: none;
+        }
+
+        .radio-option label {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 1.25rem;
+            background: var(--light-bg);
+            border: 2px solid var(--border);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .radio-option label:hover {
+            border-color: var(--accent);
+        }
+
+        .radio-option input[type="radio"]:checked + label {
+            border-color: var(--accent);
+            background: rgba(230, 57, 70, 0.05);
+        }
+
+        .radio-option label::before {
+            content: '';
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--border);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .radio-option input[type="radio"]:checked + label::before {
+            border-color: var(--accent);
+            background: var(--accent);
+            box-shadow: inset 0 0 0 4px white;
+        }
+
+        /* Buttons */
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn-group .btn {
+            flex: 1;
+        }
+
+        .btn-secondary {
+            background: var(--light-bg);
+            color: var(--text-secondary);
+            border: 2px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border-light);
+            border-color: var(--text-secondary);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            color: white;
+            border: none;
+            box-shadow: 0 4px 15px rgba(230, 57, 70, 0.3);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(230, 57, 70, 0.4);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--success) 0%, var(--success-dark) 100%);
+            color: white;
+            border: none;
+            box-shadow: 0 4px 15px rgba(45, 212, 191, 0.3);
+        }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(45, 212, 191, 0.4);
+        }
+
+        /* Info Banner */
+        .info-banner {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(59, 130, 246, 0.05) 100%);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: var(--radius-md);
+            padding: 1rem 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .info-banner i {
+            color: #3b82f6;
+            font-size: 1.1rem;
+        }
+
+        .info-banner span {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: var(--text-muted);
+        }
+
+        .empty-state .emoji {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        .empty-state p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Loading State */
+        .loading-state {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+        }
+
+        .loading-state i {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Sport Badge */
+        .sport-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--light-bg);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .sport-badge .icon {
+            font-size: 1.2rem;
+        }
+
+        /* Hidden */
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <div class="header-inner">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">🏆</div>
+                    Sports Arena Hub
+                </a>
+                <nav class="nav">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="register.html" class="nav-link">Register Team</a>
+                    <a href="live_score.html" class="nav-link">Live Matches</a>
+                    <a href="achievements.html" class="nav-link">Achievements</a>
+                    <a href="admin.html" class="nav-link nav-cta active">🎮 Host Match</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="admin-hero">
+        <div class="container">
+            <h1>🎮 Host a Match</h1>
+            <p>Set up a live match and start scoring in minutes</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            
+            <!-- Progress Bar -->
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-line" id="progressLine" style="width: 0%;"></div>
+                    <div class="step active" id="step-indicator-1">
+                        <div class="step-circle">1</div>
+                        <div class="step-label">Details</div>
+                    </div>
+                    <div class="step" id="step-indicator-2">
+                        <div class="step-circle">2</div>
+                        <div class="step-label">Sport</div>
+                    </div>
+                    <div class="step" id="step-indicator-3">
+                        <div class="step-circle">3</div>
+                        <div class="step-label">Teams</div>
+                    </div>
+                    <div class="step" id="step-indicator-4">
+                        <div class="step-circle">4</div>
+                        <div class="step-label">Settings</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 1: Admin Details -->
+            <div class="form-card" id="step1">
+                <div class="form-header">
+                    <h2>Match Official Details</h2>
+                    <p>Enter match administration information</p>
+                </div>
+
+                <div class="info-banner">
+                    <i class="fas fa-info-circle"></i>
+                    <span>All fields are optional. You can proceed with default values.</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="adminName">
+                        <i class="fas fa-user-tie"></i>
+                        Host / Admin Name
+                    </label>
+                    <input type="text" id="adminName" placeholder="Enter your name">
+                </div>
+
+                <div class="form-group">
+                    <label for="umpire1">
+                        <i class="fas fa-flag"></i>
+                        Umpire 1
+                    </label>
+                    <input type="text" id="umpire1" placeholder="First umpire name">
+                </div>
+
+                <div class="form-group">
+                    <label for="umpire2">
+                        <i class="fas fa-flag"></i>
+                        Umpire 2
+                    </label>
+                    <input type="text" id="umpire2" placeholder="Second umpire name">
+                </div>
+
+                <button type="button" class="btn btn-primary" style="width: 100%;" onclick="proceedToStep2()">
+                    Continue <i class="fas fa-arrow-right" style="margin-left: 0.5rem;"></i>
+                </button>
+            </div>
+
+            <!-- Step 2: Sport Selection -->
+            <div class="form-card hidden" id="step2">
+                <div class="form-header">
+                    <h2>Choose Sport</h2>
+                    <p>Select the sport for this match</p>
+                </div>
+
+                <div class="sport-grid">
+                    <div class="sport-option" onclick="selectSport('cricket')" id="sport-cricket">
+                        <div class="check-mark"><i class="fas fa-check"></i></div>
+                        <span class="sport-icon-lg">🏏</span>
+                        <h3>Cricket</h3>
+                        <p>Overs-based scoring</p>
+                    </div>
+                    <div class="sport-option" onclick="selectSport('kabaddi')" id="sport-kabaddi">
+                        <div class="check-mark"><i class="fas fa-check"></i></div>
+                        <span class="sport-icon-lg">🤼</span>
+                        <h3>Kabaddi</h3>
+                        <p>Timer-based scoring</p>
+                    </div>
+                    <div class="sport-option" onclick="selectSport('volleyball')" id="sport-volleyball">
+                        <div class="check-mark"><i class="fas fa-check"></i></div>
+                        <span class="sport-icon-lg">🏐</span>
+                        <h3>Volleyball</h3>
+                        <p>Point-based scoring</p>
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button type="button" class="btn btn-secondary" onclick="showStep(1)">
+                        <i class="fas fa-arrow-left"></i> Back
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 3: Team Selection -->
+            <div class="form-card hidden" id="step3">
+                <div class="form-header">
+                    <h2>Select Teams</h2>
+                    <p>Choose the competing teams</p>
+                </div>
+
+                <div style="text-align: center; margin-bottom: 1.5rem;">
+                    <div class="sport-badge">
+                        <span class="icon" id="sportIconDisplay2">🏏</span>
+                        <span id="sportNameDisplay2">Cricket</span>
+                    </div>
+                </div>
+
+                <!-- Match Preview -->
+                <div class="match-preview" id="matchPreview">
+                    <div class="preview-team">
+                        <div class="emoji" id="team1Preview">🏆</div>
+                        <div class="name" id="team1PreviewName">Select Team 1</div>
+                    </div>
+                    <div class="preview-vs">VS</div>
+                    <div class="preview-team">
+                        <div class="emoji" id="team2Preview">🏆</div>
+                        <div class="name" id="team2PreviewName">Select Team 2</div>
+                    </div>
+                </div>
+
+                <!-- Team Selection Grid -->
+                <div class="team-selection-container">
+                    <div class="team-column">
+                        <div class="team-column-header">
+                            <i class="fas fa-home"></i>
+                            <h3>Team 1 (Home)</h3>
+                        </div>
+                        <div class="team-grid" id="team1Cards">
+                            <div class="loading-state">
+                                <i class="fas fa-spinner"></i>
+                                <p>Loading teams...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="team-column">
+                        <div class="team-column-header">
+                            <i class="fas fa-plane"></i>
+                            <h3>Team 2 (Away)</h3>
+                        </div>
+                        <div class="team-grid" id="team2Cards">
+                            <div class="loading-state">
+                                <i class="fas fa-spinner"></i>
+                                <p>Loading teams...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="btn-group" style="margin-top: 2rem;">
+                    <button type="button" class="btn btn-secondary" onclick="showStep(2)">
+                        <i class="fas fa-arrow-left"></i> Back
+                    </button>
+                    <button type="button" class="btn btn-primary" onclick="proceedToStep4()" id="continueToConfigBtn" disabled>
+                        Continue <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 4: Match Configuration -->
+            <div class="form-card hidden" id="step4">
+                <div class="form-header">
+                    <h2>Match Settings</h2>
+                    <p>Configure match parameters</p>
+                </div>
+
+                <!-- Final Teams Display -->
+                <div class="match-preview" style="margin-bottom: 2rem;">
+                    <div class="preview-team">
+                        <div class="emoji" id="finalTeam1Icon">🏆</div>
+                        <div class="name" id="finalTeam1Name">Team 1</div>
+                    </div>
+                    <div class="preview-vs">VS</div>
+                    <div class="preview-team">
+                        <div class="emoji" id="finalTeam2Icon">🏆</div>
+                        <div class="name" id="finalTeam2Name">Team 2</div>
+                    </div>
+                </div>
+
+                <!-- Cricket Config -->
+                <div id="cricketConfig" class="hidden">
+                    <div class="form-group">
+                        <label for="overs">
+                            <i class="fas fa-circle-notch"></i>
+                            Total Overs
+                        </label>
+                        <input type="number" id="overs" min="1" max="50" value="20">
+                        <p class="form-hint">Number of overs per innings (1-50)</p>
+                    </div>
+                </div>
+
+                <!-- Kabaddi Config -->
+                <div id="kabaddiConfig" class="hidden">
+                    <div class="form-group">
+                        <label for="duration">
+                            <i class="fas fa-clock"></i>
+                            Half Duration (minutes)
+                        </label>
+                        <input type="number" id="duration" min="5" max="40" value="20">
+                        <p class="form-hint">Duration per half (total match = 2 halves)</p>
+                    </div>
+                </div>
+
+                <!-- Volleyball Config -->
+                <div id="volleyballConfig" class="hidden">
+                    <div class="form-group">
+                        <label>
+                            <i class="fas fa-trophy"></i>
+                            Match Type
+                        </label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" name="volleyType" id="volleyTypeTtp" value="ttp" checked>
+                                <label for="volleyTypeTtp">Target Points</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="volleyType" id="volleyTypeMatch" value="match">
+                                <label for="volleyTypeMatch">Best of Sets</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="targetPoints">
+                            <i class="fas fa-bullseye"></i>
+                            Target Points
+                        </label>
+                        <input type="number" id="targetPoints" min="10" max="50" value="25">
+                        <p class="form-hint">Points needed to win a set (10-50)</p>
+                    </div>
+                </div>
+
+                <!-- Venue -->
+                <div class="form-group">
+                    <label for="venue">
+                        <i class="fas fa-map-marker-alt"></i>
+                        Venue
+                    </label>
+                    <input type="text" id="venue" placeholder="Enter match venue or location">
+                    <p class="form-hint">Optional - where the match will be played</p>
+                </div>
+
+                <div class="btn-group">
+                    <button type="button" class="btn btn-secondary" onclick="showStep(3)">
+                        <i class="fas fa-arrow-left"></i> Back
+                    </button>
+                    <button type="button" class="btn btn-success" onclick="startMatch()">
+                        <i class="fas fa-play"></i> Start Match
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+                <p class="footer-copyright">© 2026 Sports Arena Hub • Made with ❤️ for Sports Lovers</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="cricket/js/config.js?v=4"></script>
+    <script>
+        // State Management - KEEPING ALL ORIGINAL VARIABLES
+        let adminDetails = { name: '', umpire1: '', umpire2: '' };
+        let selectedSport = '';
+        let selectedTeam1 = null;
+        let selectedTeam2 = null;
+        let teamsData = [];
+
+        const sportIcons = { cricket: '🏏', kabaddi: '🤼', volleyball: '🏐' };
+        const sportNames = { cricket: 'Cricket', kabaddi: 'Kabaddi', volleyball: 'Volleyball' };
+
+        // Step Navigation - UPDATED WITH PROGRESS BAR
+        function showStep(stepNum) {
+            // Hide all steps
+            document.querySelectorAll('.form-card').forEach(card => card.classList.add('hidden'));
+            document.getElementById(`step${stepNum}`).classList.remove('hidden');
+            
+            // Update progress bar
+            updateProgressBar(stepNum);
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateProgressBar(currentStep) {
+            const totalSteps = 4;
+            const progress = ((currentStep - 1) / (totalSteps - 1)) * 100;
+            document.getElementById('progressLine').style.width = progress + '%';
+            
+            // Update step indicators
+            for (let i = 1; i <= totalSteps; i++) {
+                const stepIndicator = document.getElementById(`step-indicator-${i}`);
+                stepIndicator.classList.remove('active', 'completed');
+                
+                if (i < currentStep) {
+                    stepIndicator.classList.add('completed');
+                    stepIndicator.querySelector('.step-circle').innerHTML = '<i class="fas fa-check"></i>';
+                } else if (i === currentStep) {
+                    stepIndicator.classList.add('active');
+                    stepIndicator.querySelector('.step-circle').innerHTML = i;
+                } else {
+                    stepIndicator.querySelector('.step-circle').innerHTML = i;
+                }
+            }
+        }
+
+        // Step 1: Save Admin Details - ORIGINAL FUNCTION
+        function proceedToStep2() {
+            adminDetails.name = document.getElementById('adminName').value.trim() || 'Match Host';
+            adminDetails.umpire1 = document.getElementById('umpire1').value.trim();
+            adminDetails.umpire2 = document.getElementById('umpire2').value.trim();
+            showStep(2);
+        }
+
+        // Step 2: Select Sport - ORIGINAL FUNCTION (with updated selector)
+        function selectSport(sport) {
+            selectedSport = sport;
+
+            // Update visual selection
+            document.querySelectorAll('.sport-option').forEach(card => {
+                card.classList.remove('selected');
+            });
+            document.getElementById(`sport-${sport}`).classList.add('selected');
+
+            // Update displays
+            document.getElementById('sportIconDisplay2').textContent = sportIcons[sport];
+            document.getElementById('sportNameDisplay2').textContent = sportNames[sport];
+
+            // Reset team selections
+            selectedTeam1 = null;
+            selectedTeam2 = null;
+            updateMatchPreview();
+
+            // Load teams for this sport
+            loadTeams(sport);
+
+            // Delay for visual feedback before transitioning
+            setTimeout(() => showStep(3), 400);
+        }
+
+        // Step 3: Load and Select Teams - ORIGINAL FUNCTION (with updated render)
+        async function loadTeams(sport) {
+            const team1Container = document.getElementById('team1Cards');
+            const team2Container = document.getElementById('team2Cards');
+
+            team1Container.innerHTML = '<div class="loading-state"><i class="fas fa-spinner"></i><p>Loading teams...</p></div>';
+            team2Container.innerHTML = '<div class="loading-state"><i class="fas fa-spinner"></i><p>Loading teams...</p></div>';
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/teams?sport=${sport}`);
+
+                if (response.ok) {
+                    teamsData = await response.json();
+
+                    if (teamsData.length === 0) {
+                        const noTeamsMsg = `
+                            <div class="empty-state" style="grid-column: 1 / -1;">
+                                <div class="emoji">😕</div>
+                                <p>No ${sportNames[sport]} teams registered yet</p>
+                                <a href="register.html?sport=${sport}" class="btn btn-primary" style="margin-top: 1rem;">Register a Team</a>
+                            </div>
+                        `;
+                        team1Container.innerHTML = noTeamsMsg;
+                        team2Container.innerHTML = noTeamsMsg;
+                        return;
+                    }
+
+                    // Render team cards for both selections
+                    team1Container.innerHTML = renderTeamCards(teamsData, 1);
+                    team2Container.innerHTML = renderTeamCards(teamsData, 2);
+
+                } else {
+                    throw new Error('Failed to load teams');
+                }
+            } catch (error) {
+                console.error('Error loading teams:', error);
+                const errorMsg = '<div class="empty-state"><div class="emoji">⚠️</div><p>Error loading teams. Please check backend connection.</p></div>';
+                team1Container.innerHTML = errorMsg;
+                team2Container.innerHTML = errorMsg;
+            }
+        }
+
+        // UPDATED RENDER FUNCTION FOR NEW UI
+        function renderTeamCards(teams, forTeamSlot) {
+            return teams.map(team => {
+                const captain = team.captain || (team.players?.[0]?.name || 'TBA');
+                const playerCount = team.players?.length || 0;
+                const icon = team.symbol || sportIcons[selectedSport];
+                return `
+                    <div class="team-card" 
+                         onclick="selectTeam(${forTeamSlot}, '${team.id}', '${team.name.replace(/'/g, "\\'")}', '${icon}')"
+                         id="team${forTeamSlot}-card-${team.id}">
+                        <div class="team-emoji">${icon}</div>
+                        <h4>${team.name}</h4>
+                        <div class="captain-name">👑 ${captain}</div>
+                        <div class="player-count">${playerCount} Players</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ORIGINAL SELECT TEAM FUNCTION
+        function selectTeam(slot, teamId, teamName, teamIcon) {
+            // Prevent selecting same team for both slots
+            if (slot === 1 && selectedTeam2 && selectedTeam2.id === teamId) {
+                alert('This team is already selected as Team 2');
+                return;
+            }
+            if (slot === 2 && selectedTeam1 && selectedTeam1.id === teamId) {
+                alert('This team is already selected as Team 1');
+                return;
+            }
+
+            // Clear previous selection in this slot
+            document.querySelectorAll(`#team${slot}Cards .team-card`).forEach(card => {
+                card.classList.remove('selected');
+            });
+
+            // Select this card
+            const card = document.getElementById(`team${slot}-card-${teamId}`);
+            if (card) card.classList.add('selected');
+
+            // Update state
+            if (slot === 1) {
+                selectedTeam1 = { id: teamId, name: teamName, icon: teamIcon };
+            } else {
+                selectedTeam2 = { id: teamId, name: teamName, icon: teamIcon };
+            }
+
+            updateMatchPreview();
+        }
+
+        // NEW FUNCTION FOR UPDATED PREVIEW
+        function updateMatchPreview() {
+            const continueBtn = document.getElementById('continueToConfigBtn');
+
+            // Update preview
+            if (selectedTeam1) {
+                document.getElementById('team1Preview').textContent = selectedTeam1.icon;
+                document.getElementById('team1PreviewName').textContent = selectedTeam1.name;
+            } else {
+                document.getElementById('team1Preview').textContent = '🏆';
+                document.getElementById('team1PreviewName').textContent = 'Select Team 1';
+            }
+
+            if (selectedTeam2) {
+                document.getElementById('team2Preview').textContent = selectedTeam2.icon;
+                document.getElementById('team2PreviewName').textContent = selectedTeam2.name;
+            } else {
+                document.getElementById('team2Preview').textContent = '🏆';
+                document.getElementById('team2PreviewName').textContent = 'Select Team 2';
+            }
+
+            // Enable continue button only when both teams selected
+            continueBtn.disabled = !(selectedTeam1 && selectedTeam2);
+        }
+
+        // Step 4: Configuration - ORIGINAL FUNCTION (with updated IDs)
+        function proceedToStep4() {
+            if (!selectedTeam1 || !selectedTeam2) {
+                alert('Please select both teams');
+                return;
+            }
+
+            // Update final summary
+            document.getElementById('finalTeam1Icon').textContent = selectedTeam1.icon;
+            document.getElementById('finalTeam1Name').textContent = selectedTeam1.name;
+            document.getElementById('finalTeam2Icon').textContent = selectedTeam2.icon;
+            document.getElementById('finalTeam2Name').textContent = selectedTeam2.name;
+
+            // Show appropriate config
+            document.getElementById('cricketConfig').classList.add('hidden');
+            document.getElementById('kabaddiConfig').classList.add('hidden');
+            document.getElementById('volleyballConfig').classList.add('hidden');
+            document.getElementById(`${selectedSport}Config`).classList.remove('hidden');
+
+            showStep(4);
+        }
+
+        // Start Match - ORIGINAL FUNCTION (unchanged)
+        async function startMatch() {
+            const venue = document.getElementById('venue').value.trim() || 'Not specified';
+            const today = new Date();
+            const dateStr = today.toISOString().split('T')[0];
+            const timeStr = today.toTimeString().split(' ')[0].substring(0, 5);
+
+            let matchData = {
+                sport: selectedSport,
+                team1_id: selectedTeam1.id,
+                team2_id: selectedTeam2.id,
+                date: dateStr,
+                time: timeStr,
+                venue: venue
+            };
+
+            // Add sport-specific config
+            if (selectedSport === 'cricket') {
+                matchData.total_overs = parseInt(document.getElementById('overs').value);
+            } else if (selectedSport === 'kabaddi') {
+                matchData.half_duration = parseInt(document.getElementById('duration').value);
+            } else if (selectedSport === 'volleyball') {
+                const matchType = document.querySelector('input[name="volleyType"]:checked').value;
+                if (matchType === 'ttp') {
+                    matchData.ttp_points = parseInt(document.getElementById('targetPoints').value);
+                } else {
+                    matchData.total_sets = 3;
+                }
+            }
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/matches`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(matchData)
+                });
+
+                if (response.ok) {
+                    const result = await response.json();
+                    const match = result.match;
+
+                    // Store admin details for scoreboard
+                    localStorage.setItem('current_match_id', match.id);
+                    localStorage.setItem('current_match_sport', selectedSport);
+                    localStorage.setItem('match_admin', JSON.stringify(adminDetails));
+                    
+                    // Store team data
+                    localStorage.setItem('match_team1', JSON.stringify({
+                        id: selectedTeam1.id,
+                        name: selectedTeam1.name,
+                        icon: selectedTeam1.icon
+                    }));
+                    localStorage.setItem('match_team2', JSON.stringify({
+                        id: selectedTeam2.id,
+                        name: selectedTeam2.name,
+                        icon: selectedTeam2.icon
+                    }));
+                    
+                    // Store sport-specific settings for scoreboard
+                    if (selectedSport === 'kabaddi') {
+                        localStorage.setItem('kabaddi_half_duration', matchData.half_duration);
+                    } else if (selectedSport === 'cricket') {
+                        localStorage.setItem('cricket_total_overs', matchData.total_overs);
+                    } else if (selectedSport === 'volleyball') {
+                        localStorage.setItem('volleyball_ttp_points', matchData.ttp_points || 25);
+                        localStorage.setItem('volleyball_total_sets', matchData.total_sets || 3);
+                    }
+
+                    // Redirect to admin scoring page
+                    window.location.href = `admin-scoring.html?id=${match.id}&sport=${selectedSport}`;
+                } else {
+                    const error = await response.json();
+                    let errorMsg = error.error || 'Failed to create match';
+                    alert('Error: ' + errorMsg);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Network error. Please ensure backend is running at ' + API_BASE_URL);
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize progress bar
+            updateProgressBar(1);
+        });
+    </script>
+</body>
+</html>
