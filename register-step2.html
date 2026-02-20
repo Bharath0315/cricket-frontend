@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Step 2: Create Account - Register Team</title>
+  <link rel="stylesheet" href="modern-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    .step-info {
+      text-align: center;
+      margin-bottom: 2rem;
+      padding: 1rem;
+      background: linear-gradient(135deg, rgba(230, 57, 70, 0.1) 0%, rgba(230, 57, 70, 0.05) 100%);
+      border-radius: var(--radius-lg);
+      border: 2px solid var(--accent);
+    }
+    .step-number { font-size: 1.5rem; font-weight: 800; color: var(--accent); }
+    .step-title { font-size: 1.25rem; font-weight: 700; margin-top: 0.5rem; }
+    .progress-dots { display: flex; justify-content: center; gap: 0.5rem; margin-top: 1rem; }
+    .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--border); }
+    .dot.active { background: var(--accent); }
+    .btn-group { display: flex; gap: 1rem; margin-top: 2rem; }
+    .btn { flex: 1; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="index.html" class="logo"><div class="logo-icon">🏆</div>Sports Arena Hub</a>
+        <nav class="nav">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="register-step1.html" class="nav-link active">Register</a>
+          <a href="live_score.html" class="nav-link">Live</a>
+          <a href="admin.html" class="nav-link nav-cta">Host</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container" style="max-width: 600px;">
+      <div class="step-info">
+        <div class="step-number">STEP 2 OF 6</div>
+        <div class="step-title">Create Account</div>
+        <div class="progress-dots">
+          <div class="dot active"></div>
+          <div class="dot active"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+      </div>
+
+      <div class="form-card-enhanced">
+        <h2 class="form-title">Enter Your Details</h2>
+        <p class="form-subtitle">Create login credentials for your teams</p>
+
+        <div class="form-group-enhanced">
+          <label class="form-label-enhanced"><i class="fas fa-user"></i> Username *</label>
+          <input type="text" id="username" class="form-input-enhanced" placeholder="Choose a username">
+        </div>
+
+        <div class="form-group-enhanced">
+          <label class="form-label-enhanced"><i class="fas fa-key"></i> Password *</label>
+          <input type="password" id="password" class="form-input-enhanced" placeholder="Min 6 characters">
+        </div>
+
+        <div class="btn-group">
+          <a href="register-step1.html" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Back</a>
+          <button type="button" class="btn btn-primary" onclick="submitAccount()">Next <i class="fas fa-arrow-right"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="cricket/js/config.js?v=3"></script>
+  <script>
+    function submitAccount() {
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+
+      if (!username) {
+        alert('Please enter a username');
+        return;
+      }
+      if (!password || password.length < 6) {
+        alert('Password must be at least 6 characters');
+        return;
+      }
+
+      localStorage.setItem('reg_username', username);
+      localStorage.setItem('reg_password', password);
+      window.location.href = 'register-step3.html';
+    }
+  </script>
+</body>
+</html>

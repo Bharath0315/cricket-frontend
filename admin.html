@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,7 +10,8 @@
     <title>Host Match - Sports Arena Hub</title>
     <link rel="stylesheet" href="modern-style.css?v=4" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
     <style>
         /* Admin Page Custom Styles */
         :root {
@@ -157,6 +159,7 @@
                 opacity: 0;
                 transform: translateY(30px);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0);
@@ -297,8 +300,13 @@
         }
 
         @keyframes scaleIn {
-            from { transform: scale(0); }
-            to { transform: scale(1); }
+            from {
+                transform: scale(0);
+            }
+
+            to {
+                transform: scale(1);
+            }
         }
 
         .sport-icon-lg {
@@ -520,7 +528,7 @@
             border-color: var(--accent);
         }
 
-        .radio-option input[type="radio"]:checked + label {
+        .radio-option input[type="radio"]:checked+label {
             border-color: var(--accent);
             background: rgba(230, 57, 70, 0.05);
         }
@@ -534,7 +542,7 @@
             transition: all 0.3s ease;
         }
 
-        .radio-option input[type="radio"]:checked + label::before {
+        .radio-option input[type="radio"]:checked+label::before {
             border-color: var(--accent);
             background: var(--accent);
             box-shadow: inset 0 0 0 4px white;
@@ -645,8 +653,13 @@
         }
 
         @keyframes spin {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
         }
 
         /* Sport Badge */
@@ -671,6 +684,7 @@
         }
     </style>
 </head>
+
 <body>
 
     <header class="header">
@@ -682,7 +696,7 @@
                 </a>
                 <nav class="nav">
                     <a href="index.html" class="nav-link">Home</a>
-                    <a href="register.html" class="nav-link">Register Team</a>
+                    <a href="register-step1.html" class="nav-link">Register Team</a>
                     <a href="live_score.html" class="nav-link">Live Matches</a>
                     <a href="achievements.html" class="nav-link">Achievements</a>
                     <a href="admin.html" class="nav-link nav-cta active">🎮 Host Match</a>
@@ -700,69 +714,110 @@
 
     <section class="section">
         <div class="container">
-            
+
             <!-- Progress Bar -->
-            <div class="progress-container">
+            <div class="progress-container" id="progressBar" style="display: none;">
                 <div class="progress-bar">
                     <div class="progress-line" id="progressLine" style="width: 0%;"></div>
-                    <div class="step active" id="step-indicator-1">
+                    <div class="step" id="step-indicator-1">
                         <div class="step-circle">1</div>
-                        <div class="step-label">Details</div>
+                        <div class="step-label">Login</div>
                     </div>
                     <div class="step" id="step-indicator-2">
                         <div class="step-circle">2</div>
-                        <div class="step-label">Sport</div>
+                        <div class="step-label">Details</div>
                     </div>
                     <div class="step" id="step-indicator-3">
                         <div class="step-circle">3</div>
-                        <div class="step-label">Teams</div>
+                        <div class="step-label">Sport</div>
                     </div>
                     <div class="step" id="step-indicator-4">
                         <div class="step-circle">4</div>
-                        <div class="step-label">Settings</div>
+                        <div class="step-label">Teams</div>
                     </div>
                 </div>
             </div>
 
-            <!-- Step 1: Admin Details -->
+            <!-- Step 0: Login Required -->
+            <div class="form-card" id="loginStep">
+                <div class="form-header">
+                    <h2><i class="fas fa-lock" style="color: var(--accent);"></i> Login Required</h2>
+                    <p>Enter your credentials to host matches with your registered teams</p>
+                </div>
+
+                <div
+                    style="background: linear-gradient(135deg, rgba(230, 57, 70, 0.05) 0%, rgba(230, 57, 70, 0.02) 100%); border: 2px solid var(--border); border-radius: var(--radius-lg); padding: 1.5rem; margin-bottom: 1.5rem;">
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <label for="loginUsername">
+                            <i class="fas fa-user"></i>
+                            Username
+                        </label>
+                        <input type="text" id="loginUsername" placeholder="Enter your username" required>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label for="loginPassword">
+                            <i class="fas fa-key"></i>
+                            Password
+                        </label>
+                        <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                    </div>
+                </div>
+
+                <button type="button" class="btn btn-danger" style="width: 100%; margin-bottom: 1rem;"
+                    onclick="verifyLogin()">
+                    <i class="fas fa-sign-in-alt"></i> Verify & Show My Teams
+                </button>
+
+                <div style="text-align: center; padding: 1rem; border-top: 1px solid var(--border);">
+                    <p style="color: var(--text-muted); margin-bottom: 0.5rem;">Don't have an account?</p>
+                    <a href="register-step1.html" class="btn btn-secondary" style="display: inline-flex;">
+                        <i class="fas fa-plus"></i> Register a Team
+                    </a>
+                </div>
+
+                <div
+                    style="text-align: center; margin-top: 1rem; padding: 0.75rem; background: rgba(245, 158, 11, 0.1); border-radius: var(--radius-md);">
+                    <p style="color: var(--text-secondary); font-size: 0.85rem; margin: 0;">
+                        <i class="fas fa-info-circle" style="color: #f59e0b;"></i>
+                        Forgot password? <a href="register-step1.html" style="color: var(--accent);">Register again</a>
+                        with the same or different username
+                    </p>
+                </div>
+            </div>
+
+            <!-- Authenticated User Info Banner -->
+            <div class="form-card hidden" id="userInfoBanner"
+                style="margin-bottom: 1.5rem; padding: 1rem; background: linear-gradient(135deg, rgba(45, 212, 191, 0.1) 0%, rgba(45, 212, 191, 0.05) 100%); border-color: rgba(45, 212, 191, 0.3);">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <span style="font-weight: 700; color: var(--text-primary);">
+                            <i class="fas fa-user-check" style="color: var(--success);"></i>
+                            Welcome: <span id="loggedInUsername" style="color: var(--accent);"></span>
+                        </span>
+                        <span id="teamsCountDisplay"
+                            style="margin-left: 1rem; color: var(--text-secondary); font-size: 0.9rem;"></span>
+                    </div>
+                    <button type="button" class="btn btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.85rem;"
+                        onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 1: My Teams Overview -->
             <div class="form-card" id="step1">
                 <div class="form-header">
-                    <h2>Match Official Details</h2>
-                    <p>Enter match administration information</p>
+                    <h2>My Registered Teams</h2>
+                    <p>Select a sport to view your teams and create a match</p>
                 </div>
 
-                <div class="info-banner">
-                    <i class="fas fa-info-circle"></i>
-                    <span>All fields are optional. You can proceed with default values.</span>
+                <div id="myTeamsOverview">
+                    <div class="loading-state">
+                        <i class="fas fa-spinner"></i>
+                        <p>Loading your teams...</p>
+                    </div>
                 </div>
-
-                <div class="form-group">
-                    <label for="adminName">
-                        <i class="fas fa-user-tie"></i>
-                        Host / Admin Name
-                    </label>
-                    <input type="text" id="adminName" placeholder="Enter your name">
-                </div>
-
-                <div class="form-group">
-                    <label for="umpire1">
-                        <i class="fas fa-flag"></i>
-                        Umpire 1
-                    </label>
-                    <input type="text" id="umpire1" placeholder="First umpire name">
-                </div>
-
-                <div class="form-group">
-                    <label for="umpire2">
-                        <i class="fas fa-flag"></i>
-                        Umpire 2
-                    </label>
-                    <input type="text" id="umpire2" placeholder="Second umpire name">
-                </div>
-
-                <button type="button" class="btn btn-danger" style="width: 100%;" onclick="proceedToStep2()">
-                    Continue <i class="fas fa-arrow-right" style="margin-left: 0.5rem;"></i>
-                </button>
             </div>
 
             <!-- Step 2: Sport Selection -->
@@ -860,7 +915,8 @@
                     <button type="button" class="btn btn-secondary" onclick="showStep(2)">
                         <i class="fas fa-arrow-left"></i> Back
                     </button>
-                    <button type="button" class="btn btn-danger" onclick="proceedToStep4()" id="continueToConfigBtn" disabled>
+                    <button type="button" class="btn btn-danger" onclick="proceedToStep4()" id="continueToConfigBtn"
+                        disabled>
                         Continue <i class="fas fa-arrow-right"></i>
                     </button>
                 </div>
@@ -952,7 +1008,7 @@
                     <button type="button" class="btn btn-secondary" onclick="showStep(3)">
                         <i class="fas fa-arrow-left"></i> Back
                     </button>
-                    <button type="button" class="btn btn-success" onclick="startMatch()">
+                    <button type="button" id="startMatchBtn" class="btn btn-success" onclick="startMatch()">
                         <i class="fas fa-play"></i> Start Match
                     </button>
                 </div>
@@ -978,18 +1034,440 @@
         let selectedTeam2 = null;
         let teamsData = [];
 
+        // Authentication State
+        let currentUser = {
+            username: '',
+            isAuthenticated: false,
+            teams: []
+        };
+
         const sportIcons = { cricket: '🏏', kabaddi: '🤼', volleyball: '🏐' };
         const sportNames = { cricket: 'Cricket', kabaddi: 'Kabaddi', volleyball: 'Volleyball' };
+
+        // ============================================
+        // AUTHENTICATION FUNCTIONS
+        // ============================================
+
+        async function verifyLogin() {
+            const username = document.getElementById('loginUsername').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            const loginBtn = document.querySelector('#loginStep .btn-danger');
+
+            if (!username) {
+                alert('Please enter your username');
+                document.getElementById('loginUsername').focus();
+                return;
+            }
+
+            if (!password) {
+                alert('Please enter your password');
+                document.getElementById('loginPassword').focus();
+                return;
+            }
+
+            // Show loading state
+            loginBtn.disabled = true;
+            loginBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Verifying...';
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/teams/verify`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        username: username,
+                        password: password
+                    })
+                });
+
+                const result = await response.json();
+
+                if (response.ok && result.success) {
+                    // Login successful
+                    currentUser = {
+                        username: result.username,
+                        isAuthenticated: true,
+                        teams: result.teams
+                    };
+
+                    // Update UI
+                    document.getElementById('loginStep').classList.add('hidden');
+                    document.getElementById('userInfoBanner').classList.remove('hidden');
+                    document.getElementById('progressBar').style.display = 'block';
+                    document.getElementById('loggedInUsername').textContent = result.username;
+                    document.getElementById('teamsCountDisplay').textContent = `(${result.teams_count} team${result.teams_count !== 1 ? 's' : ''})`;
+
+                    // Store teams data globally
+                    teamsData = result.teams;
+
+                    // Show teams overview in Step 1
+                    displayMyTeamsOverview();
+                    showStep(1);
+
+                    console.log('✅ Login successful for:', result.username);
+                    console.log('Teams found:', result.teams_count);
+                } else {
+                    // Login failed
+                    alert(result.error || 'Invalid username or password. Please try again or register a new team.');
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+                alert('Connection error. Please check your internet connection and try again.');
+            } finally {
+                // Reset button
+                loginBtn.disabled = false;
+                loginBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Verify & Show My Teams';
+            }
+        }
+
+        function logout() {
+            // Clear authentication state
+            currentUser = {
+                username: '',
+                isAuthenticated: false,
+                teams: []
+            };
+            teamsData = [];
+
+            // Reset UI
+            document.getElementById('loginStep').classList.remove('hidden');
+            document.getElementById('userInfoBanner').classList.add('hidden');
+            document.getElementById('progressBar').style.display = 'none';
+            document.getElementById('loginUsername').value = '';
+            document.getElementById('loginPassword').value = '';
+
+            // Hide all form steps except login
+            document.getElementById('step1').classList.add('hidden');
+            document.getElementById('step2').classList.add('hidden');
+            document.getElementById('step3').classList.add('hidden');
+            document.getElementById('step4').classList.add('hidden');
+
+            // Reset selected teams
+            selectedTeam1 = null;
+            selectedTeam2 = null;
+            selectedSport = '';
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ============================================
+        // NEW TEAMS OVERVIEW FUNCTIONS
+        // ============================================
+
+        function displayMyTeamsOverview() {
+            const container = document.getElementById('myTeamsOverview');
+
+            if (!currentUser.teams || currentUser.teams.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="emoji">😕</div>
+                        <h3>No Teams Found</h3>
+                        <p>You haven't registered any teams yet.</p>
+                        <a href="register-step1.html" class="btn btn-primary" style="margin-top: 1rem;">
+                            <i class="fas fa-plus"></i> Register a Team
+                        </a>
+                    </div>
+                `;
+                return;
+            }
+
+            // Group teams by sport
+            const teamsBySport = {};
+            currentUser.teams.forEach(team => {
+                if (!teamsBySport[team.sport]) {
+                    teamsBySport[team.sport] = [];
+                }
+                teamsBySport[team.sport].push(team);
+            });
+
+            let html = '<div class="sports-overview">';
+
+            Object.keys(teamsBySport).forEach(sport => {
+                const teams = teamsBySport[sport];
+                const sportIcon = sportIcons[sport] || '🏆';
+                const teamCount = teams.length;
+
+                html += `
+                    <div class="sport-section" style="background: var(--light-bg); border-radius: var(--radius-lg); padding: 1.5rem; margin-bottom: 1.5rem; border: 2px solid var(--border);">
+                        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                            <span style="font-size: 2.5rem;">${sportIcon}</span>
+                            <div>
+                                <h3 style="margin: 0; color: var(--text-primary);">${sportNames[sport] || sport}</h3>
+                                <p style="margin: 0; color: var(--text-muted); font-size: 0.9rem;">${teamCount} team${teamCount !== 1 ? 's' : ''} registered</p>
+                            </div>
+                        </div>
+                        
+                        <div class="teams-list" style="margin-bottom: 1rem;">
+                            ${teams.map(team => {
+                    const playerCount = team.playerCount || team.players?.length || 0;
+                    const captain = team.players?.find(p => p.isCaptain)?.name || team.players?.[0]?.name || 'TBA';
+                    return `
+                                <div style="background: var(--card-bg); padding: 0.75rem 1rem; border-radius: var(--radius-md); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                                    <span style="font-size: 1.5rem;">${team.symbol || sportIcons[sport]}</span>
+                                    <div style="flex: 1;">
+                                        <div style="font-weight: 600; color: var(--text-primary);">${team.name}</div>
+                                        <div style="font-size: 0.85rem; color: var(--accent);">Owner: ${currentUser.username}</div>
+                                        <div style="font-size: 0.8rem; color: var(--text-muted);">👑 ${captain} • ${playerCount} players</div>
+                                    </div>
+                                </div>
+                                `;
+                }).join('')}
+                        </div>
+                        
+                        ${teamCount >= 2 ? `
+                            <button type="button" class="btn btn-danger" style="width: 100%;" onclick="selectSportForMatch('${sport}')">
+                                <i class="fas fa-play"></i> Create ${sportNames[sport]} Match
+                            </button>
+                        ` : `
+                            <div style="background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.3); border-radius: var(--radius-md); padding: 1rem; text-align: center;">
+                                <p style="margin: 0 0 0.5rem 0; color: var(--text-secondary);">
+                                    <i class="fas fa-info-circle" style="color: #f59e0b;"></i>
+                                    You need 2 teams to create a match
+                                </p>
+                                <button type="button" class="btn btn-secondary" style="width: 100%;" onclick="showAddSecondUserForm('${sport}')">
+                                    <i class="fas fa-user-plus"></i> Add Team from Another User
+                                </button>
+                            </div>
+                        `}
+                    </div>
+                `;
+            });
+
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        function selectSportForMatch(sport) {
+            selectedSport = sport;
+
+            // Filter teams for this sport
+            const sportTeams = currentUser.teams.filter(t => t.sport === sport);
+
+            if (sportTeams.length >= 2) {
+                // User has 2+ teams, proceed to team selection
+                loadTeams(sport);
+                showStep(3);
+            } else if (sportTeams.length === 1) {
+                // User has only 1 team, show add second user form
+                showAddSecondUserForm(sport);
+            }
+        }
+
+        let secondUser = null;
+
+        function showAddSecondUserForm(sport) {
+            selectedSport = sport;
+
+            // Create or show the second user form
+            let formHtml = `
+                <div class="form-card" id="secondUserForm" style="margin-top: 1.5rem;">
+                    <div class="form-header">
+                        <h3><i class="fas fa-user-plus" style="color: var(--accent);"></i> Add Second Team</h3>
+                        <p>Enter another user's credentials to add their ${sportNames[sport]} team</p>
+                    </div>
+                    
+                    <div style="background: linear-gradient(135deg, rgba(59, 130, 246, 0.05) 0%, rgba(59, 130, 246, 0.02) 100%); border: 2px solid var(--border); border-radius: var(--radius-lg); padding: 1.5rem; margin-bottom: 1rem;">
+                        <div class="form-group" style="margin-bottom: 1rem;">
+                            <label for="secondUserUsername">
+                                <i class="fas fa-user"></i> Username
+                            </label>
+                            <input type="text" id="secondUserUsername" placeholder="Enter second user's username">
+                        </div>
+                        
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="secondUserPassword">
+                                <i class="fas fa-key"></i> Password
+                            </label>
+                            <input type="password" id="secondUserPassword" placeholder="Enter second user's password">
+                        </div>
+                    </div>
+                    
+                    <button type="button" class="btn btn-primary" style="width: 100%;" onclick="verifySecondUser()">
+                        <i class="fas fa-check"></i> Verify & Show Their Teams
+                    </button>
+                    
+                    <button type="button" class="btn btn-secondary" style="width: 100%; margin-top: 0.5rem;" onclick="cancelAddSecondUser()">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                </div>
+            `;
+
+            // Insert after the sports overview
+            const overview = document.getElementById('myTeamsOverview');
+            const existingForm = document.getElementById('secondUserForm');
+            if (existingForm) {
+                existingForm.remove();
+            }
+            overview.insertAdjacentHTML('afterend', formHtml);
+
+            // Scroll to form
+            document.getElementById('secondUserForm').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        async function verifySecondUser() {
+            const username = document.getElementById('secondUserUsername').value.trim();
+            const password = document.getElementById('secondUserPassword').value;
+            const btn = document.querySelector('#secondUserForm .btn-primary');
+
+            if (!username || !password) {
+                alert('Please enter both username and password');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Verifying...';
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/teams/verify`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        username: username,
+                        password: password,
+                        sport: selectedSport
+                    })
+                });
+
+                const result = await response.json();
+
+                if (response.ok && result.success) {
+                    // Found teams for second user
+                    secondUser = {
+                        username: result.username,
+                        teams: result.teams
+                    };
+
+                    // Now show combined team selection
+                    showCombinedTeamSelection();
+                } else {
+                    alert(result.error || 'Invalid credentials or no teams found for this sport');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Connection error. Please try again.');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-check"></i> Verify & Show Their Teams';
+            }
+        }
+
+        function cancelAddSecondUser() {
+            const form = document.getElementById('secondUserForm');
+            if (form) {
+                form.remove();
+            }
+            secondUser = null;
+        }
+
+        function showCombinedTeamSelection() {
+            // Get User1's teams for selected sport
+            const user1Teams = currentUser.teams.filter(t => t.sport === selectedSport);
+            const user2Teams = secondUser ? secondUser.teams.filter(t => t.sport === selectedSport) : [];
+
+            // Update step 3 to show combined selection
+            document.getElementById('step3').classList.remove('hidden');
+            document.getElementById('step1').classList.add('hidden');
+            document.getElementById('secondUserForm')?.remove();
+
+            // Update sport display
+            document.getElementById('sportIconDisplay2').textContent = sportIcons[selectedSport];
+            document.getElementById('sportNameDisplay2').textContent = sportNames[selectedSport];
+
+            // Update match preview header
+            document.getElementById('matchPreview').innerHTML = `
+                <div class="preview-team">
+                    <div class="emoji" id="team1Preview">🏆</div>
+                    <div class="name" id="team1PreviewName">Select Team 1</div>
+                    <div style="font-size: 0.8rem; color: var(--accent);">Owner: ${currentUser.username}</div>
+                </div>
+                <div class="preview-vs">VS</div>
+                <div class="preview-team">
+                    <div class="emoji" id="team2Preview">🏆</div>
+                    <div class="name" id="team2PreviewName">Select Team 2</div>
+                    <div style="font-size: 0.8rem; color: var(--accent);">Owner: ${secondUser ? secondUser.username : currentUser.username}</div>
+                </div>
+            `;
+
+            // Render User1's teams in Team 1 column
+            const team1Container = document.getElementById('team1Cards');
+            team1Container.innerHTML = renderTeamCardsWithOwner(user1Teams, 1, currentUser.username);
+
+            // Render User2's teams (or User1's remaining teams) in Team 2 column
+            const team2Container = document.getElementById('team2Cards');
+            if (secondUser && user2Teams.length > 0) {
+                team2Container.innerHTML = renderTeamCardsWithOwner(user2Teams, 2, secondUser.username);
+            } else {
+                // If no second user, show User1's other teams
+                const otherTeams = user1Teams.filter(t => t.id !== (selectedTeam1?.id));
+                team2Container.innerHTML = renderTeamCardsWithOwner(otherTeams, 2, currentUser.username);
+            }
+
+            // Update step indicator
+            updateProgressBar(3);
+        }
+
+        function renderTeamCardsWithOwner(teams, forTeamSlot, ownerUsername) {
+            console.log(`Rendering ${teams.length} teams for slot ${forTeamSlot}, owner: ${ownerUsername}`);
+
+            if (teams.length === 0) {
+                return '<div class="empty-state"><div class="emoji">😕</div><p>No teams available</p></div>';
+            }
+
+            return teams.map(team => {
+                const captain = team.captain || (team.players?.[0]?.name || 'TBA');
+                const playerCount = team.playerCount !== undefined ? team.playerCount : (team.players?.length || 0);
+                const icon = team.symbol || sportIcons[selectedSport];
+                const teamId = team.id || team.$id;
+
+                // Build player list HTML
+                let playerListHtml = '';
+                if (team.players && team.players.length > 0) {
+                    playerListHtml = `
+                        <div class="player-list" style="margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--text-secondary);">
+                            <div style="font-weight: 600; margin-bottom: 0.25rem;"><i class="fas fa-users"></i> Players:</div>
+                            ${team.players.slice(0, 5).map((p, idx) => `
+                                <div style="display: flex; align-items: center; gap: 0.25rem; padding: 0.1rem 0;">
+                                    ${p.isCaptain ? '<i class="fas fa-star" style="color: gold;"></i>' : `<span style="width: 12px; display: inline-block;">${idx + 1}.</span>`}
+                                    <span>${p.name}</span>
+                                </div>
+                            `).join('')}
+                            ${team.players.length > 5 ? `<div style="font-style: italic;">... and ${team.players.length - 5} more</div>` : ''}
+                        </div>
+                    `;
+                }
+
+                if (!teamId) {
+                    console.error('Team missing id:', team);
+                    return '';
+                }
+
+                return `
+                    <div class="team-card" 
+                         onclick="selectTeam(${forTeamSlot}, '${teamId}', '${team.name.replace(/'/g, "\\'")}', '${icon}', '${ownerUsername}')"
+                         id="team${forTeamSlot}-card-${teamId}">
+                        <div class="team-emoji">${icon}</div>
+                        <h4>${team.name}</h4>
+                        <div class="captain-name">👑 ${captain}</div>
+                        <div class="player-count" data-team-id="${teamId}">${playerCount} Players</div>
+                        <div style="font-size: 0.75rem; color: var(--accent); margin-top: 0.25rem; font-weight: 600;">
+                            <i class="fas fa-user"></i> ${ownerUsername}
+                        </div>
+                        ${playerListHtml}
+                    </div>
+                `;
+            }).join('');
+        }
 
         // Step Navigation - UPDATED WITH PROGRESS BAR
         function showStep(stepNum) {
             // Hide all steps
             document.querySelectorAll('.form-card').forEach(card => card.classList.add('hidden'));
             document.getElementById(`step${stepNum}`).classList.remove('hidden');
-            
+
             // Update progress bar
             updateProgressBar(stepNum);
-            
+
             // Scroll to top
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
@@ -998,12 +1476,12 @@
             const totalSteps = 4;
             const progress = ((currentStep - 1) / (totalSteps - 1)) * 100;
             document.getElementById('progressLine').style.width = progress + '%';
-            
+
             // Update step indicators
             for (let i = 1; i <= totalSteps; i++) {
                 const stepIndicator = document.getElementById(`step-indicator-${i}`);
                 stepIndicator.classList.remove('active', 'completed');
-                
+
                 if (i < currentStep) {
                     stepIndicator.classList.add('completed');
                     stepIndicator.querySelector('.step-circle').innerHTML = '<i class="fas fa-check"></i>';
@@ -1050,66 +1528,53 @@
             setTimeout(() => showStep(3), 400);
         }
 
-        // Step 3: Load and Select Teams - ORIGINAL FUNCTION (with updated render)
+        // Step 3: Load and Select Teams - FILTERED BY AUTHENTICATED USER
         async function loadTeams(sport) {
             const team1Container = document.getElementById('team1Cards');
             const team2Container = document.getElementById('team2Cards');
 
-            team1Container.innerHTML = '<div class="loading-state"><i class="fas fa-spinner"></i><p>Loading teams...</p></div>';
-            team2Container.innerHTML = '<div class="loading-state"><i class="fas fa-spinner"></i><p>Loading teams...</p></div>';
+            team1Container.innerHTML = '<div class="loading-state"><i class="fas fa-spinner"></i><p>Loading your teams...</p></div>';
+            team2Container.innerHTML = '<div class="loading-state"><i class="fas fa-spinner"></i><p>Loading your teams...</p></div>';
 
             try {
-                console.log(`Fetching teams for sport: ${sport}`);
-                const response = await fetch(`${API_BASE_URL}/api/teams?sport=${sport}`);
+                console.log(`Filtering teams for sport: ${sport}, user: ${currentUser.username}`);
 
-                if (response.ok) {
-                    let data = await response.json();
-                    console.log('Teams response:', data);
-                    
-                    // Handle different response formats
-                    if (data.teams) {
-                        teamsData = data.teams;
-                    } else if (Array.isArray(data)) {
-                        teamsData = data;
-                    } else if (data.documents) {
-                        teamsData = data.documents;
-                    } else {
-                        teamsData = [];
-                    }
+                // Filter user's teams by selected sport
+                const userTeamsForSport = currentUser.teams.filter(team => team.sport === sport);
 
-                    if (!teamsData || teamsData.length === 0) {
-                        const noTeamsMsg = `
-                            <div class="empty-state" style="grid-column: 1 / -1;">
-                                <div class="emoji">😕</div>
-                                <p>No ${sportNames[sport]} teams registered yet</p>
-                                <a href="register.html?sport=${sport}" class="btn btn-primary" style="margin-top: 1rem;">Register a Team</a>
-                            </div>
-                        `;
-                        team1Container.innerHTML = noTeamsMsg;
-                        team2Container.innerHTML = noTeamsMsg;
-                        return;
-                    }
+                console.log(`Found ${userTeamsForSport.length} teams for ${currentUser.username} in ${sport}`);
 
-    
-
-                    // Fetch player counts for all teams
-                    await fetchPlayerCountsForTeams(teamsData);
-
-                    // Render team cards for both selections
-                    team1Container.innerHTML = renderTeamCards(teamsData, 1);
-                    team2Container.innerHTML = renderTeamCards(teamsData, 2);
-                    
-                    // Fallback: Update player counts after render (in case initial fetch didn't work)
-                    setTimeout(() => {
-                        updatePlayerCountsAfterRender(teamsData);
-                    }, 100);
-
-                } else {
-                    throw new Error('Failed to load teams');
+                if (!userTeamsForSport || userTeamsForSport.length === 0) {
+                    const noTeamsMsg = `
+                        <div class="empty-state" style="grid-column: 1 / -1;">
+                            <div class="emoji">😕</div>
+                            <p>No ${sportNames[sport]} teams found for ${currentUser.username}</p>
+                            <p style="font-size: 0.9rem; margin-top: 0.5rem;">You can register up to 2 teams per username</p>
+                            <a href="register.html?sport=${sport}" class="btn btn-primary" style="margin-top: 1rem;">Register a ${sportNames[sport]} Team</a>
+                        </div>
+                    `;
+                    team1Container.innerHTML = noTeamsMsg;
+                    team2Container.innerHTML = noTeamsMsg;
+                    return;
                 }
+
+                teamsData = userTeamsForSport;
+
+                // Fetch player counts for all teams
+                await fetchPlayerCountsForTeams(teamsData);
+
+                // Render team cards for both selections
+                team1Container.innerHTML = renderTeamCards(teamsData, 1);
+                team2Container.innerHTML = renderTeamCards(teamsData, 2);
+
+                // Fallback: Update player counts after render (in case initial fetch didn't work)
+                setTimeout(() => {
+                    updatePlayerCountsAfterRender(teamsData);
+                }, 100);
+
             } catch (error) {
                 console.error('Error loading teams:', error);
-                const errorMsg = '<div class="empty-state"><div class="emoji">⚠️</div><p>Error loading teams. Please check backend connection.</p></div>';
+                const errorMsg = '<div class="empty-state"><div class="emoji">⚠️</div><p>Error loading teams. Please try again.</p></div>';
                 team1Container.innerHTML = errorMsg;
                 team2Container.innerHTML = errorMsg;
             }
@@ -1128,7 +1593,7 @@
                         team.players = [];
                         return;
                     }
-                    
+
                     console.log(`Fetching players for team ${team.name} (ID: ${teamId})`);
                     const response = await fetch(`${API_BASE_URL}/api/players?team_id=${teamId}`);
                     if (response.ok) {
@@ -1150,7 +1615,7 @@
                     team.players = [];
                 }
             });
-            
+
             await Promise.all(playerCountPromises);
             console.log('Finished fetching all player counts');
         }
@@ -1164,14 +1629,14 @@
                 const icon = team.symbol || sportIcons[selectedSport];
                 // Use team.id (already set from $id by backend)
                 const teamId = team.id;
-                
+
                 console.log(`Team ${team.name}: id=${teamId}, playerCount=${playerCount}`);
-                
+
                 if (!teamId) {
                     console.error('Team missing id:', team);
                     return '';
                 }
-                
+
                 return `
                     <div class="team-card" 
                          onclick="selectTeam(${forTeamSlot}, '${teamId}', '${team.name.replace(/'/g, "\\'")}', '${icon}')"
@@ -1191,12 +1656,12 @@
                 try {
                     const teamId = team.id;
                     if (!teamId) continue;
-                    
+
                     const response = await fetch(`${API_BASE_URL}/api/players?team_id=${teamId}`);
                     if (response.ok) {
                         const data = await response.json();
                         const count = data.players?.length || 0;
-                        
+
                         // Update the displayed count
                         const cards = document.querySelectorAll(`[id$="-card-${teamId}"]`);
                         cards.forEach(card => {
@@ -1212,8 +1677,8 @@
             }
         }
 
-        // ORIGINAL SELECT TEAM FUNCTION
-        function selectTeam(slot, teamId, teamName, teamIcon) {
+        // UPDATED SELECT TEAM FUNCTION WITH OWNER
+        function selectTeam(slot, teamId, teamName, teamIcon, ownerUsername = null) {
             // Prevent selecting same team for both slots
             if (slot === 1 && selectedTeam2 && selectedTeam2.id === teamId) {
                 alert('This team is already selected as Team 2');
@@ -1233,11 +1698,17 @@
             const card = document.getElementById(`team${slot}-card-${teamId}`);
             if (card) card.classList.add('selected');
 
+            // Determine owner
+            let owner = ownerUsername;
+            if (!owner) {
+                owner = (slot === 1) ? currentUser.username : (secondUser ? secondUser.username : currentUser.username);
+            }
+
             // Update state
             if (slot === 1) {
-                selectedTeam1 = { id: teamId, name: teamName, icon: teamIcon };
+                selectedTeam1 = { id: teamId, name: teamName, icon: teamIcon, owner: owner };
             } else {
-                selectedTeam2 = { id: teamId, name: teamName, icon: teamIcon };
+                selectedTeam2 = { id: teamId, name: teamName, icon: teamIcon, owner: owner };
             }
 
             updateMatchPreview();
@@ -1268,18 +1739,18 @@
             continueBtn.disabled = !(selectedTeam1 && selectedTeam2);
         }
 
-        // Step 4: Configuration - ORIGINAL FUNCTION (with updated IDs)
+        // Step 4: Configuration - WITH TEAM OWNERS
         function proceedToStep4() {
             if (!selectedTeam1 || !selectedTeam2) {
                 alert('Please select both teams');
                 return;
             }
 
-            // Update final summary
+            // Update final summary with owners
             document.getElementById('finalTeam1Icon').textContent = selectedTeam1.icon;
-            document.getElementById('finalTeam1Name').textContent = selectedTeam1.name;
+            document.getElementById('finalTeam1Name').innerHTML = `${selectedTeam1.name}<br><small style="color: var(--accent);">Owner: ${selectedTeam1.owner || currentUser.username}</small>`;
             document.getElementById('finalTeam2Icon').textContent = selectedTeam2.icon;
-            document.getElementById('finalTeam2Name').textContent = selectedTeam2.name;
+            document.getElementById('finalTeam2Name').innerHTML = `${selectedTeam2.name}<br><small style="color: var(--accent);">Owner: ${selectedTeam2.owner || currentUser.username}</small>`;
 
             // Show appropriate config
             document.getElementById('cricketConfig').classList.add('hidden');
@@ -1290,20 +1761,41 @@
             showStep(4);
         }
 
-        // Start Match - ORIGINAL FUNCTION (unchanged)
+        // Start Match - UPDATED WITH HOSTED_BY
         async function startMatch() {
+            const btn = document.querySelector('#step4 .btn-success');
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Starting...';
+            }
+
             const venue = document.getElementById('venue').value.trim() || 'Not specified';
             const today = new Date();
             const dateStr = today.toISOString().split('T')[0];
             const timeStr = today.toTimeString().split(' ')[0].substring(0, 5);
 
+            if (!selectedTeam1 || !selectedTeam2) {
+                alert('Please select both teams and ensure they are loaded correctly.');
+                const btn = document.querySelector('#step4 .btn-success');
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fas fa-play"></i> Start Match';
+                }
+                return;
+            }
+
             let matchData = {
                 sport: selectedSport,
                 team1_id: selectedTeam1.id,
                 team2_id: selectedTeam2.id,
+                team1_name: selectedTeam1.name,
+                team2_name: selectedTeam2.name,
+                team1_owner: selectedTeam1.owner || currentUser.username,
+                team2_owner: selectedTeam2.owner || currentUser.username,
                 date: dateStr,
                 time: timeStr,
-                venue: venue
+                venue: venue,
+                hosted_by: currentUser.username  // Track who created this match
             };
 
             // Add sport-specific config
@@ -1312,15 +1804,23 @@
             } else if (selectedSport === 'kabaddi') {
                 matchData.half_duration = parseInt(document.getElementById('duration').value);
             } else if (selectedSport === 'volleyball') {
-                const matchType = document.querySelector('input[name="volleyType"]:checked').value;
+                const typeInput = document.querySelector('input[name="volleyType"]:checked');
+                const matchType = typeInput ? typeInput.value : 'sets';
                 if (matchType === 'ttp') {
-                    matchData.ttp_points = parseInt(document.getElementById('targetPoints').value);
+                    matchData.ttp_points = parseInt(document.getElementById('targetPoints').value) || 25;
                 } else {
                     matchData.total_sets = 3;
                 }
             }
 
+            const startBtn = document.getElementById('startMatchBtn');
+            if (startBtn) {
+                startBtn.disabled = true;
+                startBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Starting...';
+            }
+
             try {
+                console.log('Sending match data:', JSON.stringify(matchData, null, 2));
                 const response = await fetch(`${API_BASE_URL}/api/matches`, {
                     method: 'POST',
                     headers: {
@@ -1331,13 +1831,15 @@
 
                 if (response.ok) {
                     const result = await response.json();
-                    const match = result.match;
+                    // Fix: Backend might return match object directly or wrapped in { match: ... }
+                    const match = result.match || result;
+                    console.log('Match created:', match);
 
                     // Store admin details for scoreboard
                     localStorage.setItem('current_match_id', match.id);
                     localStorage.setItem('current_match_sport', selectedSport);
                     localStorage.setItem('match_admin', JSON.stringify(adminDetails));
-                    
+
                     // Store team data
                     localStorage.setItem('match_team1', JSON.stringify({
                         id: selectedTeam1.id,
@@ -1349,27 +1851,31 @@
                         name: selectedTeam2.name,
                         icon: selectedTeam2.icon
                     }));
-                    
+
                     // Store sport-specific settings for scoreboard
                     if (selectedSport === 'kabaddi') {
                         localStorage.setItem('kabaddi_half_duration', matchData.half_duration);
+                    } else if (selectedSport === 'volleyball') {
+                        localStorage.setItem('volleyball_match_type', matchData.ttp_points ? 'ttp' : 'sets');
+                        if (matchData.ttp_points) localStorage.setItem('volleyball_target_points', matchData.ttp_points);
                     } else if (selectedSport === 'cricket') {
                         localStorage.setItem('cricket_total_overs', matchData.total_overs);
-                    } else if (selectedSport === 'volleyball') {
-                        localStorage.setItem('volleyball_ttp_points', matchData.ttp_points || 25);
-                        localStorage.setItem('volleyball_total_sets', matchData.total_sets || 3);
                     }
 
-                    // Redirect to admin scoring page
-                    window.location.href = `admin-scoring.html?id=${match.id}&sport=${selectedSport}`;
+                    // Redirect to scoring page
+                    window.location.href = `admin-scoring.html?id=${match.id || match.$id}&sport=${selectedSport}`;
                 } else {
-                    const error = await response.json();
-                    let errorMsg = error.error || 'Failed to create match';
-                    alert('Error: ' + errorMsg);
+                    const err = await response.json();
+                    throw new Error(err.error || 'Failed to start match');
                 }
             } catch (error) {
-                console.error('Error:', error);
-                alert('Network error. Please ensure backend is running at ' + API_BASE_URL);
+                console.error('Error starting match:', error);
+                alert(`Error starting match: ${error.message}`);
+                const startBtn = document.getElementById('startMatchBtn');
+                if (startBtn) {
+                    startBtn.disabled = false;
+                    startBtn.innerHTML = '<i class="fas fa-play"></i> Start Match';
+                }
             }
         }
 
@@ -1379,5 +1885,7 @@
             updateProgressBar(1);
         });
     </script>
+    <script src="cricket/js/config.js"></script>
 </body>
+
 </html>

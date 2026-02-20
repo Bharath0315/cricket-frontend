@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Scores - Debug View</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #f0f0f0; }
+        .match { background: white; padding: 15px; margin: 10px 0; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .match.live { border-left: 4px solid #00ff00; }
+        .match.scheduled { border-left: 4px solid #ffaa00; }
+        .match.completed { border-left: 4px solid #ff0000; }
+        .score { font-size: 24px; font-weight: bold; color: #333; margin: 10px 0; }
+        .status { display: inline-block; padding: 4px 12px; border-radius: 12px; font-size: 12px; font-weight: bold; text-transform: uppercase; }
+        .status.live { background: #00ff00; color: #000; }
+        .status.scheduled { background: #ffaa00; color: #000; }
+        .status.completed { background: #ff0000; color: #fff; }
+        #log { background: #1e1e1e; color: #00ff00; padding: 15px; margin-top: 20px; border-radius: 8px; font-family: monospace; font-size: 12px; max-height: 300px; overflow-y: auto; }
+        button { padding: 10px 20px; font-size: 16px; cursor: pointer; background: #007bff; color: white; border: none; border-radius: 4px; margin: 5px; }
+        button:hover { background: #0056b3; }
+        .loading { text-align: center; padding: 40px; font-size: 18px; color: #666; }
+    </style>
+</head>
+<body>
+    <h1>Live Scores - Debug View</h1>
+    <p>This page shows all matches and their scores in real-time</p>
+    
+    <div>
+        <button onclick="loadData()">Refresh Data</button>
+        <button onclick="clearLog()">Clear Log</button>
+    </div>
+    
+    <div id="matches"></div>
+    <div id="log"></div>
+
+    <script>
+        const API_BASE_URL = 'http://127.0.0.1:8000';
+        let allMatches = [];
+        let allScores = {};
+
+        function log(msg) {
+            const logEl = document.getElementById('log');
+            const time = new Date().toLocaleTimeString();
+            logEl.innerHTML += `[${time}] ${msg}<br>`;
+            logEl.scrollTop = logEl.scrollHeight;
+            console.log(msg);
+        }
+
+        function clearLog() {
+            document.getElementById('log').innerHTML = '';
+        }
+
+        async function loadData() {
+            log('Fetching matches...');
+            document.getElementById('matches').innerHTML = '<div class="loading">Loading...</div>';
+            
+            try {
+                // Fetch all matches
+                const cacheBuster = Date.now();
+                const response = await fetch(`${API_BASE_URL}/api/matches?cb=${cacheBuster}`, {
+                    headers: { 'Cache-Control': 'no-cache', 'Pragma': 'no-cache' }
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+                
+                const data = await response.json();
+                allMatches = data.matches || data;
+                log(`Loaded ${allMatches.length} matches`);
+                
+                // Fetch scores for each match
+                for (const match of allMatches) {
+                    const matchId = match.$id || match.id;
+                    try {
+                        const scoreResp = await fetch(`${API_BASE_URL}/api/matches/${matchId}/score?cb=${cacheBuster}`, {
+                            headers: { 'Cache-Control': 'no-cache', 'Pragma': 'no-cache' }
+                        });
+                        
+                        if (scoreResp.ok) {
+                            const scoreData = await scoreResp.json();
+                            if (scoreData.success && scoreData.score) {
+                                allScores[matchId] = scoreData.score;
+                                const t1 = scoreData.score.team1_score || 0;
+                                const t2 = scoreData.score.team2_score || 0;
+                                log(`Match ${matchId}: T1=${t1}, T2=${t2}`);
+                            } else {
+                                allScores[matchId] = null;
+                                log(`Match ${matchId}: No score data`);
+                            }
+                        }
+                    } catch (e) {
+                        log(`Error fetching score for ${matchId}: ${e.message}`);
+                    }
+                }
+                
+                renderMatches();
+                
+            } catch (error) {
+                log(`Error: ${error.message}`);
+                document.getElementById('matches').innerHTML = `<div class="loading">Error: ${error.message}</div>`;
+            }
+        }
+
+        function renderMatches() {
+            const container = document.getElementById('matches');
+            
+            if (allMatches.length === 0) {
+                container.innerHTML = '<div class="loading">No matches found</div>';
+                return;
+            }
+            
+            let html = '';
+            
+            // Show matches with scores first
+            const matchesWithScores = allMatches.filter(m => {
+                const score = allScores[m.$id || m.id];
+                return score && (score.team1_score > 0 || score.team2_score > 0);
+            });
+            
+            const matchesWithoutScores = allMatches.filter(m => {
+                const score = allScores[m.$id || m.id];
+                return !score || (score.team1_score === 0 && score.team2_score === 0);
+            });
+            
+            if (matchesWithScores.length > 0) {
+                html += '<h2>Matches with Scores</h2>';
+                matchesWithScores.forEach(match => {
+                    html += renderMatchCard(match);
+                });
+            }
+            
+            if (matchesWithoutScores.length > 0) {
+                html += '<h2>Matches without Scores</h2>';
+                matchesWithoutScores.forEach(match => {
+                    html += renderMatchCard(match);
+                });
+            }
+            
+            container.innerHTML = html;
+        }
+
+        function renderMatchCard(match) {
+            const matchId = match.$id || match.id;
+            const score = allScores[matchId];
+            const status = match.status || 'unknown';
+            const team1 = match.team1_name || match.team1Name || 'Team 1';
+            const team2 = match.team2_name || match.team2Name || 'Team 2';
+            
+            let scoreHtml = '<div class="score">No score</div>';
+            if (score) {
+                const t1 = score.team1_score || 0;
+                const t2 = score.team2_score || 0;
+                scoreHtml = `<div class="score">${team1}: ${t1} - ${t2} :${team2}</div>`;
+            }
+            
+            return `
+                <div class="match ${status}">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <h3>${team1} vs ${team2}</h3>
+                        <span class="status ${status}">${status}</span>
+                    </div>
+                    ${scoreHtml}
+                    <div style="font-size: 12px; color: #666; margin-top: 5px;">
+                        ID: ${matchId} | 
+                        Sport: ${match.sport || 'unknown'} |
+                        ${score ? `Wickets: ${score.wickets || 0} | Overs: ${score.overs || '0.0'}` : 'No score data'}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Auto-refresh every 5 seconds
+        setInterval(() => {
+            log('Auto-refreshing...');
+            loadData();
+        }, 5000);
+
+        // Initial load
+        loadData();
+    </script>
+</body>
+</html>

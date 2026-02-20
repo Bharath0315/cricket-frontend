@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Step 4: Team Names - Register Team</title>
+  <link rel="stylesheet" href="modern-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    .step-info {
+      text-align: center;
+      margin-bottom: 2rem;
+      padding: 1rem;
+      background: linear-gradient(135deg, rgba(230, 57, 70, 0.1) 0%, rgba(230, 57, 70, 0.05) 100%);
+      border-radius: var(--radius-lg);
+      border: 2px solid var(--accent);
+    }
+
+    .step-number {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .step-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-top: 0.5rem;
+    }
+
+    .progress-dots {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--border);
+    }
+
+    .dot.active {
+      background: var(--accent);
+    }
+
+    .team-box {
+      background: var(--light-bg);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .team-box h3 {
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .btn {
+      flex: 1;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="index.html" class="logo">
+          <div class="logo-icon">🏆</div>Sports Arena Hub
+        </a>
+        <nav class="nav">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="register-step1.html" class="nav-link active">Register</a>
+          <a href="live_score.html" class="nav-link">Live</a>
+          <a href="admin.html" class="nav-link nav-cta">Host</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container" style="max-width: 700px;">
+      <div class="step-info">
+        <div class="step-number">STEP 4 OF 6</div>
+        <div class="step-title">Team Names</div>
+        <div class="progress-dots">
+          <div class="dot active"></div>
+          <div class="dot active"></div>
+          <div class="dot active"></div>
+          <div class="dot active"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+      </div>
+
+      <div class="form-card-enhanced">
+        <h2 class="form-title">Enter Team Details</h2>
+        <p class="form-subtitle">Provide names and player counts</p>
+
+        <div id="teamsContainer">
+          <!-- Populated by JavaScript -->
+        </div>
+
+        <div class="btn-group">
+          <a href="register-step3.html" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Back</a>
+          <button type="button" class="btn btn-primary" onclick="submitTeamNames()">Next: Add Players <i
+              class="fas fa-arrow-right"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const teamCount = parseInt(localStorage.getItem('reg_teamCount') || '1');
+    const container = document.getElementById('teamsContainer');
+
+    // Generate team input fields
+    for (let i = 1; i <= teamCount; i++) {
+      container.innerHTML += `
+        <div class="team-box">
+          <h3><i class="fas fa-shield-alt"></i> Team ${i}</h3>
+          <div class="form-group-enhanced">
+            <label class="form-label-enhanced">Team Name *</label>
+            <input type="text" id="teamName${i}" class="form-input-enhanced" placeholder="Enter team ${i} name">
+          </div>
+          <div class="form-group-enhanced" style="margin-bottom: 0;">
+            <label class="form-label-enhanced">Number of Players *</label>
+            <input type="number" id="playerCount${i}" class="form-input-enhanced" min="1" max="20" value="11">
+          </div>
+        </div>
+      `;
+    }
+
+    function submitTeamNames() {
+      const teams = [];
+
+      for (let i = 1; i <= teamCount; i++) {
+        const sport = localStorage.getItem('reg_sport');
+        if (!sport) {
+          alert('Sport selection missing. Redirecting to Step 1.');
+          window.location.href = 'register-step1.html';
+          return;
+        }
+
+        const name = document.getElementById(`teamName${i}`).value.trim();
+        if (!name) {
+          alert(`Please enter name for Team ${i}`);
+          return;
+        }
+
+        if (teams.some(t => t.name === name)) {
+          alert('Team names must be different');
+          return;
+        }
+
+        teams.push({
+          name: name,
+          sport: localStorage.getItem('reg_sport'),
+          playerCount: parseInt(document.getElementById(`playerCount${i}`).value) || 11,
+          players: []
+        });
+      }
+
+      localStorage.setItem('reg_teams', JSON.stringify(teams));
+      window.location.href = 'register-step5.html';
+    }
+  </script>
+  <script src="cricket/js/config.js"></script>
+</body>
+
+</html>

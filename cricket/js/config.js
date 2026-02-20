@@ -1,29 +1,11 @@
 /**
  * Configuration Module
  * Manages API endpoints and global settings
- * Version: 1.1.0 - Fixed caching and environment issues
+ * Version: 1.2.0 - Fixed backend connection
  */
 
-// Detect environment and set API base URL
-const API_BASE_URL = (() => {
-    // Check if we have a custom API URL from window object
-    if (typeof window !== 'undefined' && window.API_BASE_URL) {
-        return window.API_BASE_URL;
-    }
-
-    // Check for environment or query parameter
-    const params = new URLSearchParams(window.location.search);
-    if (params.has('apiUrl')) {
-        return params.get('apiUrl');
-    }
-
-    // Default: use current window location (frontend server proxies to backend)
-    const protocol = window.location.protocol;
-    const hostname = window.location.hostname;
-    const port = window.location.port;
-
-    return `${protocol}//${hostname}${port ? ':' + port : ''}`;
-})();
+// Force use of Python backend on port 8000
+const API_BASE_URL = 'http://127.0.0.1:8000';
 
 // Configuration constants
 const CONFIG = {
@@ -34,7 +16,7 @@ const CONFIG = {
     RETRY_DELAY: 1000, // 1 second
     
     // Features
-    ENABLE_WEBSOCKET: false, // Set to true when WebSocket support is added
+    ENABLE_WEBSOCKET: false,
     ENABLE_REAL_TIME_UPDATES: true,
     
     // Sports
@@ -62,7 +44,11 @@ const API_ENDPOINTS = {
     TEAMS: {
         LIST: '/api/teams',
         GET: (id) => `/api/teams/${id}`,
-        REGISTER: '/api/teams/register'
+        REGISTER: '/api/teams/register',
+        VERIFY: '/api/teams/verify'
+    },
+    PLAYERS: {
+        LIST: '/api/players'
     },
     ACHIEVEMENTS: {
         LIST: '/api/achievements'
@@ -78,7 +64,7 @@ function getApiUrl(endpoint) {
 (function() {
     if (typeof window !== 'undefined' && window.console) {
         console.log('[Config] API Base URL:', API_BASE_URL);
-        console.log('[Config] Environment: browser');
-        console.log('[Config] Version: 1.1.0');
+        console.log('[Config] Backend: Python Flask on port 8000');
+        console.log('[Config] Version: 1.2.0');
     }
 })();

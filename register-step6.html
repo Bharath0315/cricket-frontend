@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Step 6: Review - Register Team</title>
+  <link rel="stylesheet" href="modern-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    .step-info {
+      text-align: center;
+      margin-bottom: 2rem;
+      padding: 1rem;
+      background: linear-gradient(135deg, rgba(230, 57, 70, 0.1) 0%, rgba(230, 57, 70, 0.05) 100%);
+      border-radius: var(--radius-lg);
+      border: 2px solid var(--accent);
+    }
+
+    .step-number {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .step-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-top: 0.5rem;
+    }
+
+    .progress-dots {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--border);
+    }
+
+    .dot.active {
+      background: var(--accent);
+    }
+
+    .review-box {
+      background: var(--light-bg);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .review-box h3 {
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .player-list {
+      margin-top: 0.5rem;
+      padding-left: 1rem;
+    }
+
+    .player-list li {
+      margin: 0.25rem 0;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .btn {
+      flex: 1;
+    }
+
+    .success-container {
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .success-icon {
+      font-size: 4rem;
+      color: var(--success);
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="index.html" class="logo">
+          <div class="logo-icon">🏆</div>Sports Arena Hub
+        </a>
+        <nav class="nav">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="register-step1.html" class="nav-link active">Register</a>
+          <a href="live_score.html" class="nav-link">Live</a>
+          <a href="admin.html" class="nav-link nav-cta">Host</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container" style="max-width: 800px;">
+
+      <!-- Review Step -->
+      <div id="reviewStep">
+        <div class="step-info">
+          <div class="step-number">STEP 6 OF 6</div>
+          <div class="step-title">Review & Submit</div>
+          <div class="progress-dots">
+            <div class="dot active"></div>
+            <div class="dot active"></div>
+            <div class="dot active"></div>
+            <div class="dot active"></div>
+            <div class="dot active"></div>
+            <div class="dot active"></div>
+          </div>
+        </div>
+
+        <div class="form-card-enhanced">
+          <h2 class="form-title">Review Your Registration</h2>
+          <p class="form-subtitle">Please check all details before submitting</p>
+
+          <div id="reviewContent">
+            <!-- Populated by JavaScript -->
+          </div>
+
+          <div class="btn-group">
+            <a href="register-step5.html" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Back</a>
+            <button type="button" class="btn btn-submit" id="submitBtn" onclick="submitRegistration()">
+              <i class="fas fa-check"></i> Submit Registration
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Success Step -->
+      <div id="successStep" class="hidden">
+        <div class="form-card-enhanced">
+          <div class="success-container">
+            <div class="success-icon"><i class="fas fa-check-circle"></i></div>
+            <h2>Registration Successful!</h2>
+            <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Your team(s) have been registered</p>
+
+            <div id="successDetails"
+              style="background: var(--light-bg); padding: 1rem; border-radius: var(--radius-md); margin-bottom: 1.5rem; text-align: left;">
+            </div>
+
+            <div class="btn-group">
+              <a href="teams-section.html" class="btn btn-primary" style="flex: 1;">
+                <i class="fas fa-list"></i> View Teams
+              </a>
+              <a href="register-step1.html" class="btn btn-secondary" style="flex: 1;">
+                <i class="fas fa-plus"></i> Register More
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <script src="cricket/js/config.js?v=3"></script>
+  <script>
+    const sport = localStorage.getItem('reg_sport');
+    const username = localStorage.getItem('reg_username');
+    const teams = JSON.parse(localStorage.getItem('reg_teams') || '[]');
+
+    const sportNames = { cricket: 'Cricket', kabaddi: 'Kabaddi', volleyball: 'Volleyball' };
+
+    // Display review
+    let html = `
+      <div class="review-box">
+        <h3><i class="fas fa-info-circle"></i> Account Details</h3>
+        <p><strong>Sport:</strong> ${sportNames[sport] || sport}</p>
+        <p><strong>Username:</strong> ${username}</p>
+        <p><strong>Teams:</strong> ${teams.length}</p>
+      </div>
+    `;
+
+    teams.forEach((team, i) => {
+      const captain = team.players.find(p => p.isCaptain);
+      html += `
+        <div class="review-box">
+          <h3><i class="fas fa-shield-alt"></i> Team ${i + 1}: ${team.name}</h3>
+          <p><strong>Captain:</strong> ${captain?.name || 'N/A'}</p>
+          <p><strong>Players (${team.players.length}):</strong></p>
+          <ul class="player-list">
+            ${team.players.map(p => `<li>${p.isCaptain ? '👑 ' : ''}${p.name}${p.age ? ` (${p.age})` : ''}</li>`).join('')}
+          </ul>
+        </div>
+      `;
+    });
+
+    document.getElementById('reviewContent').innerHTML = html;
+
+    async function submitRegistration() {
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
+
+      try {
+        const response = await fetch(`${API_BASE_URL}/api/teams/register`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            username: username,
+            password: localStorage.getItem('reg_password'),
+            teams: teams.map(t => {
+              if (!t.sport) {
+                throw new Error('Sport missing for team ' + t.name);
+              }
+              return {
+                name: t.name,
+                sport: t.sport,
+                captain: t.players.find(p => p.isCaptain)?.name || '',
+                players: t.players
+              };
+            })
+          })
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+          // Clear localStorage
+          localStorage.removeItem('reg_sport');
+          localStorage.removeItem('reg_username');
+          localStorage.removeItem('reg_password');
+          localStorage.removeItem('reg_teamCount');
+          localStorage.removeItem('reg_teams');
+
+          // Show success
+          document.getElementById('reviewStep').classList.add('hidden');
+          document.getElementById('successStep').classList.remove('hidden');
+
+          // Show success details
+          let detailsHtml = result.teams.map((t, i) => `<p><strong>Team ${i + 1}:</strong> ${t.name}</p>`).join('');
+          detailsHtml += `<p><strong>Username:</strong> ${result.username}</p>`;
+          document.getElementById('successDetails').innerHTML = detailsHtml;
+
+          // Auto redirect after 3 seconds
+          setTimeout(() => {
+            window.location.href = 'teams-section.html';
+          }, 3000);
+        } else {
+          throw new Error(result.error || 'Registration failed');
+        }
+      } catch (error) {
+        alert('Error: ' + error.message);
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-check"></i> Submit Registration';
+      }
+    }
+  </script>
+  <script src="cricket/js/config.js"></script>
+</body>
+
+</html>

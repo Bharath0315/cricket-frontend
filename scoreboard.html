@@ -1,12 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Match Scoreboard | Sports Arena Hub</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <style>
         :root {
@@ -109,8 +111,15 @@
         }
 
         @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.7; }
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.7;
+            }
         }
 
         .live-dot {
@@ -122,8 +131,15 @@
         }
 
         @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0; }
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0;
+            }
         }
 
         .main-content {
@@ -237,9 +253,17 @@
             margin: 1rem 0;
         }
 
-        .team-score.cricket { color: var(--cricket); }
-        .team-score.kabaddi { color: var(--kabaddi); }
-        .team-score.volleyball { color: var(--volleyball); }
+        .team-score.cricket {
+            color: var(--cricket);
+        }
+
+        .team-score.kabaddi {
+            color: var(--kabaddi);
+        }
+
+        .team-score.volleyball {
+            color: var(--volleyball);
+        }
 
         .team-extra {
             font-size: 0.875rem;
@@ -366,9 +390,17 @@
             margin-top: 0.25rem;
         }
 
-        .timeline-dot.run { background: var(--success); }
-        .timeline-dot.wicket { background: var(--accent); }
-        .timeline-dot.extra { background: var(--warning); }
+        .timeline-dot.run {
+            background: var(--success);
+        }
+
+        .timeline-dot.wicket {
+            background: var(--accent);
+        }
+
+        .timeline-dot.extra {
+            background: var(--warning);
+        }
 
         /* Loading State */
         .loading-container {
@@ -383,8 +415,13 @@
         }
 
         @keyframes spin {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
         }
 
         /* Error State */
@@ -457,6 +494,7 @@
         }
     </style>
 </head>
+
 <body>
     <header class="header">
         <div class="header-content">
@@ -487,8 +525,11 @@
         <div id="errorState" class="error-container" style="display: none;">
             <i class="fas fa-exclamation-triangle error-icon"></i>
             <h2>Match Not Found</h2>
-            <p style="color: var(--text-secondary); margin-top: 0.5rem;">The match you're looking for doesn't exist or has been removed.</p>
-            <a href="live_score.html" style="display: inline-block; margin-top: 1.5rem; padding: 0.75rem 1.5rem; background: var(--accent); color: white; text-decoration: none; border-radius: 8px;">View All Matches</a>
+            <p style="color: var(--text-secondary); margin-top: 0.5rem;">The match you're looking for doesn't exist or
+                has been removed.</p>
+            <a href="live_score.html"
+                style="display: inline-block; margin-top: 1.5rem; padding: 0.75rem 1.5rem; background: var(--accent); color: white; text-decoration: none; border-radius: 8px;">View
+                All Matches</a>
         </div>
 
         <!-- Scoreboard Content -->
@@ -574,7 +615,7 @@
                     const parsedData = JSON.parse(localData);
                     matchData = transformLocalStorageData(parsedData);
                     renderScoreboard();
-                    
+
                     // Auto-refresh for live matches
                     if (matchData.status === 'live') {
                         refreshInterval = setInterval(loadMatchData, 3000); // Refresh every 3 seconds
@@ -582,22 +623,51 @@
                     }
                     return;
                 }
-                
+
                 // Fallback: Try to get from API
                 console.log('Trying to load from API...');
                 const response = await fetch(`${API_BASE_URL}/api/matches/${matchId}`);
-                
+
                 if (!response.ok) {
                     throw new Error('Match not found');
                 }
 
                 const apiData = await response.json();
                 matchData = apiData.match || apiData; // Handle both {match: {...}} and direct object
+
+                // Also fetch the score data from the API
+                try {
+                    const scoreResponse = await fetch(`${API_BASE_URL}/api/matches/${matchId}/score`);
+                    if (scoreResponse.ok) {
+                        const scoreData = await scoreResponse.json();
+                        if (scoreData.success && scoreData.score) {
+                            // Merge score data into match data
+                            Object.assign(matchData, scoreData.score);
+
+                            // Parse JSON string fields if necessary
+                            if (typeof matchData.innings1Score === 'string') {
+                                try { matchData.innings1Score = JSON.parse(matchData.innings1Score); } catch (e) { }
+                            }
+                            if (typeof matchData.extras === 'string') {
+                                try { matchData.extras = JSON.parse(matchData.extras); } catch (e) { }
+                            }
+                            if (typeof matchData.current_players === 'string') {
+                                try { matchData.current_players = JSON.parse(matchData.current_players); } catch (e) { }
+                            }
+                            if (typeof matchData.sets_history === 'string') {
+                                try { matchData.sets_history = JSON.parse(matchData.sets_history); } catch (e) { }
+                            }
+                        }
+                    }
+                } catch (scoreError) {
+                    console.error('Error fetching score:', scoreError);
+                }
+
                 renderScoreboard();
 
                 // Auto-refresh for live matches
                 if (matchData.status === 'live') {
-                    refreshInterval = setInterval(loadMatchData, 5000);
+                    refreshInterval = setInterval(loadMatchData, 3000); // Refresh every 3 seconds
                     document.getElementById('liveIndicator').style.display = 'flex';
                 }
 
@@ -606,7 +676,7 @@
                 showError();
             }
         }
-        
+
         // Transform localStorage data to match API format
         function transformLocalStorageData(localData) {
             const sport = localData.sport;
@@ -619,7 +689,7 @@
                 team1_icon: localData.team1?.icon || '',
                 team2_icon: localData.team2?.icon || ''
             };
-            
+
             if (sport === 'cricket' && localData.cricket) {
                 const cricket = localData.cricket;
                 transformed.runs = cricket.runs;
@@ -661,7 +731,7 @@
                     playerStats: volleyball.playerStats
                 };
             }
-            
+
             return transformed;
         }
 
@@ -675,7 +745,7 @@
                 kabaddi: '🤼',
                 volleyball: '🏐'
             };
-            
+
             document.getElementById('sportIcon').textContent = sportIcons[matchData.sport] || '🏆';
             document.getElementById('sportName').textContent = capitalize(matchData.sport);
 
@@ -700,9 +770,9 @@
             if (matchData.status === 'completed' && matchData.winner) {
                 const winnerTeam = matchData.winner === matchData.team1_name ? 1 : 2;
                 document.getElementById(`team${winnerTeam}Card`).classList.add('winner');
-                
+
                 document.getElementById('resultBanner').style.display = 'block';
-                
+
                 // Generate result text for cricket with two innings
                 let resultText = matchData.result;
                 if (matchData.sport === 'cricket' && matchData.innings1Score && !resultText) {
@@ -710,7 +780,7 @@
                     const winnerScore = isTeam1Winner ? matchData.innings1Score.runs : matchData.runs;
                     const loserScore = isTeam1Winner ? matchData.runs : matchData.innings1Score.runs;
                     const margin = winnerScore - loserScore;
-                    
+
                     if (isTeam1Winner) {
                         resultText = `${matchData.team1_name} won by ${margin} runs`;
                     } else {
@@ -718,7 +788,7 @@
                         resultText = `${matchData.team2_name} won by ${wicketsRemaining} wickets`;
                     }
                 }
-                
+
                 document.getElementById('resultBanner').textContent = resultText || `${matchData.winner} Wins!`;
             }
 
@@ -732,7 +802,7 @@
                 if (matchData.innings1Score) {
                     // Two innings have been played or are in progress
                     const isTeam1BattingFirst = matchData.battingTeam === 2; // If team 2 is currently batting, team 1 batted first
-                    
+
                     if (teamNum === 1) {
                         // Team 1 score depends on who batted first
                         if (isTeam1BattingFirst) {
@@ -765,7 +835,7 @@
                 if (matchData.innings1Score) {
                     // Two innings scenario
                     const isTeam1BattingFirst = matchData.battingTeam === 2;
-                    
+
                     if (teamNum === 1) {
                         if (isTeam1BattingFirst) {
                             return `(${matchData.innings1Score.overs} ov) - 1st Innings`;
@@ -817,12 +887,12 @@
         function renderCricketContent(statusBar, statsGrid) {
             // Status bar items - different for each innings
             let items;
-            
+
             if (matchData.innings1Score) {
                 // Two innings scenario - show current innings info
                 const runsNeeded = matchData.target - matchData.runs;
                 const currentInnings = matchData.currentInnings || 2;
-                
+
                 items = [
                     { label: 'Current Innings', value: currentInnings + 'nd' },
                     { label: 'Target', value: matchData.target || '-' },
@@ -850,7 +920,7 @@
 
             // Stats cards
             let statsHtml = '';
-            
+
             // Extras card
             if (matchData.extras) {
                 statsHtml += `
@@ -875,12 +945,12 @@
                     </div>
                 `;
             }
-            
+
             // Player statistics card
             if (matchData.cricket && (matchData.cricket.batsmen?.striker?.name || matchData.cricket.bowler?.name)) {
                 const batsmen = matchData.cricket.batsmen;
                 const bowler = matchData.cricket.bowler;
-                
+
                 statsHtml += `
                     <div class="stat-card">
                         <h3><i class="fas fa-users"></i> Current Players</h3>
@@ -888,7 +958,7 @@
                         <div class="stat-row" style="background: rgba(59, 130, 246, 0.1); padding: 10px; border-radius: 6px; margin-bottom: 8px;">
                             <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
                                 <div>
-                                    <span style="color: #3b82f6; font-weight: 700;">🟢 ${batsmen.striker.name}</span>
+                                    <span style="color: #3b82f6; font-weight: 700;">${batsmen.striker.name}</span>
                                     <span style="font-size: 0.75rem; color: var(--text-muted); margin-left: 8px;">${batsmen.striker.isLeftHanded ? '(LH)' : '(RH)'}</span>
                                 </div>
                                 <div style="font-weight: 700;">${batsmen.striker.runs} (${batsmen.striker.balls})</div>
@@ -904,7 +974,7 @@
                         <div class="stat-row" style="background: rgba(255,255,255,0.05); padding: 10px; border-radius: 6px; margin-bottom: 8px;">
                             <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
                                 <div>
-                                    <span style="font-weight: 600;">⚪ ${batsmen.nonStriker.name}</span>
+                                    <span style="font-weight: 600;">${batsmen.nonStriker.name}</span>
                                     <span style="font-size: 0.75rem; color: var(--text-muted); margin-left: 8px;">${batsmen.nonStriker.isLeftHanded ? '(LH)' : '(RH)'}</span>
                                 </div>
                                 <div>${batsmen.nonStriker.runs} (${batsmen.nonStriker.balls})</div>
@@ -915,7 +985,7 @@
                         <div class="stat-row" style="background: rgba(239, 68, 68, 0.1); padding: 10px; border-radius: 6px; margin-top: 12px; border-top: 2px solid rgba(239, 68, 68, 0.3);">
                             <div style="width: 100%;">
                                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-                                    <span style="color: #ef4444; font-weight: 700;">🔴 ${bowler.name}</span>
+                                    <span style="color: #ef4444; font-weight: 700;">${bowler.name}</span>
                                     <span style="font-size: 0.75rem; color: var(--text-muted);">${bowler.type?.replace('_', ' ') || 'Fast'}</span>
                                 </div>
                                 <div style="display: flex; justify-content: space-between; font-size: 0.875rem;">
@@ -929,13 +999,13 @@
                     </div>
                 `;
             }
-            
+
             // Innings summary card if two innings played
             if (matchData.innings1Score) {
                 const isTeam1BattingFirst = matchData.battingTeam === 2;
                 const firstBattingTeam = isTeam1BattingFirst ? matchData.team1_name : matchData.team2_name;
                 const secondBattingTeam = isTeam1BattingFirst ? matchData.team2_name : matchData.team1_name;
-                
+
                 statsHtml += `
                     <div class="stat-card">
                         <h3><i class="fas fa-list-ol"></i> Innings Summary</h3>
@@ -954,7 +1024,7 @@
                     </div>
                 `;
             }
-            
+
             statsGrid.innerHTML = statsHtml;
         }
 
@@ -975,12 +1045,12 @@
             });
 
             let statsHtml = '';
-            
+
             // Current Players card
             if (matchData.kabaddi && (matchData.kabaddi.currentRaider?.name || matchData.kabaddi.currentDefender?.name)) {
                 const raider = matchData.kabaddi.currentRaider;
                 const defender = matchData.kabaddi.currentDefender;
-                
+
                 statsHtml += `
                     <div class="stat-card">
                         <h3><i class="fas fa-users"></i> Current Players</h3>
@@ -1011,7 +1081,7 @@
                     </div>
                 `;
             }
-            
+
             // Raid stats
             statsHtml += `
                 <div class="stat-card">
@@ -1026,7 +1096,7 @@
                     </div>
                 </div>
             `;
-            
+
             statsGrid.innerHTML = statsHtml;
         }
 
@@ -1045,14 +1115,14 @@
                     </div>
                 `;
             });
-            
+
             let statsHtml = '';
-            
+
             // Current Server card
             if (matchData.volleyball?.currentServer?.name) {
                 const server = matchData.volleyball.currentServer;
                 const serverStats = matchData.volleyball.playerStats?.[server.name] || { points: 0, serves: 0, aces: 0 };
-                
+
                 statsHtml += `
                     <div class="stat-card">
                         <h3><i class="fas fa-user"></i> Current Server</h3>
@@ -1100,7 +1170,7 @@
 
         function calculateRunRate() {
             if (!matchData.runs) return '0.00';
-            
+
             let totalBalls = 0;
             if (matchData.overs) {
                 // Parse overs in format "X.Y" where Y is balls (0-5)
@@ -1110,7 +1180,7 @@
                 const balls = parseInt(parts[1]) || 0;
                 totalBalls = (fullOvers * 6) + balls;
             }
-            
+
             if (totalBalls === 0) return '0.00';
             return ((matchData.runs / totalBalls) * 6).toFixed(2);
         }
@@ -1127,11 +1197,11 @@
         function formatDateTime(date, time) {
             if (!date) return 'Date not set';
             const dateObj = new Date(date);
-            return dateObj.toLocaleDateString('en-US', { 
-                weekday: 'long', 
-                year: 'numeric', 
-                month: 'long', 
-                day: 'numeric' 
+            return dateObj.toLocaleDateString('en-US', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
             }) + (time ? ` at ${time}` : '');
         }
 
@@ -1151,5 +1221,7 @@
             }
         });
     </script>
+    <script src="cricket/js/config.js"></script>
 </body>
+
 </html>

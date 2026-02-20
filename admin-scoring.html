@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -48,7 +49,7 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: rgba(255,255,255,0.2);
+            background: rgba(255, 255, 255, 0.2);
             padding: 8px 16px;
             border-radius: 50px;
             font-weight: 600;
@@ -234,7 +235,7 @@
             z-index: 10;
             position: relative;
         }
-        
+
         .extras-panel.hidden {
             display: none !important;
         }
@@ -287,7 +288,7 @@
         }
 
         .timer-label {
-            color: rgba(255,255,255,0.7);
+            color: rgba(255, 255, 255, 0.7);
             font-size: 0.9rem;
             margin-bottom: 20px;
         }
@@ -318,7 +319,7 @@
         }
 
         .raid-timer {
-            background: rgba(0,0,0,0.3);
+            background: rgba(0, 0, 0, 0.3);
             border-radius: var(--radius-md);
             padding: 16px;
             margin-top: 16px;
@@ -577,69 +578,69 @@
         .modal {
             font-family: 'Inter', sans-serif;
         }
-        
+
         .modal label {
             color: #ffffff !important;
             font-weight: 600 !important;
             font-size: 0.9rem !important;
         }
-        
+
         .modal h3 {
             color: #ffffff !important;
             font-weight: 800 !important;
         }
-        
+
         .modal p {
             color: rgba(255, 255, 255, 0.8) !important;
         }
-        
+
         .modal input[type="text"],
         .modal select {
             color: #ffffff !important;
             background-color: rgba(0, 0, 0, 0.5) !important;
             border: 2px solid rgba(255, 255, 255, 0.2) !important;
         }
-        
+
         .modal input[type="text"]::placeholder {
             color: rgba(255, 255, 255, 0.5) !important;
         }
-        
+
         .modal input[type="radio"] {
             width: 20px;
             height: 20px;
             accent-color: #3b82f6;
         }
-        
+
         .modal span {
             color: #ffffff !important;
         }
-        
+
         .modal .fa-chevron-down {
             color: inherit !important;
         }
-        
+
         .modal button {
             font-weight: 700 !important;
         }
-        
+
         /* Ensure radio button labels are visible */
         .modal label span {
             color: #ffffff !important;
             font-weight: 600 !important;
         }
-        
+
         /* Player card labels */
         .modal [style*="font-weight: 700"] {
             color: #ffffff !important;
         }
-        
+
         /* Section badges */
         .modal [style*="border-radius: 20px"] {
             font-weight: 700 !important;
             text-transform: uppercase;
             letter-spacing: 0.5px;
         }
-        
+
         /* Ensure high contrast for all text elements */
         .modal * {
             text-shadow: none !important;
@@ -666,6 +667,7 @@
         }
     </style>
 </head>
+
 <body>
     <header class="header">
         <div class="container">
@@ -678,7 +680,8 @@
                     <a href="index.html" class="nav-link">Home</a>
                     <a href="live_score.html" class="nav-link">Live Matches</a>
                     <a href="admin.html" class="nav-link nav-cta active"><i class="fas fa-gamepad"></i> Admin Panel</a>
-                    <a href="register.html" class="btn btn-primary btn-sm"><i class="fas fa-plus"></i> Register Team</a>
+                    <a href="register-step1.html" class="btn btn-primary btn-sm"><i class="fas fa-plus"></i> Register
+                        Team</a>
                 </nav>
             </div>
         </div>
@@ -720,11 +723,16 @@
                     <label style="display: block; margin-bottom: 8px; font-weight: 600;">What did they choose?</label>
                     <div class="toss-winner-options" id="tossChoiceOptions">
                         <button class="choice-btn" onclick="selectTossChoice('bat')" data-choice="bat">Batting</button>
-                        <button class="choice-btn" onclick="selectTossChoice('bowl')" data-choice="bowl">Bowling</button>
-                        <button class="choice-btn hidden" onclick="selectTossChoice('ride')" data-choice="ride">To Ride</button>
-                        <button class="choice-btn hidden" onclick="selectTossChoice('court')" data-choice="court">To Court</button>
-                        <button class="choice-btn hidden" onclick="selectTossChoice('serve')" data-choice="serve">To Serve</button>
-                        <button class="choice-btn hidden" onclick="selectTossChoice('receive')" data-choice="receive">To Receive</button>
+                        <button class="choice-btn" onclick="selectTossChoice('bowl')"
+                            data-choice="bowl">Bowling</button>
+                        <button class="choice-btn hidden" onclick="selectTossChoice('ride')" data-choice="ride">To
+                            Ride</button>
+                        <button class="choice-btn hidden" onclick="selectTossChoice('court')" data-choice="court">To
+                            Court</button>
+                        <button class="choice-btn hidden" onclick="selectTossChoice('serve')" data-choice="serve">To
+                            Serve</button>
+                        <button class="choice-btn hidden" onclick="selectTossChoice('receive')" data-choice="receive">To
+                            Receive</button>
                     </div>
                 </div>
             </div>
@@ -763,16 +771,20 @@
                         <button class="cricket-btn wicket-btn" onclick="toggleRunoutOptions()">
                             <i class="fas fa-running"></i> Run Out
                         </button>
-                        <button class="cricket-btn extra-btn" onclick="addByes(1)" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+                        <button class="cricket-btn extra-btn" onclick="addByes(1)"
+                            style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
                             <i class="fas fa-arrow-right"></i> Bye
                         </button>
-                        <button class="cricket-btn extra-btn" onclick="addLegByes(1)" style="background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);">
+                        <button class="cricket-btn extra-btn" onclick="addLegByes(1)"
+                            style="background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);">
                             <i class="fas fa-arrow-left"></i> Leg Bye
                         </button>
                     </div>
 
                     <div class="over-display">
-                        <div style="font-weight: 600; margin-bottom: 8px;">Over <span id="currentOver">0.0</span> / <span id="totalOvers">20</span></div>
+                        <div style="font-weight: 600; margin-bottom: 8px;">Over <span id="currentOver">0.0</span> /
+                            <span id="totalOvers">20</span>
+                        </div>
                         <div class="balls-display" id="ballsDisplay">
                             <div class="ball"></div>
                             <div class="ball"></div>
@@ -832,57 +844,71 @@
                             <i class="fas fa-users"></i>
                             Players
                         </div>
-                        <button class="btn btn-sm" onclick="openPlayerModal()" style="padding: 6px 12px; font-size: 0.8rem;">
+                        <button class="btn btn-sm" onclick="openPlayerModal()"
+                            style="padding: 6px 12px; font-size: 0.8rem;">
                             <i class="fas fa-edit"></i> Change
                         </button>
                     </div>
                     <div style="padding: 16px;">
                         <!-- Batsmen -->
-                        <div style="margin-bottom: 20px; padding: 12px; background: rgba(59, 130, 246, 0.1); border-radius: 8px; border-left: 4px solid #3b82f6;">
+                        <div
+                            style="margin-bottom: 20px; padding: 12px; background: rgba(59, 130, 246, 0.1); border-radius: 8px; border-left: 4px solid #3b82f6;">
                             <div style="font-weight: 700; margin-bottom: 8px; color: #3b82f6;">
                                 <i class="fas fa-baseball-bat"></i> Batsmen
                             </div>
-                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; padding: 8px; background: rgba(255,255,255,0.05); border-radius: 6px;">
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; padding: 8px; background: rgba(255,255,255,0.05); border-radius: 6px;">
                                 <div>
                                     <span style="font-weight: 600;">🟢 <span id="strikerName">Striker</span></span>
-                                    <span id="strikerHand" style="font-size: 0.75rem; color: var(--text-muted); margin-left: 8px;">(RH)</span>
+                                    <span id="strikerHand"
+                                        style="font-size: 0.75rem; color: var(--text-muted); margin-left: 8px;">(RH)</span>
                                 </div>
                                 <div style="font-weight: 700; color: #3b82f6;">
                                     <span id="strikerRuns">0</span> (<span id="strikerBalls">0</span>)
                                 </div>
                             </div>
-                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px; background: rgba(255,255,255,0.05); border-radius: 6px;">
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: center; padding: 8px; background: rgba(255,255,255,0.05); border-radius: 6px;">
                                 <div>
-                                    <span style="font-weight: 600;">⚪ <span id="nonStrikerName">Non-Striker</span></span>
-                                    <span id="nonStrikerHand" style="font-size: 0.75rem; color: var(--text-muted); margin-left: 8px;">(RH)</span>
+                                    <span style="font-weight: 600;">⚪ <span
+                                            id="nonStrikerName">Non-Striker</span></span>
+                                    <span id="nonStrikerHand"
+                                        style="font-size: 0.75rem; color: var(--text-muted); margin-left: 8px;">(RH)</span>
                                 </div>
                                 <div style="font-weight: 700; color: var(--text-secondary);">
                                     <span id="nonStrikerRuns">0</span> (<span id="nonStrikerBalls">0</span>)
                                 </div>
                             </div>
-                            <button onclick="rotateStrike()" style="width: 100%; margin-top: 8px; padding: 6px; background: rgba(59, 130, 246, 0.2); border: 1px solid #3b82f6; border-radius: 4px; color: #3b82f6; cursor: pointer; font-size: 0.8rem;">
+                            <button onclick="rotateStrike()"
+                                style="width: 100%; margin-top: 8px; padding: 6px; background: rgba(59, 130, 246, 0.2); border: 1px solid #3b82f6; border-radius: 4px; color: #3b82f6; cursor: pointer; font-size: 0.8rem;">
                                 <i class="fas fa-exchange-alt"></i> Rotate Strike
                             </button>
                         </div>
 
                         <!-- Bowler -->
-                        <div style="padding: 12px; background: rgba(239, 68, 68, 0.1); border-radius: 8px; border-left: 4px solid #ef4444;">
+                        <div
+                            style="padding: 12px; background: rgba(239, 68, 68, 0.1); border-radius: 8px; border-left: 4px solid #ef4444;">
                             <div style="font-weight: 700; margin-bottom: 8px; color: #ef4444;">
                                 <i class="fas fa-dot-circle"></i> Bowler
                             </div>
-                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
                                 <div>
                                     <span style="font-weight: 600;" id="bowlerName">Bowler</span>
-                                    <span id="bowlerType" style="font-size: 0.75rem; color: var(--text-muted); margin-left: 8px;">(Fast)</span>
+                                    <span id="bowlerType"
+                                        style="font-size: 0.75rem; color: var(--text-muted); margin-left: 8px;">(Fast)</span>
                                 </div>
                                 <div style="font-size: 0.8rem; color: var(--text-muted);">
                                     <span id="bowlerOvers">0</span>.<span id="bowlerBalls">0</span> ov
                                 </div>
                             </div>
                             <div style="display: flex; justify-content: space-between; font-size: 0.9rem;">
-                                <span style="color: var(--text-secondary);">Runs: <strong id="bowlerRuns">0</strong></span>
-                                <span style="color: var(--text-secondary);">Wickets: <strong id="bowlerWickets">0</strong></span>
-                                <span style="color: var(--text-secondary);">Econ: <strong id="bowlerEcon">0.00</strong></span>
+                                <span style="color: var(--text-secondary);">Runs: <strong
+                                        id="bowlerRuns">0</strong></span>
+                                <span style="color: var(--text-secondary);">Wickets: <strong
+                                        id="bowlerWickets">0</strong></span>
+                                <span style="color: var(--text-secondary);">Econ: <strong
+                                        id="bowlerEcon">0.00</strong></span>
                             </div>
                         </div>
                     </div>
@@ -913,7 +939,8 @@
                     <div style="margin-bottom: 16px;">
                         <strong>Partnership:</strong> <span id="partnership">0 runs</span>
                     </div>
-                    <button class="control-btn" onclick="endInnings()" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: white; width: 100%; margin-top: 10px;">
+                    <button class="control-btn" onclick="endInnings()"
+                        style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: white; width: 100%; margin-top: 10px;">
                         <i class="fas fa-flag"></i> End Innings
                     </button>
                 </div>
@@ -934,13 +961,17 @@
                     </div>
                 </div>
                 <div class="timer-controls" style="justify-content: center; gap: 16px;">
-                    <button class="timer-btn timer-start" onclick="toggleKabaddiTimer()" style="padding: 14px 32px; font-size: 1.1rem;">
+                    <button class="timer-btn timer-start" onclick="toggleKabaddiTimer()"
+                        style="padding: 14px 32px; font-size: 1.1rem;">
                         <i class="fas fa-play"></i> <span id="timerBtnText">Start Match</span>
                     </button>
-                    <button class="timer-btn" style="background: #3b82f6; color: white; padding: 14px 24px; font-size: 1.1rem;" onclick="resetRaidTimer()">
+                    <button class="timer-btn"
+                        style="background: #3b82f6; color: white; padding: 14px 24px; font-size: 1.1rem;"
+                        onclick="resetRaidTimer()">
                         <i class="fas fa-redo"></i> Reset Raid
                     </button>
-                    <button class="timer-btn timer-pause" onclick="resetKabaddiTimer()" style="padding: 14px 24px; font-size: 1.1rem;">
+                    <button class="timer-btn timer-pause" onclick="resetKabaddiTimer()"
+                        style="padding: 14px 24px; font-size: 1.1rem;">
                         <i class="fas fa-redo"></i> Reset All
                     </button>
                 </div>
@@ -968,20 +999,25 @@
                                 <button class="point-btn" onclick="addKabaddiPoint(1, 'raid', 6)">R6</button>
                                 <button class="point-btn" onclick="addKabaddiPoint(1, 'raid', 7)">R7</button>
                             </div>
-                            <button class="point-btn bonus-btn" onclick="addKabaddiPoint(1, 'bonus', 1)" style="width: 100%; margin-top: 8px;">
+                            <button class="point-btn bonus-btn" onclick="addKabaddiPoint(1, 'bonus', 1)"
+                                style="width: 100%; margin-top: 8px;">
                                 <i class="fas fa-star"></i> Bonus (R+1)
                             </button>
                         </div>
                         <div class="points-column">
                             <h4><i class="fas fa-hand-paper"></i> Tackle Points</h4>
-                            <button class="point-btn" onclick="addKabaddiPoint(1, 'tackle', 1)" style="width: 100%; margin-bottom: 8px;">
+                            <button class="point-btn" onclick="addKabaddiPoint(1, 'tackle', 1)"
+                                style="width: 100%; margin-bottom: 8px;">
                                 Tackle (T=1)
                             </button>
-                            <button class="point-btn super-tackle-btn" onclick="addKabaddiPoint(1, 'super_tackle', 2)" style="width: 100%; margin-bottom: 8px;">
+                            <button class="point-btn super-tackle-btn" onclick="addKabaddiPoint(1, 'super_tackle', 2)"
+                                style="width: 100%; margin-bottom: 8px;">
                                 Super Tackle (SP=2)
                             </button>
                             <div style="margin-bottom: 8px;">
-                                <label style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 4px; display: block;">Self Out Points</label>
+                                <label
+                                    style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 4px; display: block;">Self
+                                    Out Points</label>
                                 <div class="point-btn-group">
                                     <button class="point-btn" onclick="addKabaddiPoint(1, 'self_out', 1)">SO1</button>
                                     <button class="point-btn" onclick="addKabaddiPoint(1, 'self_out', 2)">SO2</button>
@@ -1020,20 +1056,25 @@
                                 <button class="point-btn" onclick="addKabaddiPoint(2, 'raid', 6)">R6</button>
                                 <button class="point-btn" onclick="addKabaddiPoint(2, 'raid', 7)">R7</button>
                             </div>
-                            <button class="point-btn bonus-btn" onclick="addKabaddiPoint(2, 'bonus', 1)" style="width: 100%; margin-top: 8px;">
+                            <button class="point-btn bonus-btn" onclick="addKabaddiPoint(2, 'bonus', 1)"
+                                style="width: 100%; margin-top: 8px;">
                                 <i class="fas fa-star"></i> Bonus (R+1)
                             </button>
                         </div>
                         <div class="points-column">
                             <h4><i class="fas fa-hand-paper"></i> Tackle Points</h4>
-                            <button class="point-btn" onclick="addKabaddiPoint(2, 'tackle', 1)" style="width: 100%; margin-bottom: 8px;">
+                            <button class="point-btn" onclick="addKabaddiPoint(2, 'tackle', 1)"
+                                style="width: 100%; margin-bottom: 8px;">
                                 Tackle (T=1)
                             </button>
-                            <button class="point-btn super-tackle-btn" onclick="addKabaddiPoint(2, 'super_tackle', 2)" style="width: 100%; margin-bottom: 8px;">
+                            <button class="point-btn super-tackle-btn" onclick="addKabaddiPoint(2, 'super_tackle', 2)"
+                                style="width: 100%; margin-bottom: 8px;">
                                 Super Tackle (SP=2)
                             </button>
                             <div style="margin-bottom: 8px;">
-                                <label style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 4px; display: block;">Self Out Points</label>
+                                <label
+                                    style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 4px; display: block;">Self
+                                    Out Points</label>
                                 <div class="point-btn-group">
                                     <button class="point-btn" onclick="addKabaddiPoint(2, 'self_out', 1)">SO1</button>
                                     <button class="point-btn" onclick="addKabaddiPoint(2, 'self_out', 2)">SO2</button>
@@ -1060,19 +1101,25 @@
                             <i class="fas fa-running"></i>
                             Current Raider
                         </div>
-                        <button class="btn btn-sm" onclick="openKabaddiPlayerModal('raider')" style="padding: 6px 12px; font-size: 0.8rem;">
+                        <button class="btn btn-sm" onclick="openKabaddiPlayerModal('raider')"
+                            style="padding: 6px 12px; font-size: 0.8rem;">
                             <i class="fas fa-edit"></i> Change
                         </button>
                     </div>
                     <div style="padding: 16px;">
-                        <div style="background: rgba(249, 115, 22, 0.1); border-radius: 8px; padding: 16px; border-left: 4px solid #f97316;">
-                            <div style="font-size: 1.25rem; font-weight: 700; color: #f97316; margin-bottom: 8px;" id="currentRaiderName">Raider</div>
+                        <div
+                            style="background: rgba(249, 115, 22, 0.1); border-radius: 8px; padding: 16px; border-left: 4px solid #f97316;">
+                            <div style="font-size: 1.25rem; font-weight: 700; color: #f97316; margin-bottom: 8px;"
+                                id="currentRaiderName">Raider</div>
                             <div style="display: flex; justify-content: space-between; font-size: 0.9rem;">
-                                <span style="color: var(--text-secondary);">Raid Points: <strong id="currentRaiderPoints">0</strong></span>
-                                <span style="color: var(--text-secondary);">Total Raids: <strong id="currentRaiderTotal">0</strong></span>
+                                <span style="color: var(--text-secondary);">Raid Points: <strong
+                                        id="currentRaiderPoints">0</strong></span>
+                                <span style="color: var(--text-secondary);">Total Raids: <strong
+                                        id="currentRaiderTotal">0</strong></span>
                             </div>
                         </div>
-                        <button onclick="nextRaider()" style="width: 100%; margin-top: 12px; padding: 10px; background: linear-gradient(135deg, #f97316, #ea580c); border: none; border-radius: var(--radius-md); color: white; font-weight: 600; cursor: pointer;">
+                        <button onclick="nextRaider()"
+                            style="width: 100%; margin-top: 12px; padding: 10px; background: linear-gradient(135deg, #f97316, #ea580c); border: none; border-radius: var(--radius-md); color: white; font-weight: 600; cursor: pointer;">
                             <i class="fas fa-exchange-alt"></i> Next Raider
                         </button>
                     </div>
@@ -1084,13 +1131,16 @@
                             <i class="fas fa-shield-alt"></i>
                             Current Defender
                         </div>
-                        <button class="btn btn-sm" onclick="openKabaddiPlayerModal('defender')" style="padding: 6px 12px; font-size: 0.8rem;">
+                        <button class="btn btn-sm" onclick="openKabaddiPlayerModal('defender')"
+                            style="padding: 6px 12px; font-size: 0.8rem;">
                             <i class="fas fa-edit"></i> Change
                         </button>
                     </div>
                     <div style="padding: 16px;">
-                        <div style="background: rgba(59, 130, 246, 0.1); border-radius: 8px; padding: 16px; border-left: 4px solid #3b82f6;">
-                            <div style="font-size: 1.25rem; font-weight: 700; color: #3b82f6; margin-bottom: 8px;" id="currentDefenderName">Defender</div>
+                        <div
+                            style="background: rgba(59, 130, 246, 0.1); border-radius: 8px; padding: 16px; border-left: 4px solid #3b82f6;">
+                            <div style="font-size: 1.25rem; font-weight: 700; color: #3b82f6; margin-bottom: 8px;"
+                                id="currentDefenderName">Defender</div>
                             <div style="font-size: 0.9rem; color: var(--text-secondary);">
                                 Team: <strong id="currentDefenderTeam">Team 2</strong>
                             </div>
@@ -1099,23 +1149,28 @@
                 </div>
             </div>
 
-            <div style="background: var(--card-bg); border-radius: var(--radius-lg); padding: 20px; margin-top: 24px; border: 2px solid var(--border);">
+            <div
+                style="background: var(--card-bg); border-radius: var(--radius-lg); padding: 20px; margin-top: 24px; border: 2px solid var(--border);">
                 <h4 style="margin-bottom: 16px;"><i class="fas fa-chart-bar"></i> Match Stats</h4>
                 <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; text-align: center;">
                     <div>
-                        <div style="font-size: 1.5rem; font-weight: 800; color: var(--kabaddi-color);" id="totalRaids1">0</div>
+                        <div style="font-size: 1.5rem; font-weight: 800; color: var(--kabaddi-color);" id="totalRaids1">
+                            0</div>
                         <div style="font-size: 0.8rem; color: var(--text-muted);">Team 1 Raids</div>
                     </div>
                     <div>
-                        <div style="font-size: 1.5rem; font-weight: 800; color: var(--kabaddi-color);" id="totalRaids2">0</div>
+                        <div style="font-size: 1.5rem; font-weight: 800; color: var(--kabaddi-color);" id="totalRaids2">
+                            0</div>
                         <div style="font-size: 0.8rem; color: var(--text-muted);">Team 2 Raids</div>
                     </div>
                     <div>
-                        <div style="font-size: 1.5rem; font-weight: 800; color: var(--kabaddi-color);" id="totalAllOuts">0</div>
+                        <div style="font-size: 1.5rem; font-weight: 800; color: var(--kabaddi-color);"
+                            id="totalAllOuts">0</div>
                         <div style="font-size: 0.8rem; color: var(--text-muted);">Total All Outs</div>
                     </div>
                     <div>
-                        <div style="font-size: 1.5rem; font-weight: 800; color: var(--kabaddi-color);" id="totalSuperTackles">0</div>
+                        <div style="font-size: 1.5rem; font-weight: 800; color: var(--kabaddi-color);"
+                            id="totalSuperTackles">0</div>
                         <div style="font-size: 0.8rem; color: var(--text-muted);">Super Tackles</div>
                     </div>
                 </div>
@@ -1143,7 +1198,9 @@
                                 <i class="fas fa-plus"></i> Serve Point
                             </button>
                         </div>
-                        <div style="display: flex; align-items: center; font-size: 2rem; font-weight: 800; color: var(--text-muted);">-</div>
+                        <div
+                            style="display: flex; align-items: center; font-size: 2rem; font-weight: 800; color: var(--text-muted);">
+                            -</div>
                         <div class="set-team">
                             <div style="font-size: 2rem; margin-bottom: 8px;" id="volleyTeam2Icon">🐅</div>
                             <div style="font-weight: 700; margin-bottom: 8px;" id="volleyTeam2Name">Team 2</div>
@@ -1158,7 +1215,8 @@
                         <div class="set-badge current-set">Set 1: 0-0</div>
                     </div>
 
-                    <div style="background: var(--light-bg); border-radius: var(--radius-md); padding: 16px; margin-top: 20px;">
+                    <div
+                        style="background: var(--light-bg); border-radius: var(--radius-md); padding: 16px; margin-top: 20px;">
                         <div style="font-weight: 600; margin-bottom: 12px;">Match Configuration</div>
                         <div style="display: flex; gap: 16px; flex-wrap: wrap;">
                             <div>
@@ -1170,7 +1228,8 @@
                         </div>
                     </div>
 
-                    <button class="control-btn save-btn" onclick="finishVolleyballSet()" style="width: 100%; margin-top: 20px;">
+                    <button class="control-btn save-btn" onclick="finishVolleyballSet()"
+                        style="width: 100%; margin-top: 20px;">
                         <i class="fas fa-flag-checkered"></i> Finish Set
                     </button>
                 </div>
@@ -1197,23 +1256,29 @@
                         <i class="fas fa-user"></i>
                         Current Server
                     </div>
-                    <button class="btn btn-sm" onclick="openVolleyballPlayerModal()" style="padding: 6px 12px; font-size: 0.8rem;">
+                    <button class="btn btn-sm" onclick="openVolleyballPlayerModal()"
+                        style="padding: 6px 12px; font-size: 0.8rem;">
                         <i class="fas fa-edit"></i> Change Server
                     </button>
                 </div>
                 <div style="padding: 16px;">
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
-                        <div style="background: rgba(139, 92, 246, 0.1); border-radius: 8px; padding: 16px; border-left: 4px solid #8b5cf6;">
+                        <div
+                            style="background: rgba(139, 92, 246, 0.1); border-radius: 8px; padding: 16px; border-left: 4px solid #8b5cf6;">
                             <div style="font-weight: 700; color: #8b5cf6; margin-bottom: 4px;">Current Server</div>
                             <div style="font-size: 1.25rem; font-weight: 700;" id="currentServerName">Server</div>
-                            <div style="font-size: 0.875rem; color: var(--text-muted); margin-top: 4px;" id="currentServerTeam">Team 1</div>
+                            <div style="font-size: 0.875rem; color: var(--text-muted); margin-top: 4px;"
+                                id="currentServerTeam">Team 1</div>
                         </div>
                         <div style="background: var(--light-bg); border-radius: 8px; padding: 16px;">
-                            <div style="font-weight: 700; margin-bottom: 8px; color: var(--text-secondary);">Server Stats</div>
-                            <div style="display: flex; justify-content: space-between; font-size: 0.875rem; margin-bottom: 4px;">
+                            <div style="font-weight: 700; margin-bottom: 8px; color: var(--text-secondary);">Server
+                                Stats</div>
+                            <div
+                                style="display: flex; justify-content: space-between; font-size: 0.875rem; margin-bottom: 4px;">
                                 <span>Points:</span> <strong id="serverPoints">0</strong>
                             </div>
-                            <div style="display: flex; justify-content: space-between; font-size: 0.875rem; margin-bottom: 4px;">
+                            <div
+                                style="display: flex; justify-content: space-between; font-size: 0.875rem; margin-bottom: 4px;">
                                 <span>Serves:</span> <strong id="serverServes">0</strong>
                             </div>
                             <div style="display: flex; justify-content: space-between; font-size: 0.875rem;">
@@ -1221,7 +1286,8 @@
                             </div>
                         </div>
                     </div>
-                    <button onclick="switchServer()" style="width: 100%; margin-top: 16px; padding: 12px; background: linear-gradient(135deg, #8b5cf6, #7c3aed); border: none; border-radius: var(--radius-md); color: white; font-weight: 600; cursor: pointer;">
+                    <button onclick="switchServer()"
+                        style="width: 100%; margin-top: 16px; padding: 12px; background: linear-gradient(135deg, #8b5cf6, #7c3aed); border: none; border-radius: var(--radius-md); color: white; font-weight: 600; cursor: pointer;">
                         <i class="fas fa-exchange-alt"></i> Switch Server (Sideout)
                     </button>
                 </div>
@@ -1249,7 +1315,8 @@
             <button class="control-btn save-btn" onclick="saveMatchProgress()">
                 <i class="fas fa-save"></i> Save Progress
             </button>
-            <button class="control-btn" onclick="viewScoreboard()" style="background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); color: white;">
+            <button class="control-btn" onclick="viewScoreboard()"
+                style="background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); color: white;">
                 <i class="fas fa-eye"></i> View Scoreboard
             </button>
             <button class="control-btn end-match-btn" onclick="endMatch()">
@@ -1259,46 +1326,74 @@
     </main>
 
     <!-- Player Management Modal -->
-    <div id="playerModal" class="modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); z-index: 2000; justify-content: center; align-items: flex-start; padding: 20px; overflow-y: auto;">
-        <div style="background: linear-gradient(145deg, #1a1a2e 0%, #16213e 100%); border-radius: var(--radius-lg); padding: 0; max-width: 550px; width: 100%; margin: 20px auto; border: 2px solid rgba(255,255,255,0.1); box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);">
+    <div id="playerModal" class="modal"
+        style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); z-index: 2000; justify-content: center; align-items: flex-start; padding: 20px; overflow-y: auto;">
+        <div
+            style="background: linear-gradient(145deg, #1a1a2e 0%, #16213e 100%); border-radius: var(--radius-lg); padding: 0; max-width: 550px; width: 100%; margin: 20px auto; border: 2px solid rgba(255,255,255,0.1); box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);">
             <!-- Header -->
-            <div style="background: linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(139, 92, 246, 0.2) 100%); padding: 24px 28px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+            <div
+                style="background: linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(139, 92, 246, 0.2) 100%); padding: 24px 28px; border-bottom: 1px solid rgba(255,255,255,0.1);">
                 <div style="display: flex; justify-content: space-between; align-items: center;">
                     <div style="display: flex; align-items: center; gap: 12px;">
-                        <div style="width: 48px; height: 48px; background: linear-gradient(135deg, #3b82f6, #8b5cf6); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">
+                        <div
+                            style="width: 48px; height: 48px; background: linear-gradient(135deg, #3b82f6, #8b5cf6); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">
                             🏏
                         </div>
                         <div>
                             <h3 style="margin: 0; font-size: 1.5rem; font-weight: 800; color: #fff;">Manage Players</h3>
-                            <p style="margin: 4px 0 0 0; font-size: 0.875rem; color: var(--text-secondary);">Update current batsmen and bowler</p>
+                            <p style="margin: 4px 0 0 0; font-size: 0.875rem; color: var(--text-secondary);">Update
+                                current batsmen and bowler</p>
                         </div>
                     </div>
-                    <button onclick="closePlayerModal()" style="background: rgba(255,255,255,0.1); border: none; color: var(--text-secondary); font-size: 1.5rem; cursor: pointer; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.2)'; this.style.color='#fff';" onmouseout="this.style.background='rgba(255,255,255,0.1)'; this.style.color='var(--text-secondary)';">&times;</button>
+                    <button onclick="closePlayerModal()"
+                        style="background: rgba(255,255,255,0.1); border: none; color: var(--text-secondary); font-size: 1.5rem; cursor: pointer; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.2s;"
+                        onmouseover="this.style.background='rgba(255,255,255,0.2)'; this.style.color='#fff';"
+                        onmouseout="this.style.background='rgba(255,255,255,0.1)'; this.style.color='var(--text-secondary)';">&times;</button>
                 </div>
             </div>
 
             <div style="padding: 28px;">
                 <!-- Striker -->
-                <div style="margin-bottom: 24px; background: linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(59, 130, 246, 0.1) 100%); border-radius: 16px; padding: 20px; border: 1px solid rgba(59, 130, 246, 0.4);">
+                <div
+                    style="margin-bottom: 24px; background: linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(59, 130, 246, 0.1) 100%); border-radius: 16px; padding: 20px; border: 1px solid rgba(59, 130, 246, 0.4);">
                     <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 16px;">
-                        <div style="width: 36px; height: 36px; background: linear-gradient(135deg, #3b82f6, #2563eb); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">🟢</div>
+                        <div
+                            style="width: 36px; height: 36px; background: linear-gradient(135deg, #3b82f6, #2563eb); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
+                            🟢</div>
                         <label style="font-weight: 700; color: #60a5fa; font-size: 1.1rem;">Striker (On Strike)</label>
-                        <span style="background: rgba(59, 130, 246, 0.3); color: #93c5fd; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; margin-left: auto;">CURRENT</span>
+                        <span
+                            style="background: rgba(59, 130, 246, 0.3); color: #93c5fd; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; margin-left: auto;">CURRENT</span>
                     </div>
                     <div style="margin-bottom: 14px;">
-                        <label style="display: block; margin-bottom: 6px; font-size: 0.875rem; color: #ffffff; font-weight: 600;">Player Name</label>
-                        <input type="text" id="strikerInput" placeholder="Enter batsman name" style="width: 100%; padding: 14px 16px; border: 2px solid rgba(59, 130, 246, 0.4); border-radius: 12px; background: rgba(0,0,0,0.5); color: #ffffff; font-size: 1rem; font-weight: 600; transition: all 0.2s;" onfocus="this.style.borderColor='#3b82f6'; this.style.boxShadow='0 0 0 4px rgba(59,130,246,0.2)';" onblur="this.style.borderColor='rgba(59,130,246,0.4)'; this.style.boxShadow='none';">
+                        <label
+                            style="display: block; margin-bottom: 6px; font-size: 0.875rem; color: #ffffff; font-weight: 600;">Player
+                            Name</label>
+                        <input type="text" id="strikerInput" placeholder="Enter batsman name"
+                            oninput="filterPlayers(this.value)"
+                            style="width: 100%; padding: 14px 16px; border: 2px solid rgba(59, 130, 246, 0.4); border-radius: 12px; background: rgba(0,0,0,0.5); color: #ffffff; font-size: 1rem; font-weight: 600; transition: all 0.2s;"
+                            onfocus="this.style.borderColor='#3b82f6'; this.style.boxShadow='0 0 0 4px rgba(59,130,246,0.2)';"
+                            onblur="this.style.borderColor='rgba(59,130,246,0.4)'; this.style.boxShadow='none';">
                     </div>
                     <div>
-                        <label style="display: block; margin-bottom: 8px; font-size: 0.875rem; color: #ffffff; font-weight: 600;">Batting Hand</label>
+                        <label
+                            style="display: block; margin-bottom: 8px; font-size: 0.875rem; color: #ffffff; font-weight: 600;">Batting
+                            Hand</label>
                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
-                            <label style="display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: rgba(255,255,255,0.08); border-radius: 10px; cursor: pointer; border: 2px solid rgba(255,255,255,0.1); transition: all 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.15)'; this.style.borderColor='rgba(255,255,255,0.2)';" onmouseout="this.style.background='rgba(255,255,255,0.08)'; this.style.borderColor='rgba(255,255,255,0.1)';">
-                                <input type="radio" name="strikerHand" value="right" checked style="width: 20px; height: 20px; accent-color: #3b82f6; cursor: pointer;">
+                            <label
+                                style="display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: rgba(255,255,255,0.08); border-radius: 10px; cursor: pointer; border: 2px solid rgba(255,255,255,0.1); transition: all 0.2s;"
+                                onmouseover="this.style.background='rgba(255,255,255,0.15)'; this.style.borderColor='rgba(255,255,255,0.2)';"
+                                onmouseout="this.style.background='rgba(255,255,255,0.08)'; this.style.borderColor='rgba(255,255,255,0.1)';">
+                                <input type="radio" name="strikerHand" value="right" checked
+                                    style="width: 20px; height: 20px; accent-color: #3b82f6; cursor: pointer;">
                                 <span style="font-weight: 600; color: #ffffff;">Right Hand</span>
                                 <span style="margin-left: auto; font-size: 1.2rem;">🏏</span>
                             </label>
-                            <label style="display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: rgba(255,255,255,0.08); border-radius: 10px; cursor: pointer; border: 2px solid rgba(255,255,255,0.1); transition: all 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.15)'; this.style.borderColor='rgba(255,255,255,0.2)';" onmouseout="this.style.background='rgba(255,255,255,0.08)'; this.style.borderColor='rgba(255,255,255,0.1)';">
-                                <input type="radio" name="strikerHand" value="left" style="width: 20px; height: 20px; accent-color: #3b82f6; cursor: pointer;">
+                            <label
+                                style="display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: rgba(255,255,255,0.08); border-radius: 10px; cursor: pointer; border: 2px solid rgba(255,255,255,0.1); transition: all 0.2s;"
+                                onmouseover="this.style.background='rgba(255,255,255,0.15)'; this.style.borderColor='rgba(255,255,255,0.2)';"
+                                onmouseout="this.style.background='rgba(255,255,255,0.08)'; this.style.borderColor='rgba(255,255,255,0.1)';">
+                                <input type="radio" name="strikerHand" value="left"
+                                    style="width: 20px; height: 20px; accent-color: #3b82f6; cursor: pointer;">
                                 <span style="font-weight: 600; color: #ffffff;">Left Hand</span>
                                 <span style="margin-left: auto; font-size: 1.2rem; transform: scaleX(-1);">🏏</span>
                             </label>
@@ -1307,26 +1402,47 @@
                 </div>
 
                 <!-- Non-Striker -->
-                <div style="margin-bottom: 24px; background: linear-gradient(135deg, rgba(156, 163, 175, 0.2) 0%, rgba(156, 163, 175, 0.1) 100%); border-radius: 16px; padding: 20px; border: 1px solid rgba(156, 163, 175, 0.4);">
+                <div
+                    style="margin-bottom: 24px; background: linear-gradient(135deg, rgba(156, 163, 175, 0.2) 0%, rgba(156, 163, 175, 0.1) 100%); border-radius: 16px; padding: 20px; border: 1px solid rgba(156, 163, 175, 0.4);">
                     <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 16px;">
-                        <div style="width: 36px; height: 36px; background: linear-gradient(135deg, #9ca3af, #6b7280); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">⚪</div>
+                        <div
+                            style="width: 36px; height: 36px; background: linear-gradient(135deg, #9ca3af, #6b7280); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
+                            ⚪</div>
                         <label style="font-weight: 700; color: #d1d5db; font-size: 1.1rem;">Non-Striker</label>
-                        <span style="background: rgba(156, 163, 175, 0.3); color: #e5e7eb; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; margin-left: auto;">AT NON-STRIKER END</span>
+                        <span
+                            style="background: rgba(156, 163, 175, 0.3); color: #e5e7eb; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; margin-left: auto;">AT
+                            NON-STRIKER END</span>
                     </div>
                     <div style="margin-bottom: 14px;">
-                        <label style="display: block; margin-bottom: 6px; font-size: 0.875rem; color: #ffffff; font-weight: 600;">Player Name</label>
-                        <input type="text" id="nonStrikerInput" placeholder="Enter batsman name" style="width: 100%; padding: 14px 16px; border: 2px solid rgba(156, 163, 175, 0.4); border-radius: 12px; background: rgba(0,0,0,0.5); color: #ffffff; font-size: 1rem; font-weight: 600; transition: all 0.2s;" onfocus="this.style.borderColor='#9ca3af'; this.style.boxShadow='0 0 0 4px rgba(156,163,175,0.2)';" onblur="this.style.borderColor='rgba(156,163,175,0.4)'; this.style.boxShadow='none';">
+                        <label
+                            style="display: block; margin-bottom: 6px; font-size: 0.875rem; color: #ffffff; font-weight: 600;">Player
+                            Name</label>
+                        <input type="text" id="nonStrikerInput" placeholder="Enter batsman name"
+                            oninput="filterPlayers(this.value)"
+                            style="width: 100%; padding: 14px 16px; border: 2px solid rgba(156, 163, 175, 0.4); border-radius: 12px; background: rgba(0,0,0,0.5); color: #ffffff; font-size: 1rem; font-weight: 600; transition: all 0.2s;"
+                            onfocus="this.style.borderColor='#9ca3af'; this.style.boxShadow='0 0 0 4px rgba(156,163,175,0.2)';"
+                            onblur="this.style.borderColor='rgba(156,163,175,0.4)'; this.style.boxShadow='none';">
                     </div>
                     <div>
-                        <label style="display: block; margin-bottom: 8px; font-size: 0.875rem; color: #ffffff; font-weight: 600;">Batting Hand</label>
+                        <label
+                            style="display: block; margin-bottom: 8px; font-size: 0.875rem; color: #ffffff; font-weight: 600;">Batting
+                            Hand</label>
                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
-                            <label style="display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: rgba(255,255,255,0.08); border-radius: 10px; cursor: pointer; border: 2px solid rgba(255,255,255,0.1); transition: all 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.15)'; this.style.borderColor='rgba(255,255,255,0.2)';" onmouseout="this.style.background='rgba(255,255,255,0.08)'; this.style.borderColor='rgba(255,255,255,0.1)';">
-                                <input type="radio" name="nonStrikerHand" value="right" checked style="width: 20px; height: 20px; accent-color: #9ca3af; cursor: pointer;">
+                            <label
+                                style="display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: rgba(255,255,255,0.08); border-radius: 10px; cursor: pointer; border: 2px solid rgba(255,255,255,0.1); transition: all 0.2s;"
+                                onmouseover="this.style.background='rgba(255,255,255,0.15)'; this.style.borderColor='rgba(255,255,255,0.2)';"
+                                onmouseout="this.style.background='rgba(255,255,255,0.08)'; this.style.borderColor='rgba(255,255,255,0.1)';">
+                                <input type="radio" name="nonStrikerHand" value="right" checked
+                                    style="width: 20px; height: 20px; accent-color: #9ca3af; cursor: pointer;">
                                 <span style="font-weight: 600; color: #ffffff;">Right Hand</span>
                                 <span style="margin-left: auto; font-size: 1.2rem;">🏏</span>
                             </label>
-                            <label style="display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: rgba(255,255,255,0.08); border-radius: 10px; cursor: pointer; border: 2px solid rgba(255,255,255,0.1); transition: all 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.15)'; this.style.borderColor='rgba(255,255,255,0.2)';" onmouseout="this.style.background='rgba(255,255,255,0.08)'; this.style.borderColor='rgba(255,255,255,0.1)';">
-                                <input type="radio" name="nonStrikerHand" value="left" style="width: 20px; height: 20px; accent-color: #9ca3af; cursor: pointer;">
+                            <label
+                                style="display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: rgba(255,255,255,0.08); border-radius: 10px; cursor: pointer; border: 2px solid rgba(255,255,255,0.1); transition: all 0.2s;"
+                                onmouseover="this.style.background='rgba(255,255,255,0.15)'; this.style.borderColor='rgba(255,255,255,0.2)';"
+                                onmouseout="this.style.background='rgba(255,255,255,0.08)'; this.style.borderColor='rgba(255,255,255,0.1)';">
+                                <input type="radio" name="nonStrikerHand" value="left"
+                                    style="width: 20px; height: 20px; accent-color: #9ca3af; cursor: pointer;">
                                 <span style="font-weight: 600; color: #ffffff;">Left Hand</span>
                                 <span style="margin-left: auto; font-size: 1.2rem; transform: scaleX(-1);">🏏</span>
                             </label>
@@ -1335,27 +1451,43 @@
                 </div>
 
                 <!-- Bowler -->
-                <div style="margin-bottom: 28px; background: linear-gradient(135deg, rgba(239, 68, 68, 0.2) 0%, rgba(239, 68, 68, 0.1) 100%); border-radius: 16px; padding: 20px; border: 1px solid rgba(239, 68, 68, 0.4);">
+                <div
+                    style="margin-bottom: 28px; background: linear-gradient(135deg, rgba(239, 68, 68, 0.2) 0%, rgba(239, 68, 68, 0.1) 100%); border-radius: 16px; padding: 20px; border: 1px solid rgba(239, 68, 68, 0.4);">
                     <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 16px;">
-                        <div style="width: 36px; height: 36px; background: linear-gradient(135deg, #ef4444, #dc2626); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">🔴</div>
+                        <div
+                            style="width: 36px; height: 36px; background: linear-gradient(135deg, #ef4444, #dc2626); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
+                            🔴</div>
                         <label style="font-weight: 700; color: #f87171; font-size: 1.1rem;">Bowler</label>
-                        <span style="background: rgba(239, 68, 68, 0.3); color: #fca5a5; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; margin-left: auto;">BOWLING</span>
+                        <span
+                            style="background: rgba(239, 68, 68, 0.3); color: #fca5a5; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; margin-left: auto;">BOWLING</span>
                     </div>
                     <div style="margin-bottom: 14px;">
-                        <label style="display: block; margin-bottom: 6px; font-size: 0.875rem; color: #ffffff; font-weight: 600;">Bowler Name</label>
-                        <input type="text" id="bowlerInput" placeholder="Enter bowler name" style="width: 100%; padding: 14px 16px; border: 2px solid rgba(239, 68, 68, 0.4); border-radius: 12px; background: rgba(0,0,0,0.5); color: #ffffff; font-size: 1rem; font-weight: 600; transition: all 0.2s;" onfocus="this.style.borderColor='#ef4444'; this.style.boxShadow='0 0 0 4px rgba(239,68,68,0.2)';" onblur="this.style.borderColor='rgba(239,68,68,0.4)'; this.style.boxShadow='none';">
+                        <label
+                            style="display: block; margin-bottom: 6px; font-size: 0.875rem; color: #ffffff; font-weight: 600;">Bowler
+                            Name</label>
+                        <input type="text" id="bowlerInput" placeholder="Enter bowler name"
+                            oninput="filterPlayers(this.value)"
+                            style="width: 100%; padding: 14px 16px; border: 2px solid rgba(239, 68, 68, 0.4); border-radius: 12px; background: rgba(0,0,0,0.5); color: #ffffff; font-size: 1rem; font-weight: 600; transition: all 0.2s;"
+                            onfocus="this.style.borderColor='#ef4444'; this.style.boxShadow='0 0 0 4px rgba(239,68,68,0.2)';"
+                            onblur="this.style.borderColor='rgba(239,68,68,0.4)'; this.style.boxShadow='none';">
                     </div>
                     <div>
-                        <label style="display: block; margin-bottom: 6px; font-size: 0.875rem; color: #ffffff; font-weight: 600;">Bowler Type</label>
+                        <label
+                            style="display: block; margin-bottom: 6px; font-size: 0.875rem; color: #ffffff; font-weight: 600;">Bowler
+                            Type</label>
                         <div style="position: relative;">
-                            <select id="bowlerType" style="width: 100%; padding: 14px 16px; border: 2px solid rgba(239, 68, 68, 0.4); border-radius: 12px; background: rgba(0,0,0,0.5); color: #ffffff; font-size: 1rem; font-weight: 600; cursor: pointer; appearance: none; transition: all 0.2s;" onfocus="this.style.borderColor='#ef4444'; this.style.boxShadow='0 0 0 4px rgba(239,68,68,0.2)';" onblur="this.style.borderColor='rgba(239,68,68,0.4)'; this.style.boxShadow='none';">
+                            <select id="bowlerType"
+                                style="width: 100%; padding: 14px 16px; border: 2px solid rgba(239, 68, 68, 0.4); border-radius: 12px; background: rgba(0,0,0,0.5); color: #ffffff; font-size: 1rem; font-weight: 600; cursor: pointer; appearance: none; transition: all 0.2s;"
+                                onfocus="this.style.borderColor='#ef4444'; this.style.boxShadow='0 0 0 4px rgba(239,68,68,0.2)';"
+                                onblur="this.style.borderColor='rgba(239,68,68,0.4)'; this.style.boxShadow='none';">
                                 <option value="fast">⚡ Fast Bowler</option>
                                 <option value="medium">🎯 Medium Pacer</option>
                                 <option value="spin_off">🔄 Off Spinner</option>
                                 <option value="spin_leg">🌀 Leg Spinner</option>
                                 <option value="spin_left">↩️ Left-Arm Spinner</option>
                             </select>
-                            <div style="position: absolute; right: 16px; top: 50%; transform: translateY(-50%); pointer-events: none; color: #f87171;">
+                            <div
+                                style="position: absolute; right: 16px; top: 50%; transform: translateY(-50%); pointer-events: none; color: #f87171;">
                                 <i class="fas fa-chevron-down"></i>
                             </div>
                         </div>
@@ -1363,37 +1495,49 @@
                 </div>
 
                 <!-- Team Players Selection -->
-                <div style="margin-bottom: 24px; background: linear-gradient(135deg, rgba(16, 185, 129, 0.2) 0%, rgba(5, 150, 105, 0.1) 100%); border-radius: 16px; padding: 20px; border: 1px solid rgba(16, 185, 129, 0.4);">
+                <div
+                    style="margin-bottom: 24px; background: linear-gradient(135deg, rgba(16, 185, 129, 0.2) 0%, rgba(5, 150, 105, 0.1) 100%); border-radius: 16px; padding: 20px; border: 1px solid rgba(16, 185, 129, 0.4);">
                     <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 16px;">
-                        <div style="width: 36px; height: 36px; background: linear-gradient(135deg, #10b981, #059669); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">👥</div>
-                        <label style="font-weight: 700; color: #34d399; font-size: 1.1rem;">Select from Team Players</label>
-                        <span style="background: rgba(16, 185, 129, 0.3); color: #6ee7b7; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; margin-left: auto;">QUICK SELECT</span>
+                        <div
+                            style="width: 36px; height: 36px; background: linear-gradient(135deg, #10b981, #059669); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
+                            👥</div>
+                        <label style="font-weight: 700; color: #34d399; font-size: 1.1rem;">Select from Team
+                            Players</label>
+                        <span
+                            style="background: rgba(16, 185, 129, 0.3); color: #6ee7b7; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; margin-left: auto;">QUICK
+                            SELECT</span>
                     </div>
-                    
+
                     <!-- Team 1 Players -->
                     <div style="margin-bottom: 16px;">
-                        <label style="display: block; margin-bottom: 8px; font-size: 0.875rem; color: #ffffff; font-weight: 600;">
+                        <label
+                            style="display: block; margin-bottom: 8px; font-size: 0.875rem; color: #ffffff; font-weight: 600;">
                             <span id="cricketTeam1NameDisplay">Team 1</span> Players
                         </label>
-                        <div id="cricketTeam1PlayersList" style="display: flex; flex-wrap: wrap; gap: 8px; max-height: 150px; overflow-y: auto; padding: 8px; background: rgba(0,0,0,0.3); border-radius: 8px;">
-                            <div style="text-align: center; color: rgba(255,255,255,0.5); font-size: 0.875rem; padding: 20px; width: 100%;">
+                        <div id="cricketTeam1PlayersList"
+                            style="display: flex; flex-wrap: wrap; gap: 8px; max-height: 150px; overflow-y: auto; padding: 8px; background: rgba(0,0,0,0.3); border-radius: 8px;">
+                            <div
+                                style="text-align: center; color: rgba(255,255,255,0.5); font-size: 0.875rem; padding: 20px; width: 100%;">
                                 <i class="fas fa-spinner fa-spin"></i> Loading players...
                             </div>
                         </div>
                     </div>
-                    
+
                     <!-- Team 2 Players -->
                     <div>
-                        <label style="display: block; margin-bottom: 8px; font-size: 0.875rem; color: #ffffff; font-weight: 600;">
+                        <label
+                            style="display: block; margin-bottom: 8px; font-size: 0.875rem; color: #ffffff; font-weight: 600;">
                             <span id="cricketTeam2NameDisplay">Team 2</span> Players
                         </label>
-                        <div id="cricketTeam2PlayersList" style="display: flex; flex-wrap: wrap; gap: 8px; max-height: 150px; overflow-y: auto; padding: 8px; background: rgba(0,0,0,0.3); border-radius: 8px;">
-                            <div style="text-align: center; color: rgba(255,255,255,0.5); font-size: 0.875rem; padding: 20px; width: 100%;">
+                        <div id="cricketTeam2PlayersList"
+                            style="display: flex; flex-wrap: wrap; gap: 8px; max-height: 150px; overflow-y: auto; padding: 8px; background: rgba(0,0,0,0.3); border-radius: 8px;">
+                            <div
+                                style="text-align: center; color: rgba(255,255,255,0.5); font-size: 0.875rem; padding: 20px; width: 100%;">
                                 <i class="fas fa-spinner fa-spin"></i> Loading players...
                             </div>
                         </div>
                     </div>
-                    
+
                     <div style="margin-top: 12px; font-size: 0.8rem; color: rgba(255,255,255,0.6); text-align: center;">
                         <i class="fas fa-lightbulb" style="color: #10b981; margin-right: 6px;"></i>
                         Click on a player name to add them to the input field above
@@ -1401,14 +1545,18 @@
                 </div>
 
                 <!-- Action Button -->
-                <div style="background: rgba(255,255,255,0.05); border-radius: 12px; padding: 16px; margin-bottom: 16px; border: 1px solid rgba(255,255,255,0.1);">
+                <div
+                    style="background: rgba(255,255,255,0.05); border-radius: 12px; padding: 16px; margin-bottom: 16px; border: 1px solid rgba(255,255,255,0.1);">
                     <p style="margin: 0 0 12px 0; font-size: 0.875rem; color: #ffffff; text-align: center;">
                         <i class="fas fa-info-circle" style="color: #3b82f6; margin-right: 8px;"></i>
                         After entering player names, click the button below to continue
                     </p>
                 </div>
 
-                <button onclick="savePlayers()" style="width: 100%; padding: 18px; background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%); border: none; border-radius: 12px; color: white; font-weight: 800; font-size: 1.2rem; cursor: pointer; box-shadow: 0 4px 20px rgba(59, 130, 246, 0.5); transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 12px; text-transform: uppercase; letter-spacing: 1px;" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 25px rgba(59, 130, 246, 0.6)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 20px rgba(59, 130, 246, 0.5)';">
+                <button onclick="savePlayers()"
+                    style="width: 100%; padding: 18px; background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%); border: none; border-radius: 12px; color: white; font-weight: 800; font-size: 1.2rem; cursor: pointer; box-shadow: 0 4px 20px rgba(59, 130, 246, 0.5); transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 12px; text-transform: uppercase; letter-spacing: 1px;"
+                    onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 25px rgba(59, 130, 246, 0.6)';"
+                    onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 20px rgba(59, 130, 246, 0.5)';">
                     <i class="fas fa-play-circle" style="font-size: 1.4rem;"></i>
                     START MATCH
                 </button>
@@ -1417,37 +1565,54 @@
     </div>
 
     <!-- Kabaddi Player Management Modal -->
-    <div id="kabaddiPlayerModal" class="modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); z-index: 2000; justify-content: center; align-items: flex-start; padding: 20px; overflow-y: auto;">
-        <div style="background: linear-gradient(145deg, #1a1a2e 0%, #16213e 100%); border-radius: var(--radius-lg); padding: 0; max-width: 900px; width: 100%; margin: 20px auto; border: 2px solid rgba(255,255,255,0.1); box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);">
+    <div id="kabaddiPlayerModal" class="modal"
+        style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); z-index: 2000; justify-content: center; align-items: flex-start; padding: 20px; overflow-y: auto;">
+        <div
+            style="background: linear-gradient(145deg, #1a1a2e 0%, #16213e 100%); border-radius: var(--radius-lg); padding: 0; max-width: 900px; width: 100%; margin: 20px auto; border: 2px solid rgba(255,255,255,0.1); box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);">
             <!-- Header -->
-            <div style="background: linear-gradient(135deg, rgba(249, 115, 22, 0.2) 0%, rgba(59, 130, 246, 0.2) 100%); padding: 24px 28px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+            <div
+                style="background: linear-gradient(135deg, rgba(249, 115, 22, 0.2) 0%, rgba(59, 130, 246, 0.2) 100%); padding: 24px 28px; border-bottom: 1px solid rgba(255,255,255,0.1);">
                 <div style="display: flex; justify-content: space-between; align-items: center;">
                     <div style="display: flex; align-items: center; gap: 12px;">
-                        <div style="width: 48px; height: 48px; background: linear-gradient(135deg, #f97316, #3b82f6); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">
+                        <div
+                            style="width: 48px; height: 48px; background: linear-gradient(135deg, #f97316, #3b82f6); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">
                             🤼
                         </div>
                         <div>
-                            <h3 style="margin: 0; font-size: 1.5rem; font-weight: 800; color: #fff;">Pro Kabaddi Team Setup</h3>
-                            <p style="margin: 4px 0 0 0; font-size: 0.875rem; color: var(--text-secondary);">Manage team squads and select players</p>
+                            <h3 style="margin: 0; font-size: 1.5rem; font-weight: 800; color: #fff;">Pro Kabaddi Team
+                                Setup</h3>
+                            <p style="margin: 4px 0 0 0; font-size: 0.875rem; color: var(--text-secondary);">Manage team
+                                squads and select players</p>
                         </div>
                     </div>
-                    <button onclick="closeKabaddiPlayerModal()" style="background: rgba(255,255,255,0.1); border: none; color: var(--text-secondary); font-size: 1.5rem; cursor: pointer; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.2)'; this.style.color='#fff';" onmouseout="this.style.background='rgba(255,255,255,0.1)'; this.style.color='var(--text-secondary)';">&times;</button>
+                    <button onclick="closeKabaddiPlayerModal()"
+                        style="background: rgba(255,255,255,0.1); border: none; color: var(--text-secondary); font-size: 1.5rem; cursor: pointer; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.2s;"
+                        onmouseover="this.style.background='rgba(255,255,255,0.2)'; this.style.color='#fff';"
+                        onmouseout="this.style.background='rgba(255,255,255,0.1)'; this.style.color='var(--text-secondary)';">&times;</button>
                 </div>
             </div>
 
             <div style="padding: 28px;">
                 <!-- Current Raider Selection -->
-                <div style="margin-bottom: 24px; background: linear-gradient(135deg, rgba(249, 115, 22, 0.2) 0%, rgba(249, 115, 22, 0.1) 100%); border-radius: 16px; padding: 20px; border: 1px solid rgba(249, 115, 22, 0.4);">
+                <div
+                    style="margin-bottom: 24px; background: linear-gradient(135deg, rgba(249, 115, 22, 0.2) 0%, rgba(249, 115, 22, 0.1) 100%); border-radius: 16px; padding: 20px; border: 1px solid rgba(249, 115, 22, 0.4);">
                     <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 16px;">
-                        <div style="width: 36px; height: 36px; background: linear-gradient(135deg, #f97316, #ea580c); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">🎯</div>
-                        <label style="font-weight: 700; color: #fb923c; font-size: 1.1rem;">Current Raider on Mat</label>
-                        <span style="background: rgba(249, 115, 22, 0.3); color: #fdba74; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; margin-left: auto;">SELECT RAIDER</span>
+                        <div
+                            style="width: 36px; height: 36px; background: linear-gradient(135deg, #f97316, #ea580c); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
+                            🎯</div>
+                        <label style="font-weight: 700; color: #fb923c; font-size: 1.1rem;">Current Raider on
+                            Mat</label>
+                        <span
+                            style="background: rgba(249, 115, 22, 0.3); color: #fdba74; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; margin-left: auto;">SELECT
+                            RAIDER</span>
                     </div>
                     <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 12px;">
-                        <select id="kabaddiRaiderSelect" style="width: 100%; padding: 14px 16px; border: 2px solid rgba(249, 115, 22, 0.4); border-radius: 12px; background: rgba(0,0,0,0.5); color: #ffffff; font-size: 1rem; font-weight: 600; cursor: pointer; appearance: none; transition: all 0.2s;">
+                        <select id="kabaddiRaiderSelect"
+                            style="width: 100%; padding: 14px 16px; border: 2px solid rgba(249, 115, 22, 0.4); border-radius: 12px; background: rgba(0,0,0,0.5); color: #ffffff; font-size: 1rem; font-weight: 600; cursor: pointer; appearance: none; transition: all 0.2s;">
                             <option value="">Select Raider...</option>
                         </select>
-                        <select id="kabaddiRaiderTeam" style="width: 100%; padding: 14px 16px; border: 2px solid rgba(249, 115, 22, 0.4); border-radius: 12px; background: rgba(0,0,0,0.5); color: #ffffff; font-size: 1rem; font-weight: 600; cursor: pointer;">
+                        <select id="kabaddiRaiderTeam"
+                            style="width: 100%; padding: 14px 16px; border: 2px solid rgba(249, 115, 22, 0.4); border-radius: 12px; background: rgba(0,0,0,0.5); color: #ffffff; font-size: 1rem; font-weight: 600; cursor: pointer;">
                             <option value="1">Team 1</option>
                             <option value="2">Team 2</option>
                         </select>
@@ -1457,58 +1622,78 @@
                 <!-- Two Teams Layout -->
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px;">
                     <!-- Team 1 Squad -->
-                    <div style="background: linear-gradient(135deg, rgba(239, 68, 68, 0.15) 0%, rgba(239, 68, 68, 0.05) 100%); border-radius: 16px; padding: 20px; border: 1px solid rgba(239, 68, 68, 0.3);">
+                    <div
+                        style="background: linear-gradient(135deg, rgba(239, 68, 68, 0.15) 0%, rgba(239, 68, 68, 0.05) 100%); border-radius: 16px; padding: 20px; border: 1px solid rgba(239, 68, 68, 0.3);">
                         <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 16px;">
-                            <div style="width: 36px; height: 36px; background: linear-gradient(135deg, #ef4444, #dc2626); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">🏴‍☠️</div>
+                            <div
+                                style="width: 36px; height: 36px; background: linear-gradient(135deg, #ef4444, #dc2626); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
+                                🏴‍☠️</div>
                             <label style="font-weight: 700; color: #f87171; font-size: 1.1rem;">Team 1 Squad</label>
-                            <span style="background: rgba(239, 68, 68, 0.2); color: #fca5a5; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; margin-left: auto;">7 ON MAT</span>
+                            <span
+                                style="background: rgba(239, 68, 68, 0.2); color: #fca5a5; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; margin-left: auto;">7
+                                ON MAT</span>
                         </div>
-                        
+
                         <!-- Add Player -->
                         <div style="margin-bottom: 16px; display: flex; gap: 8px;">
-                            <input type="text" id="team1PlayerName" placeholder="Player Name" style="flex: 1; padding: 10px 12px; border: 2px solid rgba(239, 68, 68, 0.3); border-radius: 8px; background: rgba(0,0,0,0.5); color: #ffffff; font-size: 0.9rem;">
-                            <select id="team1PlayerRole" style="width: 120px; padding: 10px 12px; border: 2px solid rgba(239, 68, 68, 0.3); border-radius: 8px; background: rgba(0,0,0,0.5); color: #ffffff; font-size: 0.9rem;">
+                            <input type="text" id="team1PlayerName" placeholder="Player Name"
+                                style="flex: 1; padding: 10px 12px; border: 2px solid rgba(239, 68, 68, 0.3); border-radius: 8px; background: rgba(0,0,0,0.5); color: #ffffff; font-size: 0.9rem;">
+                            <select id="team1PlayerRole"
+                                style="width: 120px; padding: 10px 12px; border: 2px solid rgba(239, 68, 68, 0.3); border-radius: 8px; background: rgba(0,0,0,0.5); color: #ffffff; font-size: 0.9rem;">
                                 <option value="Raider">Raider</option>
                                 <option value="Defender">Defender</option>
                                 <option value="All-Rounder">All-Rounder</option>
                             </select>
-                            <button onclick="addTeam1Player()" style="padding: 10px 16px; background: linear-gradient(135deg, #ef4444, #dc2626); border: none; border-radius: 8px; color: white; font-weight: 600; cursor: pointer;">
+                            <button onclick="addTeam1Player()"
+                                style="padding: 10px 16px; background: linear-gradient(135deg, #ef4444, #dc2626); border: none; border-radius: 8px; color: white; font-weight: 600; cursor: pointer;">
                                 <i class="fas fa-plus"></i>
                             </button>
                         </div>
 
                         <!-- Player List -->
-                        <div id="team1PlayersList" style="max-height: 200px; overflow-y: auto; background: rgba(0,0,0,0.3); border-radius: 8px; padding: 12px;">
-                            <div style="text-align: center; color: rgba(255,255,255,0.5); font-size: 0.875rem; padding: 20px;">
+                        <div id="team1PlayersList"
+                            style="max-height: 200px; overflow-y: auto; background: rgba(0,0,0,0.3); border-radius: 8px; padding: 12px;">
+                            <div
+                                style="text-align: center; color: rgba(255,255,255,0.5); font-size: 0.875rem; padding: 20px;">
                                 No players added yet
                             </div>
                         </div>
                     </div>
 
                     <!-- Team 2 Squad -->
-                    <div style="background: linear-gradient(135deg, rgba(59, 130, 246, 0.15) 0%, rgba(59, 130, 246, 0.05) 100%); border-radius: 16px; padding: 20px; border: 1px solid rgba(59, 130, 246, 0.3);">
+                    <div
+                        style="background: linear-gradient(135deg, rgba(59, 130, 246, 0.15) 0%, rgba(59, 130, 246, 0.05) 100%); border-radius: 16px; padding: 20px; border: 1px solid rgba(59, 130, 246, 0.3);">
                         <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 16px;">
-                            <div style="width: 36px; height: 36px; background: linear-gradient(135deg, #3b82f6, #2563eb); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">🐆</div>
+                            <div
+                                style="width: 36px; height: 36px; background: linear-gradient(135deg, #3b82f6, #2563eb); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
+                                🐆</div>
                             <label style="font-weight: 700; color: #60a5fa; font-size: 1.1rem;">Team 2 Squad</label>
-                            <span style="background: rgba(59, 130, 246, 0.2); color: #93c5fd; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; margin-left: auto;">7 ON MAT</span>
+                            <span
+                                style="background: rgba(59, 130, 246, 0.2); color: #93c5fd; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; margin-left: auto;">7
+                                ON MAT</span>
                         </div>
-                        
+
                         <!-- Add Player -->
                         <div style="margin-bottom: 16px; display: flex; gap: 8px;">
-                            <input type="text" id="team2PlayerName" placeholder="Player Name" style="flex: 1; padding: 10px 12px; border: 2px solid rgba(59, 130, 246, 0.3); border-radius: 8px; background: rgba(0,0,0,0.5); color: #ffffff; font-size: 0.9rem;">
-                            <select id="team2PlayerRole" style="width: 120px; padding: 10px 12px; border: 2px solid rgba(59, 130, 246, 0.3); border-radius: 8px; background: rgba(0,0,0,0.5); color: #ffffff; font-size: 0.9rem;">
+                            <input type="text" id="team2PlayerName" placeholder="Player Name"
+                                style="flex: 1; padding: 10px 12px; border: 2px solid rgba(59, 130, 246, 0.3); border-radius: 8px; background: rgba(0,0,0,0.5); color: #ffffff; font-size: 0.9rem;">
+                            <select id="team2PlayerRole"
+                                style="width: 120px; padding: 10px 12px; border: 2px solid rgba(59, 130, 246, 0.3); border-radius: 8px; background: rgba(0,0,0,0.5); color: #ffffff; font-size: 0.9rem;">
                                 <option value="Raider">Raider</option>
                                 <option value="Defender">Defender</option>
                                 <option value="All-Rounder">All-Rounder</option>
                             </select>
-                            <button onclick="addTeam2Player()" style="padding: 10px 16px; background: linear-gradient(135deg, #3b82f6, #2563eb); border: none; border-radius: 8px; color: white; font-weight: 600; cursor: pointer;">
+                            <button onclick="addTeam2Player()"
+                                style="padding: 10px 16px; background: linear-gradient(135deg, #3b82f6, #2563eb); border: none; border-radius: 8px; color: white; font-weight: 600; cursor: pointer;">
                                 <i class="fas fa-plus"></i>
                             </button>
                         </div>
 
                         <!-- Player List -->
-                        <div id="team2PlayersList" style="max-height: 200px; overflow-y: auto; background: rgba(0,0,0,0.3); border-radius: 8px; padding: 12px;">
-                            <div style="text-align: center; color: rgba(255,255,255,0.5); font-size: 0.875rem; padding: 20px;">
+                        <div id="team2PlayersList"
+                            style="max-height: 200px; overflow-y: auto; background: rgba(0,0,0,0.3); border-radius: 8px; padding: 12px;">
+                            <div
+                                style="text-align: center; color: rgba(255,255,255,0.5); font-size: 0.875rem; padding: 20px;">
                                 No players added yet
                             </div>
                         </div>
@@ -1516,14 +1701,18 @@
                 </div>
 
                 <!-- Action Button -->
-                <div style="background: rgba(255,255,255,0.05); border-radius: 12px; padding: 16px; margin-bottom: 16px; border: 1px solid rgba(255,255,255,0.1);">
+                <div
+                    style="background: rgba(255,255,255,0.05); border-radius: 12px; padding: 16px; margin-bottom: 16px; border: 1px solid rgba(255,255,255,0.1);">
                     <p style="margin: 0 0 12px 0; font-size: 0.875rem; color: #ffffff; text-align: center;">
                         <i class="fas fa-info-circle" style="color: #f97316; margin-right: 8px;"></i>
                         Add at least 7 players to each team, then select a raider to start
                     </p>
                 </div>
 
-                <button onclick="saveKabaddiPlayers()" style="width: 100%; padding: 18px; background: linear-gradient(135deg, #f97316 0%, #ea580c 100%); border: none; border-radius: 12px; color: white; font-weight: 800; font-size: 1.2rem; cursor: pointer; box-shadow: 0 4px 20px rgba(249, 115, 22, 0.5); transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 12px; text-transform: uppercase; letter-spacing: 1px;" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 25px rgba(249, 115, 22, 0.6)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 20px rgba(249, 115, 22, 0.5)';">
+                <button onclick="saveKabaddiPlayers()"
+                    style="width: 100%; padding: 18px; background: linear-gradient(135deg, #f97316 0%, #ea580c 100%); border: none; border-radius: 12px; color: white; font-weight: 800; font-size: 1.2rem; cursor: pointer; box-shadow: 0 4px 20px rgba(249, 115, 22, 0.5); transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 12px; text-transform: uppercase; letter-spacing: 1px;"
+                    onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 25px rgba(249, 115, 22, 0.6)';"
+                    onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 20px rgba(249, 115, 22, 0.5)';">
                     <i class="fas fa-play-circle" style="font-size: 1.4rem;"></i>
                     START MATCH
                 </button>
@@ -1532,44 +1721,67 @@
     </div>
 
     <!-- Volleyball Player Management Modal -->
-    <div id="volleyballPlayerModal" class="modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); z-index: 2000; justify-content: center; align-items: flex-start; padding: 20px; overflow-y: auto;">
-        <div style="background: linear-gradient(145deg, #1a1a2e 0%, #16213e 100%); border-radius: var(--radius-lg); padding: 0; max-width: 500px; width: 100%; margin: 20px auto; border: 2px solid rgba(255,255,255,0.1); box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);">
+    <div id="volleyballPlayerModal" class="modal"
+        style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); z-index: 2000; justify-content: center; align-items: flex-start; padding: 20px; overflow-y: auto;">
+        <div
+            style="background: linear-gradient(145deg, #1a1a2e 0%, #16213e 100%); border-radius: var(--radius-lg); padding: 0; max-width: 500px; width: 100%; margin: 20px auto; border: 2px solid rgba(255,255,255,0.1); box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);">
             <!-- Header -->
-            <div style="background: linear-gradient(135deg, rgba(139, 92, 246, 0.2) 0%, rgba(236, 72, 153, 0.2) 100%); padding: 24px 28px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+            <div
+                style="background: linear-gradient(135deg, rgba(139, 92, 246, 0.2) 0%, rgba(236, 72, 153, 0.2) 100%); padding: 24px 28px; border-bottom: 1px solid rgba(255,255,255,0.1);">
                 <div style="display: flex; justify-content: space-between; align-items: center;">
                     <div style="display: flex; align-items: center; gap: 12px;">
-                        <div style="width: 48px; height: 48px; background: linear-gradient(135deg, #8b5cf6, #ec4899); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">
+                        <div
+                            style="width: 48px; height: 48px; background: linear-gradient(135deg, #8b5cf6, #ec4899); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">
                             🏐
                         </div>
                         <div>
-                            <h3 style="margin: 0; font-size: 1.5rem; font-weight: 800; color: #fff;">Volleyball Server</h3>
-                            <p style="margin: 4px 0 0 0; font-size: 0.875rem; color: var(--text-secondary);">Update current server</p>
+                            <h3 style="margin: 0; font-size: 1.5rem; font-weight: 800; color: #fff;">Volleyball Server
+                            </h3>
+                            <p style="margin: 4px 0 0 0; font-size: 0.875rem; color: var(--text-secondary);">Update
+                                current server</p>
                         </div>
                     </div>
-                    <button onclick="closeVolleyballPlayerModal()" style="background: rgba(255,255,255,0.1); border: none; color: var(--text-secondary); font-size: 1.5rem; cursor: pointer; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.2)'; this.style.color='#fff';" onmouseout="this.style.background='rgba(255,255,255,0.1)'; this.style.color='var(--text-secondary)';">&times;</button>
+                    <button onclick="closeVolleyballPlayerModal()"
+                        style="background: rgba(255,255,255,0.1); border: none; color: var(--text-secondary); font-size: 1.5rem; cursor: pointer; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.2s;"
+                        onmouseover="this.style.background='rgba(255,255,255,0.2)'; this.style.color='#fff';"
+                        onmouseout="this.style.background='rgba(255,255,255,0.1)'; this.style.color='var(--text-secondary)';">&times;</button>
                 </div>
             </div>
 
             <div style="padding: 28px;">
                 <!-- Current Server -->
-                <div style="margin-bottom: 24px; background: linear-gradient(135deg, rgba(139, 92, 246, 0.2) 0%, rgba(236, 72, 153, 0.1) 100%); border-radius: 16px; padding: 20px; border: 1px solid rgba(139, 92, 246, 0.4);">
+                <div
+                    style="margin-bottom: 24px; background: linear-gradient(135deg, rgba(139, 92, 246, 0.2) 0%, rgba(236, 72, 153, 0.1) 100%); border-radius: 16px; padding: 20px; border: 1px solid rgba(139, 92, 246, 0.4);">
                     <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 16px;">
-                        <div style="width: 36px; height: 36px; background: linear-gradient(135deg, #8b5cf6, #ec4899); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">🏐</div>
+                        <div
+                            style="width: 36px; height: 36px; background: linear-gradient(135deg, #8b5cf6, #ec4899); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
+                            🏐</div>
                         <label style="font-weight: 700; color: #a78bfa; font-size: 1.1rem;">Current Server</label>
-                        <span style="background: rgba(139, 92, 246, 0.3); color: #c4b5fd; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; margin-left: auto;">SERVING</span>
+                        <span
+                            style="background: rgba(139, 92, 246, 0.3); color: #c4b5fd; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; margin-left: auto;">SERVING</span>
                     </div>
                     <div style="margin-bottom: 14px;">
-                        <label style="display: block; margin-bottom: 6px; font-size: 0.875rem; color: #ffffff; font-weight: 600;">Server Name</label>
-                        <input type="text" id="volleyballServerInput" placeholder="Enter server name" style="width: 100%; padding: 14px 16px; border: 2px solid rgba(139, 92, 246, 0.4); border-radius: 12px; background: rgba(0,0,0,0.5); color: #ffffff; font-size: 1rem; font-weight: 600; transition: all 0.2s;" onfocus="this.style.borderColor='#8b5cf6'; this.style.boxShadow='0 0 0 4px rgba(139,92,246,0.2)';" onblur="this.style.borderColor='rgba(139,92,246,0.4)'; this.style.boxShadow='none';">
+                        <label
+                            style="display: block; margin-bottom: 6px; font-size: 0.875rem; color: #ffffff; font-weight: 600;">Server
+                            Name</label>
+                        <input type="text" id="volleyballServerInput" placeholder="Enter server name"
+                            style="width: 100%; padding: 14px 16px; border: 2px solid rgba(139, 92, 246, 0.4); border-radius: 12px; background: rgba(0,0,0,0.5); color: #ffffff; font-size: 1rem; font-weight: 600; transition: all 0.2s;"
+                            onfocus="this.style.borderColor='#8b5cf6'; this.style.boxShadow='0 0 0 4px rgba(139,92,246,0.2)';"
+                            onblur="this.style.borderColor='rgba(139,92,246,0.4)'; this.style.boxShadow='none';">
                     </div>
                     <div>
-                        <label style="display: block; margin-bottom: 6px; font-size: 0.875rem; color: #ffffff; font-weight: 600;">Team</label>
+                        <label
+                            style="display: block; margin-bottom: 6px; font-size: 0.875rem; color: #ffffff; font-weight: 600;">Team</label>
                         <div style="position: relative;">
-                            <select id="volleyballServerTeam" style="width: 100%; padding: 14px 16px; border: 2px solid rgba(139, 92, 246, 0.4); border-radius: 12px; background: rgba(0,0,0,0.5); color: #ffffff; font-size: 1rem; font-weight: 600; cursor: pointer; appearance: none; transition: all 0.2s;" onfocus="this.style.borderColor='#8b5cf6'; this.style.boxShadow='0 0 0 4px rgba(139,92,246,0.2)';" onblur="this.style.borderColor='rgba(139,92,246,0.4)'; this.style.boxShadow='none';">
+                            <select id="volleyballServerTeam"
+                                style="width: 100%; padding: 14px 16px; border: 2px solid rgba(139, 92, 246, 0.4); border-radius: 12px; background: rgba(0,0,0,0.5); color: #ffffff; font-size: 1rem; font-weight: 600; cursor: pointer; appearance: none; transition: all 0.2s;"
+                                onfocus="this.style.borderColor='#8b5cf6'; this.style.boxShadow='0 0 0 4px rgba(139,92,246,0.2)';"
+                                onblur="this.style.borderColor='rgba(139,92,246,0.4)'; this.style.boxShadow='none';">
                                 <option value="1">Team 1</option>
                                 <option value="2">Team 2</option>
                             </select>
-                            <div style="position: absolute; right: 16px; top: 50%; transform: translateY(-50%); pointer-events: none; color: #a78bfa;">
+                            <div
+                                style="position: absolute; right: 16px; top: 50%; transform: translateY(-50%); pointer-events: none; color: #a78bfa;">
                                 <i class="fas fa-chevron-down"></i>
                             </div>
                         </div>
@@ -1577,22 +1789,29 @@
                 </div>
 
                 <!-- Info Box -->
-                <div style="background: rgba(139, 92, 246, 0.15); border-radius: 12px; padding: 16px; margin-bottom: 28px; border: 1px solid rgba(139, 92, 246, 0.3);">
+                <div
+                    style="background: rgba(139, 92, 246, 0.15); border-radius: 12px; padding: 16px; margin-bottom: 28px; border: 1px solid rgba(139, 92, 246, 0.3);">
                     <div style="display: flex; align-items: flex-start; gap: 12px;">
                         <i class="fas fa-info-circle" style="color: #a78bfa; font-size: 1.2rem; margin-top: 2px;"></i>
-                        <p style="margin: 0; font-size: 0.875rem; color: #ffffff; line-height: 1.5;">The server will be tracked for statistics including serve points and aces. Statistics are updated automatically when points are scored.</p>
+                        <p style="margin: 0; font-size: 0.875rem; color: #ffffff; line-height: 1.5;">The server will be
+                            tracked for statistics including serve points and aces. Statistics are updated automatically
+                            when points are scored.</p>
                     </div>
                 </div>
 
                 <!-- Action Button -->
-                <div style="background: rgba(255,255,255,0.05); border-radius: 12px; padding: 16px; margin-bottom: 16px; border: 1px solid rgba(255,255,255,0.1);">
+                <div
+                    style="background: rgba(255,255,255,0.05); border-radius: 12px; padding: 16px; margin-bottom: 16px; border: 1px solid rgba(255,255,255,0.1);">
                     <p style="margin: 0 0 12px 0; font-size: 0.875rem; color: #ffffff; text-align: center;">
                         <i class="fas fa-info-circle" style="color: #8b5cf6; margin-right: 8px;"></i>
                         After entering server name, click the button below to continue
                     </p>
                 </div>
 
-                <button onclick="saveVolleyballPlayers()" style="width: 100%; padding: 18px; background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%); border: none; border-radius: 12px; color: white; font-weight: 800; font-size: 1.2rem; cursor: pointer; box-shadow: 0 4px 20px rgba(139, 92, 246, 0.5); transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 12px; text-transform: uppercase; letter-spacing: 1px;" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 25px rgba(139, 92, 246, 0.6)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 20px rgba(139, 92, 246, 0.5)';">
+                <button onclick="saveVolleyballPlayers()"
+                    style="width: 100%; padding: 18px; background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%); border: none; border-radius: 12px; color: white; font-weight: 800; font-size: 1.2rem; cursor: pointer; box-shadow: 0 4px 20px rgba(139, 92, 246, 0.5); transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 12px; text-transform: uppercase; letter-spacing: 1px;"
+                    onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 25px rgba(139, 92, 246, 0.6)';"
+                    onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 20px rgba(139, 92, 246, 0.5)';">
                     <i class="fas fa-play-circle" style="font-size: 1.4rem;"></i>
                     START MATCH
                 </button>
@@ -1692,11 +1911,11 @@
 
         function initializeMatch() {
             console.log('Initializing match...');
-            
+
             const params = new URLSearchParams(window.location.search);
-            matchState.id = params.get('id');
+            matchState.id = params.get('id') || localStorage.getItem('current_match_id');
             matchState.sport = params.get('sport') || localStorage.getItem('current_match_sport') || 'cricket';
-            
+
             console.log('Match ID:', matchState.id);
             console.log('Sport from URL:', params.get('sport'));
             console.log('Sport from localStorage:', localStorage.getItem('current_match_sport'));
@@ -1739,7 +1958,7 @@
             updateMatchHeader();
             setupSportSpecificUI();
             loadSportConfig();
-            
+
             // Pre-fetch team players for Kabaddi and Cricket
             if (matchState.sport === 'kabaddi') {
                 setTimeout(() => {
@@ -1750,12 +1969,56 @@
                     fetchCricketTeamPlayers();
                 }, 500);
             }
-            
+
             // Update URL with match ID if not present
             if (!params.get('id')) {
                 const newUrl = new URL(window.location);
                 newUrl.searchParams.set('id', matchState.id);
                 window.history.replaceState({}, '', newUrl);
+            }
+
+            // Sync with backend
+            if (matchState.id && !matchState.id.startsWith('match_')) {
+                fetchMatchDetails(matchState.id);
+            }
+        }
+
+        async function fetchMatchDetails(matchId) {
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/matches/${matchId}`);
+                if (response.ok) {
+                    const data = await response.json();
+                    // Fix: Backend might return match object directly or in a match property
+                    const match = data.match || data;
+
+                    if (match) {
+                        console.log('Synced match from backend:', match);
+
+                        // Update team IDs from backend source of truth
+                        if (match.team1_id) matchState.team1.id = match.team1_id;
+                        if (match.team2_id) matchState.team2.id = match.team2_id;
+                        if (match.team1Id) matchState.team1.id = match.team1Id;
+                        if (match.team2Id) matchState.team2.id = match.team2Id;
+
+                        // Update names if available
+                        if (match.team1_name) matchState.team1.name = match.team1_name;
+                        if (match.team2_name) matchState.team2.name = match.team2_name;
+
+                        // Update icons if available (might not be in match doc, keeping local fallback)
+
+                        // Update UI
+                        updateMatchHeader();
+
+                        // Re-trigger player fetch with correct IDs
+                        if (matchState.sport === 'cricket') {
+                            fetchCricketTeamPlayers();
+                        } else if (matchState.sport === 'kabaddi') {
+                            fetchTeamPlayers();
+                        }
+                    }
+                }
+            } catch (error) {
+                console.error('Error fetching match details:', error);
             }
         }
 
@@ -1771,7 +2034,7 @@
         function updateMatchHeader() {
             document.getElementById('sportIcon').textContent = getSportIcon(matchState.sport);
             document.getElementById('sportName').textContent = capitalize(matchState.sport);
-            
+
             document.getElementById('team1Icon').textContent = matchState.team1.icon;
             document.getElementById('team1Name').textContent = matchState.team1.name;
             document.getElementById('team2Icon').textContent = matchState.team2.icon;
@@ -1793,7 +2056,7 @@
 
         function setupSportSpecificUI() {
             console.log('Setting up UI for sport:', matchState.sport);
-            
+
             // Show/hide sport-specific toss choices
             const cricketChoices = document.querySelectorAll('[data-choice="bat"], [data-choice="bowl"]');
             const kabaddiChoices = document.querySelectorAll('[data-choice="ride"], [data-choice="court"]');
@@ -1851,51 +2114,51 @@
         function selectTossWinner(team) {
             console.log('Toss winner selected: Team', team);
             matchState.tossWinner = team;
-            
+
             // Remove selected class from both buttons
             document.getElementById('tossTeam1').classList.remove('selected');
             document.getElementById('tossTeam2').classList.remove('selected');
-            
+
             // Add selected class to chosen team
             if (team === 1) {
                 document.getElementById('tossTeam1').classList.add('selected');
             } else if (team === 2) {
                 document.getElementById('tossTeam2').classList.add('selected');
             }
-            
+
             checkTossComplete();
         }
 
         function selectTossChoice(choice) {
             console.log('Toss choice selected:', choice);
             matchState.tossChoice = choice;
-            
+
             // Remove selected class from all buttons
             document.querySelectorAll('#tossChoiceOptions .choice-btn').forEach(btn => {
                 btn.classList.remove('selected');
             });
-            
+
             // Add selected class to clicked button
             const selectedBtn = document.querySelector(`#tossChoiceOptions .choice-btn[data-choice="${choice}"]`);
             if (selectedBtn) {
                 selectedBtn.classList.add('selected');
             }
-            
+
             checkTossComplete();
         }
 
         function checkTossComplete() {
             const confirmBtn = document.getElementById('confirmTossBtn');
             const isComplete = matchState.tossWinner && matchState.tossChoice;
-            
+
             console.log('Checking toss completion:', {
                 winner: matchState.tossWinner,
                 choice: matchState.tossChoice,
                 isComplete: isComplete
             });
-            
+
             confirmBtn.disabled = !isComplete;
-            
+
             if (isComplete) {
                 confirmBtn.style.opacity = '1';
                 confirmBtn.style.cursor = 'pointer';
@@ -1910,10 +2173,10 @@
                 alert('Please select both toss winner and choice');
                 return;
             }
-            
+
             const winner = matchState.tossWinner === 1 ? matchState.team1.name : matchState.team2.name;
             const choice = matchState.tossChoice;
-            
+
             let choiceText = '';
             if (matchState.sport === 'cricket') {
                 choiceText = choice === 'bat' ? 'to bat first' : 'to bowl first';
@@ -1926,7 +2189,7 @@
             }
 
             document.getElementById('tossSection').classList.add('hidden');
-            
+
             if (matchState.sport === 'cricket') {
                 document.getElementById('cricketScoring').classList.remove('hidden');
                 document.getElementById('cricketTossInfo').textContent = `${winner} won and chose ${choiceText}`;
@@ -1952,9 +2215,35 @@
 
             addToLog(`Toss: ${winner} won and chose ${choiceText}`);
             matchState.status = 'live';
-            
+
+            // Update match status in backend to 'live'
+            updateMatchStatusInBackend('live');
+
             // Auto-save initial state
             saveMatchProgress().catch(err => console.error('Auto-save failed:', err));
+        }
+
+        async function updateMatchStatusInBackend(status) {
+            if (!matchState.id) return;
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/matches/${matchState.id}/status`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ status: status })
+                });
+
+                if (response.ok) {
+                    console.log(`Match status updated to ${status}`);
+                    addToLog(`Match ${status}`);
+                } else {
+                    console.error('Failed to update match status');
+                }
+            } catch (error) {
+                console.error('Error updating match status:', error);
+            }
         }
 
         // Cricket Functions
@@ -1963,22 +2252,25 @@
             cricketState.runs += runs;
             cricketState.partnership += runs;
             cricketState.balls++;
-            
+
             // Update striker stats
             cricketState.batsmen.striker.runs += runs;
             cricketState.batsmen.striker.balls++;
             if (runs === 4) cricketState.batsmen.striker.fours++;
             if (runs === 6) cricketState.batsmen.striker.sixes++;
-            
+
             // Update bowler stats
             cricketState.bowler.runs += runs;
             cricketState.bowler.balls++;
-            
+
             addBallToOver(runs.toString());
             updateCricketDisplay();
             updatePlayerDisplay();
             addToLog(`${cricketState.batsmen.striker.name || 'Batsman'}: ${runs} run${runs > 1 ? 's' : ''}`);
-            
+
+            // Auto-save progress to backend
+            saveMatchProgress().catch(err => console.error('Auto-save failed:', err));
+
             // Check if target reached in 2nd innings
             if (cricketState.currentInnings === 2 && cricketState.target && cricketState.runs >= cricketState.target) {
                 const winningTeam = cricketState.battingTeam === 1 ? matchState.team1.name : matchState.team2.name;
@@ -1988,61 +2280,64 @@
                 endMatch();
                 return;
             }
-            
+
             // Rotate strike on odd runs
             if (runs % 2 !== 0) {
                 rotateStrike();
             }
-            
+
             if (cricketState.balls >= 6) {
                 completeOver();
             }
         }
-        
+
         function rotateStrike() {
             const temp = cricketState.batsmen.striker;
             cricketState.batsmen.striker = cricketState.batsmen.nonStriker;
             cricketState.batsmen.nonStriker = temp;
             updatePlayerDisplay();
         }
-        
+
         function openPlayerModal() {
             document.getElementById('playerModal').style.display = 'flex';
             // Pre-fill current values
             document.getElementById('strikerInput').value = cricketState.batsmen.striker.name;
             document.getElementById('nonStrikerInput').value = cricketState.batsmen.nonStriker.name;
             document.getElementById('bowlerInput').value = cricketState.bowler.name;
-            
+
             // Set hand preference
             const strikerHand = cricketState.batsmen.striker.isLeftHanded ? 'left' : 'right';
             document.querySelector(`input[name="strikerHand"][value="${strikerHand}"]`).checked = true;
-            
+
             const nonStrikerHand = cricketState.batsmen.nonStriker.isLeftHanded ? 'left' : 'right';
             document.querySelector(`input[name="nonStrikerHand"][value="${nonStrikerHand}"]`).checked = true;
-            
+
             document.getElementById('bowlerType').value = cricketState.bowler.type;
-            
+
             // Fetch and display team players
             fetchCricketTeamPlayers();
-            
+
             // Update team names in the display
             document.getElementById('cricketTeam1NameDisplay').textContent = matchState.team1.name;
             document.getElementById('cricketTeam2NameDisplay').textContent = matchState.team2.name;
         }
-        
+
         // Fetch team players for Cricket
         async function fetchCricketTeamPlayers() {
             try {
                 // Get team IDs from matchState
                 const team1Id = matchState.team1.id;
                 const team2Id = matchState.team2.id;
-                
+
+                console.log('DEBUG: Fetching players. Team1 ID:', team1Id, 'Type:', typeof team1Id);
+                console.log('DEBUG: Fetching players. Team2 ID:', team2Id, 'Type:', typeof team2Id);
+
                 console.log('Fetching cricket players for teams:', team1Id, team2Id);
-                
+
                 // Show loading state
                 document.getElementById('cricketTeam1PlayersList').innerHTML = '<div style="text-align: center; color: rgba(255,255,255,0.5); font-size: 0.875rem; padding: 20px; width: 100%;"><i class="fas fa-spinner fa-spin"></i> Loading players...</div>';
                 document.getElementById('cricketTeam2PlayersList').innerHTML = '<div style="text-align: center; color: rgba(255,255,255,0.5); font-size: 0.875rem; padding: 20px; width: 100%;"><i class="fas fa-spinner fa-spin"></i> Loading players...</div>';
-                
+
                 // Fetch Team 1 players
                 if (team1Id && cricketState.team1Players.length === 0) {
                     try {
@@ -2056,7 +2351,8 @@
                                 }));
                                 console.log('Loaded Team 1 players:', cricketState.team1Players);
                             } else {
-                                console.log('No players found for Team 1');
+                                console.error(`No players found for Team 1 (ID: ${team1Id})`);
+                                addToLog(`Warning: No players found for Team 1 (ID: ${team1Id})`);
                                 cricketState.team1Players = [];
                             }
                         } else {
@@ -2068,7 +2364,7 @@
                         cricketState.team1Players = [];
                     }
                 }
-                
+
                 // Fetch Team 2 players
                 if (team2Id && cricketState.team2Players.length === 0) {
                     try {
@@ -2082,7 +2378,8 @@
                                 }));
                                 console.log('Loaded Team 2 players:', cricketState.team2Players);
                             } else {
-                                console.log('No players found for Team 2');
+                                console.error(`No players found for Team 2 (ID: ${team2Id})`);
+                                addToLog(`Warning: No players found for Team 2 (ID: ${team2Id})`);
                                 cricketState.team2Players = [];
                             }
                         } else {
@@ -2094,29 +2391,38 @@
                         cricketState.team2Players = [];
                     }
                 }
-                
+
                 // Update the displays
                 updateCricketTeam1PlayerList();
                 updateCricketTeam2PlayerList();
-                
+
             } catch (error) {
                 console.error('Error fetching cricket team players:', error);
                 document.getElementById('cricketTeam1PlayersList').innerHTML = '<div style="text-align: center; color: rgba(255,255,255,0.5); font-size: 0.875rem; padding: 20px; width: 100%;">Failed to load players. You can type player names manually.</div>';
                 document.getElementById('cricketTeam2PlayersList').innerHTML = '<div style="text-align: center; color: rgba(255,255,255,0.5); font-size: 0.875rem; padding: 20px; width: 100%;">Failed to load players. You can type player names manually.</div>';
             }
         }
-        
-        // Update Team 1 player list display
-        function updateCricketTeam1PlayerList() {
+
+        // Update Team 1 player list display with optional filter
+        function updateCricketTeam1PlayerList(filterText = '') {
             const container = document.getElementById('cricketTeam1PlayersList');
             if (!container) return;
-            
+
             if (cricketState.team1Players.length === 0) {
                 container.innerHTML = '<div style="text-align: center; color: rgba(255,255,255,0.5); font-size: 0.875rem; padding: 20px; width: 100%;">No registered players found for ' + matchState.team1.name + '</div>';
                 return;
             }
-            
-            container.innerHTML = cricketState.team1Players.map((player, index) => `
+
+            const filteredPlayers = filterText
+                ? cricketState.team1Players.filter(p => p.name.toLowerCase().includes(filterText.toLowerCase()))
+                : cricketState.team1Players;
+
+            if (filteredPlayers.length === 0) {
+                container.innerHTML = '<div style="text-align: center; color: rgba(255,255,255,0.5); font-size: 0.875rem; padding: 20px; width: 100%;">No players match "' + filterText + '"</div>';
+                return;
+            }
+
+            container.innerHTML = filteredPlayers.map((player, index) => `
                 <div onclick="selectCricketPlayer('${player.name.replace(/'/g, "\\'")}', 1)" 
                      style="padding: 8px 12px; background: rgba(59, 130, 246, 0.2); border: 1px solid rgba(59, 130, 246, 0.4); border-radius: 8px; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 8px;"
                      onmouseover="this.style.background='rgba(59, 130, 246, 0.4)'; this.style.transform='translateY(-2px)';"
@@ -2129,18 +2435,27 @@
                 </div>
             `).join('');
         }
-        
-        // Update Team 2 player list display
-        function updateCricketTeam2PlayerList() {
+
+        // Update Team 2 player list display with optional filter
+        function updateCricketTeam2PlayerList(filterText = '') {
             const container = document.getElementById('cricketTeam2PlayersList');
             if (!container) return;
-            
+
             if (cricketState.team2Players.length === 0) {
                 container.innerHTML = '<div style="text-align: center; color: rgba(255,255,255,0.5); font-size: 0.875rem; padding: 20px; width: 100%;">No registered players found for ' + matchState.team2.name + '</div>';
                 return;
             }
-            
-            container.innerHTML = cricketState.team2Players.map((player, index) => `
+
+            const filteredPlayers = filterText
+                ? cricketState.team2Players.filter(p => p.name.toLowerCase().includes(filterText.toLowerCase()))
+                : cricketState.team2Players;
+
+            if (filteredPlayers.length === 0) {
+                container.innerHTML = '<div style="text-align: center; color: rgba(255,255,255,0.5); font-size: 0.875rem; padding: 20px; width: 100%;">No players match "' + filterText + '"</div>';
+                return;
+            }
+
+            container.innerHTML = filteredPlayers.map((player, index) => `
                 <div onclick="selectCricketPlayer('${player.name.replace(/'/g, "\\'")}', 2)" 
                      style="padding: 8px 12px; background: rgba(239, 68, 68, 0.2); border: 1px solid rgba(239, 68, 68, 0.4); border-radius: 8px; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 8px;"
                      onmouseover="this.style.background='rgba(239, 68, 68, 0.4)'; this.style.transform='translateY(-2px)';"
@@ -2153,17 +2468,23 @@
                 </div>
             `).join('');
         }
-        
+
+        // Filter players in both lists
+        function filterPlayers(searchText) {
+            updateCricketTeam1PlayerList(searchText);
+            updateCricketTeam2PlayerList(searchText);
+        }
+
         // Select a player from the list
         function selectCricketPlayer(playerName, teamNum) {
             // Determine which input field is currently focused or has a value
             const strikerInput = document.getElementById('strikerInput');
             const nonStrikerInput = document.getElementById('nonStrikerInput');
             const bowlerInput = document.getElementById('bowlerInput');
-            
+
             // Determine which team is currently batting
             const battingTeam = cricketState.battingTeam;
-            
+
             // If the player is from the batting team, add to striker or non-striker
             if (teamNum === battingTeam) {
                 // If striker is empty or was the last focused, add there
@@ -2184,42 +2505,42 @@
                 bowlerInput.focus();
             }
         }
-        
+
         function closePlayerModal() {
             document.getElementById('playerModal').style.display = 'none';
         }
-        
+
         function savePlayers() {
             // Save striker
             cricketState.batsmen.striker.name = document.getElementById('strikerInput').value || 'Striker';
             cricketState.batsmen.striker.isLeftHanded = document.querySelector('input[name="strikerHand"]:checked').value === 'left';
-            
+
             // Save non-striker
             cricketState.batsmen.nonStriker.name = document.getElementById('nonStrikerInput').value || 'Non-Striker';
             cricketState.batsmen.nonStriker.isLeftHanded = document.querySelector('input[name="nonStrikerHand"]:checked').value === 'left';
-            
+
             // Save bowler
             cricketState.bowler.name = document.getElementById('bowlerInput').value || 'Bowler';
             cricketState.bowler.type = document.getElementById('bowlerType').value;
-            
+
             updatePlayerDisplay();
             closePlayerModal();
             addToLog(`Players updated - ${cricketState.bowler.name} bowling to ${cricketState.batsmen.striker.name}`);
         }
-        
+
         function updatePlayerDisplay() {
             // Striker
             document.getElementById('strikerName').textContent = cricketState.batsmen.striker.name || 'Striker';
             document.getElementById('strikerHand').textContent = cricketState.batsmen.striker.isLeftHanded ? '(LH)' : '(RH)';
             document.getElementById('strikerRuns').textContent = cricketState.batsmen.striker.runs;
             document.getElementById('strikerBalls').textContent = cricketState.batsmen.striker.balls;
-            
+
             // Non-striker
             document.getElementById('nonStrikerName').textContent = cricketState.batsmen.nonStriker.name || 'Non-Striker';
             document.getElementById('nonStrikerHand').textContent = cricketState.batsmen.nonStriker.isLeftHanded ? '(LH)' : '(RH)';
             document.getElementById('nonStrikerRuns').textContent = cricketState.batsmen.nonStriker.runs;
             document.getElementById('nonStrikerBalls').textContent = cricketState.batsmen.nonStriker.balls;
-            
+
             // Bowler
             document.getElementById('bowlerName').textContent = cricketState.bowler.name || 'Bowler';
             const bowlerTypes = {
@@ -2234,7 +2555,7 @@
             document.getElementById('bowlerBalls').textContent = cricketState.bowler.balls;
             document.getElementById('bowlerRuns').textContent = cricketState.bowler.runs;
             document.getElementById('bowlerWickets').textContent = cricketState.bowler.wickets;
-            
+
             // Calculate economy
             const bowlerTotalBalls = (cricketState.bowler.overs * 6) + cricketState.bowler.balls;
             const econ = bowlerTotalBalls > 0 ? ((cricketState.bowler.runs / bowlerTotalBalls) * 6).toFixed(2) : '0.00';
@@ -2246,7 +2567,7 @@
             const widePanel = document.getElementById('wideOptions');
             const noBallPanel = document.getElementById('noBallOptions');
             const runoutPanel = document.getElementById('runoutOptions');
-            
+
             if (widePanel) {
                 const isHidden = widePanel.classList.contains('hidden');
                 console.log('Wide panel currently hidden:', !isHidden);
@@ -2269,7 +2590,7 @@
             const widePanel = document.getElementById('wideOptions');
             const noBallPanel = document.getElementById('noBallOptions');
             const runoutPanel = document.getElementById('runoutOptions');
-            
+
             if (noBallPanel) {
                 const isHidden = noBallPanel.classList.contains('hidden');
                 console.log('No ball panel currently hidden:', !isHidden);
@@ -2292,7 +2613,7 @@
             const widePanel = document.getElementById('wideOptions');
             const noBallPanel = document.getElementById('noBallOptions');
             const runoutPanel = document.getElementById('runoutOptions');
-            
+
             if (runoutPanel) {
                 const isHidden = runoutPanel.classList.contains('hidden');
                 console.log('Runout panel currently hidden:', !isHidden);
@@ -2314,36 +2635,39 @@
             cricketState.wickets++;
             cricketState.balls++;
             cricketState.partnership = 0;
-            
+
             // Update bowler stats
             cricketState.bowler.wickets++;
             cricketState.bowler.balls++;
-            
+
             const strikerName = cricketState.batsmen.striker.name || 'Batsman';
             const bowlerName = cricketState.bowler.name || 'Bowler';
-            
+
             addBallToOver('W', 'wicket');
             updateCricketDisplay();
             updatePlayerDisplay();
             addToLog(`WICKET! ${strikerName} out! ${bowlerName} takes the wicket (${cricketState.bowler.wickets} wickets)`);
-            
+
+            // Auto-save progress to backend
+            saveMatchProgress().catch(err => console.error('Auto-save failed:', err));
+
             // Reset striker (new batsman comes in)
-            cricketState.batsmen.striker = { 
-                name: '', 
-                runs: 0, 
-                balls: 0, 
-                fours: 0, 
-                sixes: 0, 
-                isLeftHanded: false 
+            cricketState.batsmen.striker = {
+                name: '',
+                runs: 0,
+                balls: 0,
+                fours: 0,
+                sixes: 0,
+                isLeftHanded: false
             };
-            
+
             // Show modal to enter new batsman
             setTimeout(() => {
                 alert(`New Batsman Required!\n\nCurrent Score: ${cricketState.runs}/${cricketState.wickets}`);
                 openPlayerModal();
                 document.getElementById('strikerInput').focus();
             }, 100);
-            
+
             // Check if all out (10 wickets)
             if (cricketState.wickets >= 10) {
                 addToLog('All Out! Innings ended');
@@ -2351,7 +2675,7 @@
                 endInnings();
                 return;
             }
-            
+
             if (cricketState.balls >= 6) {
                 completeOver();
             }
@@ -2361,22 +2685,25 @@
             const totalRuns = runs + 1; // +1 for the extra itself
             cricketState.runs += totalRuns;
             cricketState.extras[type]++;
-            
+
             // Update bowler stats
             cricketState.bowler.runs += totalRuns;
-            
-            let label = type === 'wide' ? 'W' : 'N';
+
+            let label = type === 'wide' ? 'wd' : 'N';
             if (runs > 0) label += `+${runs}`;
-            
+
             addBallToOver(label, type);
             updateCricketDisplay();
             updateExtrasDisplay();
             updatePlayerDisplay();
-            
+
             let logText = type === 'wide' ? 'Wide' : 'No ball';
             if (runs > 0) logText += ` + ${runs} run${runs > 1 ? 's' : ''}`;
             addToLog(logText);
-            
+
+            // Auto-save progress to backend
+            saveMatchProgress().catch(err => console.error('Auto-save failed:', err));
+
             // Check if target reached in 2nd innings
             if (cricketState.currentInnings === 2 && cricketState.target && cricketState.runs >= cricketState.target) {
                 const winningTeam = cricketState.battingTeam === 1 ? matchState.team1.name : matchState.team2.name;
@@ -2386,7 +2713,7 @@
                 endMatch();
                 return;
             }
-            
+
             // Close the extras panel
             if (type === 'wide') {
                 document.getElementById('wideOptions').classList.add('hidden');
@@ -2400,42 +2727,42 @@
             cricketState.runs += runs;
             cricketState.balls++;
             cricketState.partnership = 0;
-            
+
             // Update bowler stats (runout goes to bowler's runs but not wicket)
             cricketState.bowler.runs += runs;
             cricketState.bowler.balls++;
-            
+
             const strikerName = cricketState.batsmen.striker.name || 'Batsman';
-            
+
             let label = 'W';
             if (runs > 0) label += `+${runs}`;
-            
+
             addBallToOver(label, 'wicket');
             updateCricketDisplay();
             updatePlayerDisplay();
             addToLog(`Run Out! ${strikerName} run out for ${cricketState.batsmen.striker.runs} runs`);
-            
+
             // Reset striker (new batsman comes in)
-            cricketState.batsmen.striker = { 
-                name: '', 
-                runs: 0, 
-                balls: 0, 
-                fours: 0, 
-                sixes: 0, 
-                isLeftHanded: false 
+            cricketState.batsmen.striker = {
+                name: '',
+                runs: 0,
+                balls: 0,
+                fours: 0,
+                sixes: 0,
+                isLeftHanded: false
             };
-            
+
             // Show modal to enter new batsman
             setTimeout(() => {
                 alert(`New Batsman Required!\n\nCurrent Score: ${cricketState.runs}/${cricketState.wickets}`);
                 openPlayerModal();
                 document.getElementById('strikerInput').focus();
             }, 100);
-            
+
             // Close the runout panel
             const runoutPanel = document.getElementById('runoutOptions');
             if (runoutPanel) runoutPanel.classList.add('hidden');
-            
+
             // Check if all out (10 wickets)
             if (cricketState.wickets >= 10) {
                 addToLog('All Out! Innings ended');
@@ -2443,7 +2770,7 @@
                 endInnings();
                 return;
             }
-            
+
             if (cricketState.balls >= 6) {
                 completeOver();
             }
@@ -2453,16 +2780,16 @@
             cricketState.runs += runs;
             cricketState.balls++;
             cricketState.extras.bye += runs;
-            
+
             // Update bowler stats (byes count as ball but not runs)
             cricketState.bowler.balls++;
-            
+
             addBallToOver('B' + (runs > 1 ? runs : ''), 'bye');
             updateCricketDisplay();
             updateExtrasDisplay();
             updatePlayerDisplay();
             addToLog(`${runs} bye${runs > 1 ? 's' : ''}`);
-            
+
             // Check if target reached in 2nd innings
             if (cricketState.currentInnings === 2 && cricketState.target && cricketState.runs >= cricketState.target) {
                 const winningTeam = cricketState.battingTeam === 1 ? matchState.team1.name : matchState.team2.name;
@@ -2472,7 +2799,7 @@
                 endMatch();
                 return;
             }
-            
+
             if (cricketState.balls >= 6) {
                 completeOver();
             }
@@ -2482,16 +2809,16 @@
             cricketState.runs += runs;
             cricketState.balls++;
             cricketState.extras.legbye += runs;
-            
+
             // Update bowler stats (leg byes count as ball but not runs)
             cricketState.bowler.balls++;
-            
+
             addBallToOver('LB' + (runs > 1 ? runs : ''), 'legbye');
             updateCricketDisplay();
             updateExtrasDisplay();
             updatePlayerDisplay();
             addToLog(`${runs} leg bye${runs > 1 ? 's' : ''}`);
-            
+
             // Check if target reached in 2nd innings
             if (cricketState.currentInnings === 2 && cricketState.target && cricketState.runs >= cricketState.target) {
                 const winningTeam = cricketState.battingTeam === 1 ? matchState.team1.name : matchState.team2.name;
@@ -2501,7 +2828,7 @@
                 endMatch();
                 return;
             }
-            
+
             if (cricketState.balls >= 6) {
                 completeOver();
             }
@@ -2515,13 +2842,13 @@
         function updateBallsDisplay() {
             const balls = document.querySelectorAll('#ballsDisplay .ball');
             const recentBalls = cricketState.ballHistory.slice(-6);
-            
+
             balls.forEach((ball, index) => {
                 if (recentBalls[index]) {
                     ball.textContent = recentBalls[index].value;
                     ball.classList.add('filled');
                     ball.classList.remove('wide', 'noball', 'wicket');
-                    
+
                     if (recentBalls[index].type === 'wide') ball.classList.add('wide');
                     else if (recentBalls[index].type === 'noball') ball.classList.add('noball');
                     else if (recentBalls[index].type === 'wicket') ball.classList.add('wicket');
@@ -2536,33 +2863,33 @@
             // Complete bowler's over
             cricketState.bowler.overs++;
             cricketState.bowler.balls = 0;
-            
+
             cricketState.overs++;
             cricketState.balls = 0;
             cricketState.ballHistory = [];
-            
+
             // Rotate strike at end of over
             rotateStrike();
-            
+
             updateBallsDisplay();
             updatePlayerDisplay();
             addToLog(`End of over ${cricketState.overs} - ${cricketState.bowler.name}: ${cricketState.bowler.overs} overs`);
-            
+
             // Prompt for new bowler
             setTimeout(() => {
                 openPlayerModal();
                 document.getElementById('bowlerInput').focus();
             }, 500);
-            
+
             // Check if innings should end (all overs completed)
             if (cricketState.overs >= cricketState.totalOvers) {
                 endInnings();
             }
         }
-        
+
         function endInnings() {
             const currentBattingTeamName = cricketState.battingTeam === 1 ? matchState.team1.name : matchState.team2.name;
-            
+
             if (cricketState.currentInnings === 1) {
                 // End of 1st innings - save score and switch teams
                 cricketState.innings1Score = {
@@ -2571,14 +2898,14 @@
                     overs: `${cricketState.overs}.${cricketState.balls}`
                 };
                 cricketState.target = cricketState.runs + 1;
-                
+
                 addToLog(`END OF 1st INNINGS: ${currentBattingTeamName} scored ${cricketState.runs}/${cricketState.wickets}`);
-                
+
                 // Switch batting team
                 cricketState.battingTeam = cricketState.battingTeam === 1 ? 2 : 1;
                 cricketState.currentBowlerTeam = cricketState.currentBowlerTeam === 1 ? 2 : 1;
                 const nextBattingTeamName = cricketState.battingTeam === 1 ? matchState.team1.name : matchState.team2.name;
-                
+
                 // Reset for 2nd innings
                 cricketState.currentInnings = 2;
                 cricketState.runs = 0;
@@ -2588,14 +2915,14 @@
                 cricketState.ballHistory = [];
                 cricketState.partnership = 0;
                 cricketState.extras = { wide: 0, noball: 0, bye: 0, legbye: 0 };
-                
+
                 // Reset players
                 cricketState.batsmen = {
                     striker: { name: '', runs: 0, balls: 0, fours: 0, sixes: 0, isLeftHanded: false },
                     nonStriker: { name: '', runs: 0, balls: 0, fours: 0, sixes: 0, isLeftHanded: false }
                 };
                 cricketState.bowler = { name: '', overs: 0, balls: 0, runs: 0, wickets: 0, type: 'fast' };
-                
+
                 // Update UI
                 document.getElementById('battingTeamName').textContent = nextBattingTeamName;
                 document.getElementById('targetScore').textContent = cricketState.target;
@@ -2603,22 +2930,22 @@
                 updateBallsDisplay();
                 updateExtrasDisplay();
                 updatePlayerDisplay();
-                
+
                 alert(`1st Innings Complete!\n${currentBattingTeamName}: ${cricketState.innings1Score.runs}/${cricketState.innings1Score.wickets}\n\n2nd Innings Started\n${nextBattingTeamName} needs ${cricketState.target} runs to win`);
                 addToLog(`2nd Innings Started - ${nextBattingTeamName} needs ${cricketState.target} runs to win`);
-                
+
                 // Open player modal for new innings
                 setTimeout(() => {
                     openPlayerModal();
                 }, 1000);
-                
+
             } else {
                 // End of 2nd innings - match complete
                 const team1Name = matchState.team1.name;
                 const team2Name = matchState.team2.name;
                 const team1Score = cricketState.battingTeam === 1 ? cricketState.runs : cricketState.innings1Score.runs;
                 const team2Score = cricketState.battingTeam === 2 ? cricketState.runs : cricketState.innings1Score.runs;
-                
+
                 let winner, result;
                 if (team1Score > team2Score) {
                     winner = team1Name;
@@ -2629,10 +2956,10 @@
                 } else {
                     result = 'Match Tied!';
                 }
-                
+
                 addToLog(`MATCH COMPLETE: ${result}`);
                 alert(`Match Complete!\n${result}`);
-                
+
                 // Auto-end match
                 endMatch();
             }
@@ -2644,16 +2971,16 @@
             const runRateEl = document.getElementById('runRate');
             const partnershipEl = document.getElementById('partnership');
             const inningsEl = document.getElementById('currentInnings');
-            
+
             if (scoreEl) scoreEl.textContent = `${cricketState.runs}/${cricketState.wickets}`;
             if (overEl) overEl.textContent = `${cricketState.overs}.${cricketState.balls}`;
             if (inningsEl) inningsEl.textContent = cricketState.currentInnings === 1 ? '1st' : '2nd';
-            
+
             const totalBalls = cricketState.overs * 6 + cricketState.balls;
             const runRate = totalBalls > 0 ? (cricketState.runs / totalBalls * 6).toFixed(2) : '0.00';
             if (runRateEl) runRateEl.textContent = runRate;
             if (partnershipEl) partnershipEl.textContent = `${cricketState.partnership} runs`;
-            
+
             // Update target display
             const targetEl = document.getElementById('targetScore');
             if (targetEl && cricketState.target) {
@@ -2672,7 +2999,7 @@
             const noBallEl = document.getElementById('noBallCount');
             const byeEl = document.getElementById('byeCount');
             const legByeEl = document.getElementById('legByeCount');
-            
+
             if (wideEl) wideEl.textContent = cricketState.extras.wide || 0;
             if (noBallEl) noBallEl.textContent = cricketState.extras.noball || 0;
             if (byeEl) byeEl.textContent = cricketState.extras.bye || 0;
@@ -2685,18 +3012,18 @@
             if (!matchState.id) {
                 matchState.id = 'match_' + Date.now();
             }
-            
+
             // Set team display with fallbacks
             const team1Icon = document.getElementById('kabaddiTeam1Icon');
             const team1Name = document.getElementById('kabaddiTeam1Name');
             const team2Icon = document.getElementById('kabaddiTeam2Icon');
             const team2Name = document.getElementById('kabaddiTeam2Name');
-            
+
             if (team1Icon) team1Icon.textContent = matchState.team1.icon || '🏴‍☠️';
             if (team1Name) team1Name.textContent = matchState.team1.name || 'Team 1';
             if (team2Icon) team2Icon.textContent = matchState.team2.icon || '🐆';
             if (team2Name) team2Name.textContent = matchState.team2.name || 'Team 2';
-            
+
             updateKabaddiDisplay();
         }
 
@@ -2707,7 +3034,7 @@
             const raids2 = document.getElementById('totalRaids2');
             const allOuts = document.getElementById('totalAllOuts');
             const superTackles = document.getElementById('totalSuperTackles');
-            
+
             if (score1) score1.textContent = kabaddiState.team1Score;
             if (score2) score2.textContent = kabaddiState.team2Score;
             if (raids1) raids1.textContent = kabaddiState.team1Raids;
@@ -2746,7 +3073,10 @@
 
             updateKabaddiDisplay();
             addToLog(`${teamName}: ${typeLabels[type]}`);
-            
+
+            // Auto-save progress to backend
+            saveMatchProgress().catch(err => console.error('Auto-save failed:', err));
+
             // Update player stats
             if (type === 'raid' || type === 'bonus') {
                 const raiderName = kabaddiState.currentRaider.name;
@@ -2762,25 +3092,25 @@
             }
             updateKabaddiPlayerDisplay();
         }
-        
+
         async function openKabaddiPlayerModal(type) {
             document.getElementById('kabaddiPlayerModal').style.display = 'flex';
-            
+
             // Fetch registered players from backend
             await fetchTeamPlayers();
-            
+
             // Update raider dropdown
             updateRaiderDropdown();
         }
-        
+
         async function fetchTeamPlayers() {
             try {
                 // Get team IDs from matchState
                 const team1Id = matchState.team1.id;
                 const team2Id = matchState.team2.id;
-                
+
                 console.log('Fetching players for teams:', team1Id, team2Id);
-                
+
                 // Show loading state
                 if (kabaddiState.team1Players.length === 0) {
                     document.getElementById('team1PlayersList').innerHTML = '<div style="text-align: center; color: rgba(255,255,255,0.5); font-size: 0.875rem; padding: 20px;"><i class="fas fa-spinner fa-spin"></i> Loading players...</div>';
@@ -2788,7 +3118,7 @@
                 if (kabaddiState.team2Players.length === 0) {
                     document.getElementById('team2PlayersList').innerHTML = '<div style="text-align: center; color: rgba(255,255,255,0.5); font-size: 0.875rem; padding: 20px;"><i class="fas fa-spinner fa-spin"></i> Loading players...</div>';
                 }
-                
+
                 // Fetch Team 1 players
                 if (team1Id && kabaddiState.team1Players.length === 0) {
                     const response1 = await fetch(`${API_BASE_URL}/api/players?team_id=${team1Id}`);
@@ -2809,7 +3139,7 @@
                     }
                     updateTeam1PlayerList();
                 }
-                
+
                 // Fetch Team 2 players
                 if (team2Id && kabaddiState.team2Players.length === 0) {
                     const response2 = await fetch(`${API_BASE_URL}/api/players?team_id=${team2Id}`);
@@ -2841,73 +3171,73 @@
                 }
             }
         }
-        
+
         function closeKabaddiPlayerModal() {
             document.getElementById('kabaddiPlayerModal').style.display = 'none';
         }
-        
+
         function addTeam1Player() {
             const name = document.getElementById('team1PlayerName').value.trim();
             const role = document.getElementById('team1PlayerRole').value;
-            
+
             if (!name) {
                 alert('Please enter player name');
                 return;
             }
-            
+
             if (kabaddiState.team1Players.length >= 12) {
                 alert('Maximum 12 players allowed per team');
                 return;
             }
-            
+
             kabaddiState.team1Players.push({
                 name: name,
                 role: role,
                 onMat: kabaddiState.team1Players.length < 7
             });
-            
+
             document.getElementById('team1PlayerName').value = '';
             updateTeam1PlayerList();
             updateRaiderDropdown();
         }
-        
+
         function addTeam2Player() {
             const name = document.getElementById('team2PlayerName').value.trim();
             const role = document.getElementById('team2PlayerRole').value;
-            
+
             if (!name) {
                 alert('Please enter player name');
                 return;
             }
-            
+
             if (kabaddiState.team2Players.length >= 12) {
                 alert('Maximum 12 players allowed per team');
                 return;
             }
-            
+
             kabaddiState.team2Players.push({
                 name: name,
                 role: role,
                 onMat: kabaddiState.team2Players.length < 7
             });
-            
+
             document.getElementById('team2PlayerName').value = '';
             updateTeam2PlayerList();
             updateRaiderDropdown();
         }
-        
+
         function removeTeam1Player(index) {
             kabaddiState.team1Players.splice(index, 1);
             updateTeam1PlayerList();
             updateRaiderDropdown();
         }
-        
+
         function removeTeam2Player(index) {
             kabaddiState.team2Players.splice(index, 1);
             updateTeam2PlayerList();
             updateRaiderDropdown();
         }
-        
+
         function toggleTeam1PlayerMat(index) {
             const onMatCount = kabaddiState.team1Players.filter(p => p.onMat).length;
             if (!kabaddiState.team1Players[index].onMat && onMatCount >= 7) {
@@ -2918,7 +3248,7 @@
             updateTeam1PlayerList();
             updateRaiderDropdown();
         }
-        
+
         function toggleTeam2PlayerMat(index) {
             const onMatCount = kabaddiState.team2Players.filter(p => p.onMat).length;
             if (!kabaddiState.team2Players[index].onMat && onMatCount >= 7) {
@@ -2929,14 +3259,14 @@
             updateTeam2PlayerList();
             updateRaiderDropdown();
         }
-        
+
         function updateTeam1PlayerList() {
             const container = document.getElementById('team1PlayersList');
             if (kabaddiState.team1Players.length === 0) {
                 container.innerHTML = '<div style="text-align: center; color: rgba(255,255,255,0.5); font-size: 0.875rem; padding: 20px;">No players added yet</div>';
                 return;
             }
-            
+
             let html = '';
             kabaddiState.team1Players.forEach((player, index) => {
                 const onMatCount = kabaddiState.team1Players.filter(p => p.onMat).length;
@@ -2957,14 +3287,14 @@
             });
             container.innerHTML = html;
         }
-        
+
         function updateTeam2PlayerList() {
             const container = document.getElementById('team2PlayersList');
             if (kabaddiState.team2Players.length === 0) {
                 container.innerHTML = '<div style="text-align: center; color: rgba(255,255,255,0.5); font-size: 0.875rem; padding: 20px;">No players added yet</div>';
                 return;
             }
-            
+
             let html = '';
             kabaddiState.team2Players.forEach((player, index) => {
                 html += `
@@ -2984,41 +3314,41 @@
             });
             container.innerHTML = html;
         }
-        
+
         function updateRaiderDropdown() {
             const dropdown = document.getElementById('kabaddiRaiderSelect');
             const teamSelect = document.getElementById('kabaddiRaiderTeam');
             const selectedTeam = parseInt(teamSelect.value);
-            
+
             let options = '<option value="">Select Raider...</option>';
             const teamPlayers = selectedTeam === 1 ? kabaddiState.team1Players : kabaddiState.team2Players;
-            
+
             teamPlayers.forEach((player, index) => {
                 if (player.onMat) {
                     options += `<option value="${player.name}">${player.name} (${player.role})</option>`;
                 }
             });
-            
+
             dropdown.innerHTML = options;
         }
-        
+
         // Update dropdown when team changes
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
             const teamSelect = document.getElementById('kabaddiRaiderTeam');
             if (teamSelect) {
                 teamSelect.addEventListener('change', updateRaiderDropdown);
             }
         });
-        
+
         function saveKabaddiPlayers() {
             const raiderName = document.getElementById('kabaddiRaiderSelect').value;
             const raiderTeam = parseInt(document.getElementById('kabaddiRaiderTeam').value);
-            
+
             if (!raiderName) {
                 alert('Please select a raider from the dropdown');
                 return;
             }
-            
+
             // Save stats for previous raider
             if (kabaddiState.currentRaider.name) {
                 if (!kabaddiState.playerStats[kabaddiState.currentRaider.name]) {
@@ -3026,7 +3356,7 @@
                 }
                 kabaddiState.playerStats[kabaddiState.currentRaider.name].raids++;
             }
-            
+
             // Set new raider
             kabaddiState.currentRaider = {
                 name: raiderName,
@@ -3034,18 +3364,18 @@
                 raidPoints: 0,
                 totalRaids: kabaddiState.playerStats[raiderName]?.raids || 0
             };
-            
+
             // Defender is the opposite team
             kabaddiState.currentDefender = {
                 name: 'Defenders',
                 team: raiderTeam === 1 ? 2 : 1
             };
-            
+
             updateKabaddiPlayerDisplay();
             closeKabaddiPlayerModal();
             addToLog(`${raiderName} raiding for Team ${raiderTeam}`);
         }
-        
+
         function nextRaider() {
             // Save current raider stats
             if (kabaddiState.currentRaider.name) {
@@ -3054,22 +3384,22 @@
                 }
                 kabaddiState.playerStats[kabaddiState.currentRaider.name].raids++;
             }
-            
+
             // Switch teams
             const newTeam = kabaddiState.currentRaider.team === 1 ? 2 : 1;
             kabaddiState.currentRaider = { name: '', team: newTeam, raidPoints: 0, totalRaids: 0 };
             kabaddiState.currentDefender = { name: 'Defenders', team: newTeam === 1 ? 2 : 1 };
-            
+
             updateKabaddiPlayerDisplay();
             openKabaddiPlayerModal();
             addToLog(`Team switched - Team ${newTeam} to raid`);
         }
-        
+
         function updateKabaddiPlayerDisplay() {
             document.getElementById('currentRaiderName').textContent = kabaddiState.currentRaider.name || 'Raider';
             document.getElementById('currentRaiderPoints').textContent = kabaddiState.currentRaider.raidPoints;
             document.getElementById('currentRaiderTotal').textContent = (kabaddiState.playerStats[kabaddiState.currentRaider.name]?.raids || 0) + (kabaddiState.currentRaider.name ? 1 : 0);
-            
+
             document.getElementById('currentDefenderName').textContent = kabaddiState.currentDefender.name || 'Defenders';
             document.getElementById('currentDefenderTeam').textContent = `Team ${kabaddiState.currentDefender.team || 2}`;
         }
@@ -3090,22 +3420,22 @@
             if (kabaddiState.raidTimerInterval) {
                 clearInterval(kabaddiState.raidTimerInterval);
             }
-            
+
             kabaddiState.isTimerRunning = true;
             kabaddiState.isRaidTimerRunning = true;
-            
+
             const timerBtnText = document.getElementById('timerBtnText');
             const timerStartBtn = document.querySelector('.timer-start');
-            
+
             if (timerBtnText) timerBtnText.textContent = 'Pause';
             if (timerStartBtn) timerStartBtn.innerHTML = '<i class="fas fa-pause"></i> Pause';
-            
+
             // Start match timer
             kabaddiState.timerInterval = setInterval(() => {
                 if (kabaddiState.matchTime > 0) {
                     kabaddiState.matchTime--;
                     updateTimerDisplay();
-                    
+
                     if (kabaddiState.matchTime <= 0) {
                         pauseKabaddiTimer();
                         addToLog('Match time completed!');
@@ -3113,18 +3443,18 @@
                     }
                 }
             }, 1000);
-            
+
             // Start raid timer automatically
             if (kabaddiState.raidTime <= 0) {
                 kabaddiState.raidTime = 30;
             }
             updateRaidTimerDisplay();
-            
+
             kabaddiState.raidTimerInterval = setInterval(() => {
                 if (kabaddiState.raidTime > 0) {
                     kabaddiState.raidTime--;
                     updateRaidTimerDisplay();
-                    
+
                     if (kabaddiState.raidTime <= 0) {
                         // Auto-stop raid timer but keep match timer running
                         clearInterval(kabaddiState.raidTimerInterval);
@@ -3135,32 +3465,32 @@
                     }
                 }
             }, 1000);
-            
+
             addToLog('Match and Raid timers started');
         }
 
         function pauseKabaddiTimer() {
             kabaddiState.isTimerRunning = false;
             kabaddiState.isRaidTimerRunning = false;
-            
+
             // Stop match timer
             if (kabaddiState.timerInterval) {
                 clearInterval(kabaddiState.timerInterval);
                 kabaddiState.timerInterval = null;
             }
-            
+
             // Stop raid timer
             if (kabaddiState.raidTimerInterval) {
                 clearInterval(kabaddiState.raidTimerInterval);
                 kabaddiState.raidTimerInterval = null;
             }
-            
+
             const timerBtnText = document.getElementById('timerBtnText');
             const timerStartBtn = document.querySelector('.timer-start');
-            
+
             if (timerBtnText) timerBtnText.textContent = 'Resume';
             if (timerStartBtn) timerStartBtn.innerHTML = '<i class="fas fa-play"></i> Resume';
-            
+
             addToLog('Match and Raid timers paused');
         }
 
@@ -3170,25 +3500,25 @@
             kabaddiState.raidTime = 30;
             updateTimerDisplay();
             updateRaidTimerDisplay();
-            
+
             const timerBtnText = document.getElementById('timerBtnText');
             const timerStartBtn = document.querySelector('.timer-start');
-            
+
             if (timerBtnText) timerBtnText.textContent = 'Start Match';
             if (timerStartBtn) timerStartBtn.innerHTML = '<i class="fas fa-play"></i> Start Match';
-            
+
             addToLog('All timers reset');
         }
-        
+
         function resetRaidTimer() {
             // Only reset raid timer without affecting match timer
             if (kabaddiState.raidTimerInterval) {
                 clearInterval(kabaddiState.raidTimerInterval);
             }
-            
+
             kabaddiState.raidTime = 30;
             updateRaidTimerDisplay();
-            
+
             // If match is running, restart raid timer
             if (kabaddiState.isTimerRunning) {
                 kabaddiState.isRaidTimerRunning = true;
@@ -3196,7 +3526,7 @@
                     if (kabaddiState.raidTime > 0) {
                         kabaddiState.raidTime--;
                         updateRaidTimerDisplay();
-                        
+
                         if (kabaddiState.raidTime <= 0) {
                             clearInterval(kabaddiState.raidTimerInterval);
                             kabaddiState.raidTimerInterval = null;
@@ -3227,7 +3557,7 @@
                 raidTimerDisplay.textContent = kabaddiState.raidTime;
             }
         }
-        
+
         // Legacy functions - now redirect to unified timer control
         function startRaidTimer() {
             // This function is now handled automatically when match timer starts
@@ -3245,18 +3575,18 @@
             if (!matchState.id) {
                 matchState.id = 'match_' + Date.now();
             }
-            
+
             // Set team display with fallbacks
             const team1Icon = document.getElementById('volleyTeam1Icon');
             const team1Name = document.getElementById('volleyTeam1Name');
             const team2Icon = document.getElementById('volleyTeam2Icon');
             const team2Name = document.getElementById('volleyTeam2Name');
-            
+
             if (team1Icon) team1Icon.textContent = matchState.team1.icon || '🦁';
             if (team1Name) team1Name.textContent = matchState.team1.name || 'Team 1';
             if (team2Icon) team2Icon.textContent = matchState.team2.icon || '🐅';
             if (team2Name) team2Name.textContent = matchState.team2.name || 'Team 2';
-            
+
             updateVolleyballDisplay();
         }
 
@@ -3274,14 +3604,14 @@
             }
 
             const teamName = team === 1 ? matchState.team1.name : matchState.team2.name;
-            
+
             // Update server stats
             const serverName = volleyballState.currentServer.name;
             if (serverName) {
                 if (!volleyballState.playerStats[serverName]) {
                     volleyballState.playerStats[serverName] = { points: 0, sets: 0, serves: 0, aces: 0 };
                 }
-                
+
                 if (team === volleyballState.currentServer.team) {
                     // Server scored - could be an ace if consecutive
                     volleyballState.playerStats[serverName].points++;
@@ -3291,54 +3621,57 @@
                     volleyballState.playerStats[serverName].serves++;
                 }
             }
-            
+
             addToLog(`${teamName}: Point scored${serverName ? ' by ' + serverName : ''}`);
             updateVolleyballDisplay();
             updateVolleyballPlayerDisplay();
             checkVolleyballSetWinner();
+
+            // Auto-save progress to backend
+            saveMatchProgress().catch(err => console.error('Auto-save failed:', err));
         }
-        
+
         function openVolleyballPlayerModal() {
             document.getElementById('volleyballPlayerModal').style.display = 'flex';
             // Pre-fill current values
             document.getElementById('volleyballServerInput').value = volleyballState.currentServer.name;
             document.getElementById('volleyballServerTeam').value = volleyballState.currentServer.team;
         }
-        
+
         function closeVolleyballPlayerModal() {
             document.getElementById('volleyballPlayerModal').style.display = 'none';
         }
-        
+
         function saveVolleyballPlayers() {
             const serverName = document.getElementById('volleyballServerInput').value;
             const serverTeam = parseInt(document.getElementById('volleyballServerTeam').value);
-            
+
             volleyballState.currentServer = {
                 name: serverName || 'Server',
                 team: serverTeam
             };
-            
+
             updateVolleyballPlayerDisplay();
             closeVolleyballPlayerModal();
             addToLog(`Server updated - ${volleyballState.currentServer.name} (Team ${volleyballState.currentServer.team})`);
         }
-        
+
         function switchServer() {
             const newTeam = volleyballState.currentServer.team === 1 ? 2 : 1;
             volleyballState.currentServer = {
                 name: '',
                 team: newTeam
             };
-            
+
             updateVolleyballPlayerDisplay();
             openVolleyballPlayerModal();
             addToLog(`Sideout - Team ${newTeam} to serve`);
         }
-        
+
         function updateVolleyballPlayerDisplay() {
             document.getElementById('currentServerName').textContent = volleyballState.currentServer.name || 'Server';
             document.getElementById('currentServerTeam').textContent = `Team ${volleyballState.currentServer.team || 1}`;
-            
+
             const serverName = volleyballState.currentServer.name;
             if (serverName && volleyballState.playerStats[serverName]) {
                 const stats = volleyballState.playerStats[serverName];
@@ -3355,7 +3688,7 @@
         function checkVolleyballSetWinner() {
             const target = volleyballState.targetPoints || 25;
             const diff = Math.abs(volleyballState.team1Score - volleyballState.team2Score);
-            
+
             if ((volleyballState.team1Score >= target || volleyballState.team2Score >= target) && diff >= 2) {
                 const winner = volleyballState.team1Score > volleyballState.team2Score ? 1 : 2;
                 finishVolleyballSet(winner);
@@ -3408,7 +3741,7 @@
             const score1 = document.getElementById('volleyScore1');
             const score2 = document.getElementById('volleyScore2');
             const currentSet = document.getElementById('currentSet');
-            
+
             if (score1) score1.textContent = volleyballState.team1Score;
             if (score2) score2.textContent = volleyballState.team2Score;
             if (currentSet) currentSet.textContent = volleyballState.currentSet;
@@ -3417,9 +3750,9 @@
         function updateSetsHistory() {
             const historyDiv = document.getElementById('setsHistory');
             const summaryDiv = document.getElementById('setsSummary');
-            
+
             if (!historyDiv || !summaryDiv) return;
-            
+
             if (volleyballState.setsHistory.length === 0) {
                 summaryDiv.innerHTML = '<div style="text-align: center; color: var(--text-muted); padding: 40px;">No sets completed yet</div>';
                 return;
@@ -3427,11 +3760,11 @@
 
             let historyHTML = '';
             let summaryHTML = '';
-            
+
             volleyballState.setsHistory.forEach(set => {
                 const isCurrent = set.set === volleyballState.currentSet - 1;
                 historyHTML += `<div class="set-badge ${isCurrent ? 'current-set' : ''}">Set ${set.set}: ${set.team1Score}-${set.team2Score}</div>`;
-                
+
                 const winnerName = set.winner === 1 ? matchState.team1.name : matchState.team2.name;
                 summaryHTML += `
                     <div style="display: flex; justify-content: space-between; padding: 12px; background: var(--light-bg); border-radius: var(--radius-md); margin-bottom: 8px;">
@@ -3455,7 +3788,7 @@
                 <span class="log-time">${new Date().toLocaleTimeString()}</span>
             `;
             logDiv.insertBefore(entry, logDiv.firstChild);
-            
+
             actionHistory.push({ message, time: new Date() });
         }
 
@@ -3467,11 +3800,11 @@
 
             // Remove last action from history
             actionHistory.pop();
-            
+
             // Clear log and rebuild
             const logDiv = document.getElementById('actionLog');
             logDiv.innerHTML = '';
-            
+
             // Add match start entry
             const startEntry = document.createElement('div');
             startEntry.className = 'log-entry';
@@ -3501,27 +3834,64 @@
                 matchState.id = 'match_' + Date.now();
                 console.log('Generated match ID for save:', matchState.id);
             }
-            
+
             // Prepare scores based on sport
             let scoreData = {
-                id: matchState.id,
-                sport: matchState.sport,
-                status: matchState.status,
+                // Backend schema only accepts score fields, not metadata
                 team1_score: 0,
                 team2_score: 0
             };
 
             // Add sport-specific scores
             if (matchState.sport === 'cricket') {
-                scoreData.runs = cricketState.runs;
+                // scoreData.runs = cricketState.runs; // Removed: Backend uses team1_score
                 scoreData.wickets = cricketState.wickets;
                 scoreData.overs = `${cricketState.overs}.${cricketState.balls}`;
-                scoreData.team1_score = cricketState.runs;
-                scoreData.extras = cricketState.extras;
-                scoreData.currentInnings = cricketState.currentInnings;
+
+                // Correctly map scores based on batting team
+                if (cricketState.battingTeam === 1) {
+                    scoreData.team1_score = cricketState.runs;
+                    scoreData.team2_score = cricketState.innings1Score ? cricketState.innings1Score.runs : 0;
+                } else {
+                    scoreData.team2_score = cricketState.runs;
+                    scoreData.team1_score = cricketState.innings1Score ? cricketState.innings1Score.runs : 0;
+                }
+
+                scoreData.extras = JSON.stringify(cricketState.extras);
+                scoreData.innings = cricketState.currentInnings;
                 scoreData.target = cricketState.target;
-                scoreData.innings1Score = cricketState.innings1Score;
-                scoreData.battingTeam = cricketState.battingTeam;
+
+                // Simplify player data & include battingTeam
+                const simplifiedPlayers = {
+                    battingTeam: cricketState.battingTeam,
+                    batsmen: {
+                        striker: cricketState.batsmen.striker ? {
+                            name: cricketState.batsmen.striker.name,
+                            runs: cricketState.batsmen.striker.runs,
+                            balls: cricketState.batsmen.striker.balls,
+                            fours: cricketState.batsmen.striker.fours,
+                            sixes: cricketState.batsmen.striker.sixes
+                        } : null,
+                        nonStriker: cricketState.batsmen.nonStriker ? {
+                            name: cricketState.batsmen.nonStriker.name,
+                            runs: cricketState.batsmen.nonStriker.runs,
+                            balls: cricketState.batsmen.nonStriker.balls
+                        } : null
+                    },
+                    bowler: cricketState.bowler ? {
+                        name: cricketState.bowler.name,
+                        overs: cricketState.bowler.overs,
+                        balls: cricketState.bowler.balls,
+                        runs: cricketState.bowler.runs,
+                        wickets: cricketState.bowler.wickets
+                    } : null
+                };
+                scoreData.current_players = JSON.stringify(simplifiedPlayers);
+
+                if (cricketState.innings1Score) {
+                    scoreData.innings1Score = JSON.stringify(cricketState.innings1Score);
+                }
+                // scoreData.battingTeam = cricketState.battingTeam; // Removed: Not in schema
             } else if (matchState.sport === 'kabaddi') {
                 scoreData.team1_score = kabaddiState.team1Score;
                 scoreData.team2_score = kabaddiState.team2Score;
@@ -3566,6 +3936,13 @@
                 if (response.ok) {
                     console.log('Scores saved to backend successfully');
                     addToLog('Progress saved to server');
+
+                    // Also update match status to 'live' if not already live
+                    // This ensures the match appears on the live score page
+                    if (matchState.status !== 'live') {
+                        matchState.status = 'live';
+                        await updateMatchStatusInBackend('live');
+                    }
                 } else {
                     console.error('Failed to save to backend, status:', response.status);
                     addToLog('Progress saved locally (server sync failed)');
@@ -3590,17 +3967,17 @@
 
         async function endMatch() {
             if (!confirm('Are you sure you want to end this match?')) return;
-            
+
             matchState.status = 'completed';
-            
+
             // Generate result text
             let resultText = '';
             let winner = null;
-            
+
             if (matchState.sport === 'cricket') {
                 const team1Name = matchState.team1.name;
                 const team2Name = matchState.team2.name;
-                
+
                 // Get both innings scores
                 let team1Score, team2Score;
                 if (cricketState.innings1Score) {
@@ -3619,7 +3996,7 @@
                     team1Score = { runs: cricketState.runs, wickets: cricketState.wickets };
                     team2Score = { runs: 0, wickets: 0 };
                 }
-                
+
                 // Determine winner
                 if (team1Score.runs > team2Score.runs) {
                     winner = team1Name;
@@ -3651,10 +4028,10 @@
                     resultText = `Match tied`;
                 }
             }
-            
+
             // Save final scores
             await saveMatchProgress();
-            
+
             // Mark match as completed in backend with result
             try {
                 const response = await fetch(`${API_BASE_URL}/api/matches/${matchState.id}/complete`, {
@@ -3675,7 +4052,7 @@
             } catch (error) {
                 console.error('Error completing match:', error);
             }
-            
+
             alert('Match ended and saved!');
             // Redirect to the professional scoreboard page
             window.location.href = `scoreboard.html?id=${matchState.id}`;
@@ -3684,7 +4061,7 @@
         // Keyboard shortcuts
         document.addEventListener('keydown', (e) => {
             if (matchState.status !== 'live') return;
-            
+
             if (matchState.sport === 'cricket') {
                 // Cricket shortcuts: 1-6 for runs (skip 5), W for wicket
                 if (e.key >= '1' && e.key <= '6') {
@@ -3742,5 +4119,7 @@
             }
         });
     </script>
+    <script src="cricket/js/config.js"></script>
 </body>
+
 </html>

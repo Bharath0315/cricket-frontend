@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Step 3: How Many Teams - Register Team</title>
+  <link rel="stylesheet" href="modern-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    .step-info {
+      text-align: center;
+      margin-bottom: 2rem;
+      padding: 1rem;
+      background: linear-gradient(135deg, rgba(230, 57, 70, 0.1) 0%, rgba(230, 57, 70, 0.05) 100%);
+      border-radius: var(--radius-lg);
+      border: 2px solid var(--accent);
+    }
+
+    .step-number {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .step-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-top: 0.5rem;
+    }
+
+    .progress-dots {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--border);
+    }
+
+    .dot.active {
+      background: var(--accent);
+    }
+
+    .team-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+
+    .team-option {
+      background: var(--light-bg);
+      border: 3px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 2.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .team-option:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    .team-option.selected {
+      border-color: var(--accent);
+      background: linear-gradient(135deg, rgba(230, 57, 70, 0.1) 0%, rgba(230, 57, 70, 0.05) 100%);
+    }
+
+    .team-option .number {
+      font-size: 3.5rem;
+      font-weight: 800;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .team-option .label {
+      font-size: 1.2rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 600px) {
+      .team-options {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .btn {
+      flex: 1;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="index.html" class="logo">
+          <div class="logo-icon">🏆</div>Sports Arena Hub
+        </a>
+        <nav class="nav">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="register-step1.html" class="nav-link active">Register</a>
+          <a href="live_score.html" class="nav-link">Live</a>
+          <a href="admin.html" class="nav-link nav-cta">Host</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container" style="max-width: 700px;">
+      <div class="step-info">
+        <div class="step-number">STEP 3 OF 6</div>
+        <div class="step-title">How Many Teams?</div>
+        <div class="progress-dots">
+          <div class="dot active"></div>
+          <div class="dot active"></div>
+          <div class="dot active"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>
+      </div>
+
+      <div class="form-card-enhanced">
+        <h2 class="form-title">Select Team Count</h2>
+        <p class="form-subtitle">How many teams do you want to register?</p>
+
+        <div class="team-options">
+          <div class="team-option" onclick="selectCount(1)" id="opt-1">
+            <span class="number">1</span>
+            <span class="label">Team</span>
+          </div>
+          <div class="team-option" onclick="selectCount(2)" id="opt-2">
+            <span class="number">2</span>
+            <span class="label">Teams</span>
+          </div>
+        </div>
+
+        <p style="text-align: center; color: var(--text-muted);">
+          <i class="fas fa-info-circle"></i> Maximum 2 teams per username allowed
+        </p>
+
+        <div class="btn-group">
+          <a href="register-step2.html" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Back</a>
+          <button type="button" class="btn btn-primary" id="btnNext" onclick="goNext()" disabled>Next <i
+              class="fas fa-arrow-right"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    let selectedCount = 0;
+
+    function selectCount(count) {
+      selectedCount = count;
+      document.querySelectorAll('.team-option').forEach(o => o.classList.remove('selected'));
+      document.getElementById('opt-' + count).classList.add('selected');
+      document.getElementById('btnNext').disabled = false;
+    }
+
+    function goNext() {
+      localStorage.setItem('reg_teamCount', selectedCount);
+      window.location.href = 'register-step4.html';
+    }
+  </script>
+  <script src="cricket/js/config.js"></script>
+</body>
+
+</html>

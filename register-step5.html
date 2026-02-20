@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Step 5: Add Players - Register Team</title>
+  <link rel="stylesheet" href="modern-style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    .step-info {
+      text-align: center;
+      margin-bottom: 2rem;
+      padding: 1rem;
+      background: linear-gradient(135deg, rgba(230, 57, 70, 0.1) 0%, rgba(230, 57, 70, 0.05) 100%);
+      border-radius: var(--radius-lg);
+      border: 2px solid var(--accent);
+    }
+
+    .step-number {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .step-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-top: 0.5rem;
+    }
+
+    .progress-dots {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--border);
+    }
+
+    .dot.active {
+      background: var(--accent);
+    }
+
+    .team-section {
+      background: var(--light-bg);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .team-section h3 {
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .player-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr auto;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+      align-items: center;
+    }
+
+    .captain-btn {
+      padding: 0.5rem 1rem;
+      background: var(--card-bg);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+    }
+
+    .captain-btn.selected {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .btn {
+      flex: 1;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="index.html" class="logo">
+          <div class="logo-icon">🏆</div>Sports Arena Hub
+        </a>
+        <nav class="nav">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="register-step1.html" class="nav-link active">Register</a>
+          <a href="live_score.html" class="nav-link">Live</a>
+          <a href="admin.html" class="nav-link nav-cta">Host</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container" style="max-width: 800px;">
+      <div class="step-info">
+        <div class="step-number">STEP 5 OF 6</div>
+        <div class="step-title">Add Players</div>
+        <div class="progress-dots">
+          <div class="dot active"></div>
+          <div class="dot active"></div>
+          <div class="dot active"></div>
+          <div class="dot active"></div>
+          <div class="dot active"></div>
+          <div class="dot"></div>
+        </div>
+      </div>
+
+      <div class="form-card-enhanced">
+        <h2 class="form-title">Player Details</h2>
+        <p class="form-subtitle">Enter player names and select captain</p>
+
+        <div id="playersContainer">
+          <!-- Populated by JavaScript -->
+        </div>
+
+        <div class="btn-group">
+          <a href="register-step4.html" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Back</a>
+          <button type="button" class="btn btn-primary" onclick="submitPlayers()">Next: Review <i
+              class="fas fa-arrow-right"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const teams = JSON.parse(localStorage.getItem('reg_teams') || '[]');
+    const container = document.getElementById('playersContainer');
+
+    // Generate player forms for each team
+    teams.forEach((team, teamIndex) => {
+      const section = document.createElement('div');
+      section.className = 'team-section';
+
+      let html = `<h3><i class="fas fa-shield-alt"></i> ${team.name}</h3>`;
+
+      for (let i = 0; i < team.playerCount; i++) {
+        html += `
+          <div class="player-row">
+            <input type="text" class="form-input-enhanced player-name-${teamIndex}" placeholder="Player ${i + 1} name">
+            <input type="number" class="form-input-enhanced player-age-${teamIndex}" placeholder="Age" min="1" max="100">
+            <button type="button" class="captain-btn ${i === 0 ? 'selected' : ''}" onclick="selectCaptain(${teamIndex}, this)">
+              ${i === 0 ? '<i class="fas fa-check"></i> ' : ''}Captain
+            </button>
+          </div>
+        `;
+      }
+
+      section.innerHTML = html;
+      container.appendChild(section);
+    });
+
+    function selectCaptain(teamIndex, btn) {
+      const section = btn.closest('.team-section');
+      section.querySelectorAll('.captain-btn').forEach(b => {
+        b.classList.remove('selected');
+        b.innerHTML = 'Captain';
+      });
+      btn.classList.add('selected');
+      btn.innerHTML = '<i class="fas fa-check"></i> Captain';
+    }
+
+    function submitPlayers() {
+      let valid = true;
+
+      teams.forEach((team, teamIndex) => {
+        team.players = [];
+        const names = document.querySelectorAll(`.player-name-${teamIndex}`);
+        const ages = document.querySelectorAll(`.player-age-${teamIndex}`);
+        const buttons = document.querySelectorAll(`.team-section:nth-child(${teamIndex + 1}) .captain-btn`);
+
+        names.forEach((input, i) => {
+          const name = input.value.trim();
+          if (name) {
+            team.players.push({
+              name: name,
+              age: ages[i].value || null,
+              isCaptain: buttons[i].classList.contains('selected')
+            });
+          }
+        });
+
+        if (team.players.length === 0) {
+          alert(`Please add at least one player for ${team.name}`);
+          valid = false;
+        }
+        if (!team.players.some(p => p.isCaptain)) {
+          alert(`Please select a captain for ${team.name}`);
+          valid = false;
+        }
+      });
+
+      if (!valid) return;
+
+      localStorage.setItem('reg_teams', JSON.stringify(teams));
+      window.location.href = 'register-step6.html';
+    }
+  </script>
+  <script src="cricket/js/config.js"></script>
+</body>
+
+</html>

@@ -408,7 +408,7 @@
                 </a>
                 <nav class="nav">
                     <a href="index.html" class="nav-link">Home</a>
-                    <a href="register.html" class="nav-link">Register Team</a>
+                    <a href="register-step1.html" class="nav-link">Register Team</a>
                     <a href="live_score.html" class="nav-link">Live Matches</a>
                     <a href="achievements.html" class="nav-link active">Achievements</a>
                     <a href="admin.html" class="nav-link nav-cta">🎮 Host Match</a>
@@ -625,12 +625,18 @@
     </footer>
 
     <script src="cricket/js/config.js?v=2"></script>
-    <script src="cricket/js/auth.js"></script>
+
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            if (typeof updateNavAuth === 'function') updateNavAuth();
+
             loadAchievements();
             loadRecentMatches();
+
+            // Auto-refresh every 30 seconds
+            setInterval(() => {
+                loadAchievements();
+                loadRecentMatches();
+            }, 30000);
         });
 
         function showSport(sport) {
@@ -647,7 +653,32 @@
 
                 if (response.ok) {
                     const data = await response.json();
-                    renderAchievements(data);
+
+                    // Transform flat list to nested structure if needed
+                    let processedData = {};
+                    const achievements = data.achievements || [];
+
+                    if (Array.isArray(achievements)) {
+                        achievements.forEach(item => {
+                            const sport = item.sport;
+                            const category = item.category;
+
+                            if (!processedData[sport]) {
+                                processedData[sport] = {};
+                            }
+                            if (!processedData[sport][category]) {
+                                processedData[sport][category] = [];
+                            }
+
+                            processedData[sport][category].push(item);
+                        });
+                        renderAchievements(processedData);
+                    } else if (data.cricket || data.kabaddi || data.volleyball) {
+                        // Already nested
+                        renderAchievements(data);
+                    } else {
+                        showPlaceholderAchievements();
+                    }
                 } else {
                     showPlaceholderAchievements();
                 }
@@ -701,8 +732,8 @@
         <div class="achievement-card-enhanced">
           <div class="achievement-rank-enhanced ${rankClasses[i] || 'rank-other'}">${ranks[i] || (i + 1)}</div>
           <div class="achievement-info-enhanced">
-            <div class="achievement-name-enhanced">${a.player || a.team || 'Unknown'}</div>
-            <div class="achievement-meta-enhanced">vs ${a.opponent || 'N/A'} • ${a.match_date || ''}</div>
+            <div class="achievement-name-enhanced">${a.player_name || a.team_name || a.player_id || 'Unknown'}</div>
+            <div class="achievement-meta-enhanced">vs ${a.opponent || 'N/A'} • ${a.period || ''}</div>
           </div>
           <div class="achievement-stat-enhanced">
             <div class="achievement-value-enhanced">${a.value || 0}</div>

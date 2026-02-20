@@ -36,8 +36,13 @@ app.use(express.urlencoded({ extended: true }));
 
 // ============ Proxy to Python Backend ============
 function proxyToPython(req, res) {
-  // Include /api prefix in the path to match Flask routes
-  const proxyPath = '/api' + req.path;
+  // Parse the URL to get path and query separately
+  const urlObj = new URL(req.url, `http://localhost:${req.socket.localPort || 3000}`);
+  const pathPart = urlObj.pathname;
+  const queryPart = urlObj.search;
+  
+  // Build the proxy path - add /api prefix and keep query string
+  const proxyPath = '/api' + pathPart + queryPart;
   const options = {
     hostname: 'localhost',
     port: pythonBackendPort,
@@ -48,7 +53,7 @@ function proxyToPython(req, res) {
     }
   };
 
-  console.log(`[PROXY] ${req.method} ${req.path} -> localhost:${pythonBackendPort}${proxyPath}`);
+  console.log(`[PROXY] ${req.method} ${req.url} -> localhost:${pythonBackendPort}${proxyPath}`);
 
   const proxyReq = http.request(options, (proxyRes) => {
     res.status(proxyRes.statusCode);
@@ -106,7 +111,7 @@ app.use('/cricket', express.static(path.join(__dirname, 'cricket'), staticOption
 app.use(express.static(path.join(__dirname), staticOptions));
 
 // ============ SPA Fallback ============
-app.get('*', (req, res) => {
+app.get('/{*path}', (req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'), (err) => {
     if (err) {
       console.error('Error serving file:', err);

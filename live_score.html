@@ -19,7 +19,7 @@
             position: relative;
             overflow: hidden;
         }
-        
+
         .live-hero::before {
             content: '';
             position: absolute;
@@ -30,7 +30,7 @@
             background: radial-gradient(ellipse, rgba(230, 57, 70, 0.15) 0%, transparent 70%);
             pointer-events: none;
         }
-        
+
         .live-hero h1 {
             font-size: 2.5rem;
             font-weight: 800;
@@ -38,21 +38,21 @@
             position: relative;
             z-index: 1;
         }
-        
+
         .live-hero p {
             font-size: 1.1rem;
             color: rgba(255, 255, 255, 0.8);
             position: relative;
             z-index: 1;
         }
-        
+
         /* Enhanced Search Bar */
         .search-container {
             max-width: 600px;
             margin: 0 auto 2.5rem;
             position: relative;
         }
-        
+
         .search-bar-modern {
             display: flex;
             background: var(--card-bg);
@@ -62,12 +62,12 @@
             overflow: hidden;
             transition: var(--transition-base);
         }
-        
+
         .search-bar-modern:focus-within {
             border-color: var(--accent);
             box-shadow: 0 0 0 4px rgba(230, 57, 70, 0.1);
         }
-        
+
         .search-bar-modern input {
             flex: 1;
             padding: 16px 24px;
@@ -76,7 +76,7 @@
             background: transparent;
             outline: none;
         }
-        
+
         .search-bar-modern button {
             padding: 16px 24px;
             background: var(--accent);
@@ -86,11 +86,11 @@
             font-size: 1.1rem;
             transition: var(--transition-base);
         }
-        
+
         .search-bar-modern button:hover {
             background: var(--accent-hover);
         }
-        
+
         /* Enhanced Tabs */
         .tabs-modern {
             display: flex;
@@ -104,7 +104,7 @@
             margin-left: auto;
             margin-right: auto;
         }
-        
+
         .tab-modern {
             padding: 12px 28px;
             border: none;
@@ -119,18 +119,18 @@
             align-items: center;
             gap: 8px;
         }
-        
+
         .tab-modern:hover {
             color: var(--text-primary);
             background: rgba(255, 255, 255, 0.5);
         }
-        
+
         .tab-modern.active {
             background: var(--card-bg);
             color: var(--accent);
             box-shadow: var(--shadow-sm);
         }
-        
+
         /* Enhanced Match Cards */
         .matches-grid {
             display: grid;
@@ -138,7 +138,7 @@
             gap: 24px;
             margin-top: 2rem;
         }
-        
+
         .match-card-enhanced {
             background: var(--card-bg);
             border-radius: var(--radius-xl);
@@ -149,7 +149,7 @@
             position: relative;
             overflow: hidden;
         }
-        
+
         .match-card-enhanced::before {
             content: '';
             position: absolute;
@@ -161,37 +161,37 @@
             opacity: 0;
             transition: var(--transition-base);
         }
-        
+
         .match-card-enhanced:hover {
             transform: translateY(-6px);
             box-shadow: var(--shadow-xl);
             border-color: var(--accent);
         }
-        
+
         .match-card-enhanced:hover::before {
             opacity: 1;
         }
-        
+
         .match-card-enhanced.live {
             border-left: 4px solid var(--accent);
         }
-        
+
         .match-card-enhanced.completed {
             border-left: 4px solid var(--success);
         }
-        
+
         .match-header-enhanced {
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-bottom: 20px;
         }
-        
+
         .match-badges-enhanced {
             display: flex;
             gap: 10px;
         }
-        
+
         .badge-enhanced {
             padding: 6px 14px;
             border-radius: var(--radius-full);
@@ -203,13 +203,13 @@
             align-items: center;
             gap: 6px;
         }
-        
+
         .badge-live-enhanced {
             background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
             color: var(--accent);
             border: 1px solid #fecaca;
         }
-        
+
         .badge-live-enhanced::before {
             content: '';
             width: 8px;
@@ -218,28 +218,28 @@
             border-radius: 50%;
             animation: pulse 1.5s ease-in-out infinite;
         }
-        
+
         .badge-completed-enhanced {
             background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
             color: var(--success-dark);
             border: 1px solid #86efac;
         }
-        
+
         .badge-sport-cricket {
             background: var(--sport-cricket-bg);
             color: var(--sport-cricket);
         }
-        
+
         .badge-sport-kabaddi {
             background: var(--sport-kabaddi-bg);
             color: var(--sport-kabaddi);
         }
-        
+
         .badge-sport-volleyball {
             background: var(--sport-volleyball-bg);
             color: var(--sport-volleyball);
         }
-        
+
         .match-teams-enhanced {
             display: flex;
             justify-content: space-between;
@@ -249,19 +249,19 @@
             background: var(--card-bg-alt);
             border-radius: var(--radius-lg);
         }
-        
+
         .team-display {
             text-align: center;
             flex: 1;
         }
-        
+
         .team-name {
             font-size: 1.1rem;
             font-weight: 700;
             color: var(--text-primary);
             margin-bottom: 8px;
         }
-        
+
         .team-logo {
             width: 48px;
             height: 48px;
@@ -273,14 +273,14 @@
             font-size: 1.5rem;
             margin: 0 auto 8px;
         }
-        
+
         .vs-divider {
             font-size: 0.9rem;
             font-weight: 700;
             color: var(--accent);
             padding: 0 16px;
         }
-        
+
         .match-score-enhanced {
             text-align: center;
             padding: 16px;
@@ -288,18 +288,18 @@
             border-radius: var(--radius-lg);
             margin-bottom: 16px;
         }
-        
+
         .score-text {
             font-size: 1.75rem;
             font-weight: 800;
             color: white;
             letter-spacing: 1px;
         }
-        
+
         .score-text.live {
             animation: pulse 2s ease-in-out infinite;
         }
-        
+
         .match-result-enhanced {
             font-size: 0.9rem;
             color: var(--text-secondary);
@@ -309,7 +309,7 @@
             border-radius: var(--radius-md);
             font-weight: 500;
         }
-        
+
         .match-footer-enhanced {
             display: flex;
             justify-content: space-between;
@@ -318,12 +318,12 @@
             padding-top: 16px;
             border-top: 1px solid var(--border-light);
         }
-        
+
         .match-info-enhanced {
             font-size: 0.85rem;
             color: var(--text-muted);
         }
-        
+
         .view-match-btn {
             padding: 8px 16px;
             background: var(--accent);
@@ -333,12 +333,12 @@
             font-weight: 600;
             transition: var(--transition-base);
         }
-        
+
         .view-match-btn:hover {
             background: var(--accent-hover);
             transform: scale(1.05);
         }
-        
+
         /* Empty State */
         .empty-state {
             grid-column: 1 / -1;
@@ -348,52 +348,52 @@
             border-radius: var(--radius-xl);
             border: 2px dashed var(--border);
         }
-        
+
         .empty-state-icon {
             font-size: 4rem;
             margin-bottom: 1.5rem;
             opacity: 0.5;
         }
-        
+
         .empty-state h3 {
             font-size: 1.5rem;
             color: var(--text-primary);
             margin-bottom: 0.5rem;
         }
-        
+
         .empty-state p {
             color: var(--text-secondary);
             margin-bottom: 1.5rem;
         }
-        
+
         /* Loading State */
         .loading-state {
             grid-column: 1 / -1;
             text-align: center;
             padding: 4rem 2rem;
         }
-        
+
         .loading-spinner {
             font-size: 3rem;
             color: var(--accent);
             margin-bottom: 1rem;
         }
-        
+
         @media (max-width: 768px) {
             .matches-grid {
                 grid-template-columns: 1fr;
             }
-            
+
             .tabs-modern {
                 flex-wrap: wrap;
                 justify-content: center;
             }
-            
+
             .tab-modern {
                 padding: 10px 18px;
                 font-size: 0.85rem;
             }
-            
+
             .live-hero h1 {
                 font-size: 1.75rem;
             }
@@ -412,7 +412,7 @@
                 </a>
                 <nav class="nav">
                     <a href="index.html" class="nav-link">Home</a>
-                    <a href="register.html" class="nav-link">Register Team</a>
+                    <a href="register-step1.html" class="nav-link">Register Team</a>
                     <a href="live_score.html" class="nav-link active">Live Matches</a>
                     <a href="achievements.html" class="nav-link">Achievements</a>
                     <a href="admin.html" class="nav-link nav-cta">🎮 Host Match</a>
@@ -423,8 +423,25 @@
 
     <section class="live-hero">
         <div class="container">
-            <h1>📺 Live Matches & Results</h1>
-            <p>Watch real-time scores and explore match history</p>
+            <h1>📺 Active Live Matches</h1>
+            <p>Real-time scores from ongoing matches</p>
+            <div id="refreshIndicator"
+                style="margin-top: 16px; font-size: 0.9rem; opacity: 0.9; display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;">
+                <span class="live-dot"
+                    style="width: 10px; height: 10px; background: #00ff88; border-radius: 50%; animation: pulse 1.5s ease-in-out infinite; display: inline-block;"></span>
+                <span style="margin-right: 5px;">Auto-refresh active</span>
+                <span id="lastUpdateTime" style="opacity: 0.7; margin-left: 5px;"></span>
+            </div>
+            <div id="debugStatus"
+                style="margin-top: 10px; font-size: 0.75rem; background: rgba(0,0,0,0.3); padding: 8px 16px; border-radius: 20px; font-family: monospace;">
+                <span id="apiStatus">Checking API...</span> | <span id="matchCount">0 matches</span>
+            </div>
+            <div style="margin-top: 15px;">
+                <button onclick="forceRefresh()"
+                    style="padding: 8px 20px; background: #fff; color: #1a1a2e; border: none; border-radius: 20px; font-weight: 600; cursor: pointer; font-size: 0.9rem;">
+                    <i class="fas fa-sync-alt"></i> Refresh Now
+                </button>
+            </div>
         </div>
     </section>
 
@@ -433,7 +450,8 @@
             <!-- Search Bar -->
             <div class="search-container">
                 <div class="search-bar-modern">
-                    <input type="text" id="searchInput" placeholder="Search matches by team name..." onkeyup="filterMatches()">
+                    <input type="text" id="searchInput" placeholder="Search matches by team name..."
+                        onkeyup="filterMatches()">
                     <button onclick="filterMatches()"><i class="fas fa-search"></i></button>
                 </div>
             </div>
@@ -447,10 +465,6 @@
                 <button class="tab-modern" onclick="showTab('completed')">
                     <i class="fas fa-check-circle"></i>
                     Completed
-                </button>
-                <button class="tab-modern" onclick="showTab('all')">
-                    <i class="fas fa-list"></i>
-                    All Matches
                 </button>
             </div>
 
@@ -473,16 +487,6 @@
                     </div>
                 </div>
             </div>
-
-            <!-- All Matches -->
-            <div id="allTab" class="tab-content">
-                <div id="allMatches" class="matches-grid">
-                    <div class="loading-state">
-                        <i class="fas fa-spinner fa-spin loading-spinner"></i>
-                        <p>Loading matches...</p>
-                    </div>
-                </div>
-            </div>
         </div>
     </section>
 
@@ -499,14 +503,15 @@
         </div>
     </footer>
 
-    <script src="cricket/js/config.js?v=2"></script>
-    <script src="cricket/js/auth.js"></script>
+    <script src="cricket/js/config.js"></script>
+
     <script>
         let allMatchesData = [];
+        let previousMatchesData = []; // Store previous state for comparison
+        let isFirstLoad = true; // Track first load
 
         document.addEventListener('DOMContentLoaded', () => {
-            if (typeof updateNavAuth === 'function') updateNavAuth();
-            loadMatches();
+            startPolling();
         });
 
         function showTab(tabName) {
@@ -517,74 +522,331 @@
             document.getElementById(`${tabName}Tab`).classList.add('active');
         }
 
-        async function loadMatches() {
+        let teamsData = {}; // Cache team data
+
+        async function loadMatches(isUpdate = false) {
             try {
-                const response = await fetch(`${API_BASE_URL}/api/matches`);
+                console.log(`[${new Date().toLocaleTimeString()}] Loading matches... isUpdate=${isUpdate}`);
+
+                // Fetch teams first to get team names (only on initial load)
+                if (Object.keys(teamsData).length === 0) {
+                    console.log('Fetching teams...');
+                    const teamsResponse = await fetch(`${API_BASE_URL}/api/teams`);
+                    console.log('Teams response status:', teamsResponse.status);
+                    if (teamsResponse.ok) {
+                        const teamsDataRaw = await teamsResponse.json();
+                        const teams = teamsDataRaw.teams || teamsDataRaw || [];
+                        console.log(`Loaded ${teams.length} teams`);
+                        // Build lookup map: team_id -> team name
+                        teams.forEach(team => {
+                            const tid = team.$id || team.id;
+                            if (tid) {
+                                teamsData[tid] = team.name || 'Unknown Team';
+                            }
+                        });
+                        console.log('Teams lookup ready');
+                    }
+                }
+
+                console.log('Fetching matches from:', `${API_BASE_URL}/api/matches`);
+                // Add cache-busting to ensure fresh data
+                const cacheBuster = Date.now();
+
+                // Fetch ALL matches (live + scheduled + completed) to ensure we get matches with scores
+                const response = await fetch(`${API_BASE_URL}/api/matches?cb=${cacheBuster}`, {
+                    headers: {
+                        'Cache-Control': 'no-cache',
+                        'Pragma': 'no-cache'
+                    }
+                });
+                console.log('Matches response status:', response.status);
+
+                // No need for separate completed call since we're fetching all
 
                 if (response.ok) {
-                    allMatchesData = await response.json();
+                    const data = await response.json();
+                    allMatchesData = data.matches || data;
+                    console.log(`Loaded ${allMatchesData.length} total matches from API`);
+
+                    // Log all loaded matches for debugging
+                    allMatchesData.forEach(match => {
+                        console.log(`[LOADED] Match ${match.$id || match.id}: ${match.team1_name || match.team1Name} vs ${match.team2_name || match.team2Name} | Status: ${match.status}`);
+                    });
+
+                    // Add team names to matches - prioritize existing data
+                    allMatchesData.forEach(match => {
+                        const t1id = match.team1Id || match.team1_id;
+                        const t2id = match.team2Id || match.team2_id;
+
+                        // Use team name from match data first, then lookup, then fallback
+                        // Check both team1_name and team1Name fields
+                        let t1Name = match.team1_name || match.team1Name;
+                        let t2Name = match.team2_name || match.team2Name;
+
+                        // If not in match data, look up in teams data
+                        if (!t1Name && t1id && teamsData[t1id]) {
+                            t1Name = teamsData[t1id];
+                        }
+                        if (!t2Name && t2id && teamsData[t2id]) {
+                            t2Name = teamsData[t2id];
+                        }
+
+                        // Use team1_name or team2_name from match object as last resort
+                        if (!t1Name && match.team1_name) {
+                            t1Name = match.team1_name;
+                        }
+                        if (!t2Name && match.team2_name) {
+                            t2Name = match.team2_name;
+                        }
+
+                        match.team1Name = t1Name || 'Team 1';
+                        match.team2Name = t2Name || 'Team 2';
+                    });
+
+                    // Fetch scores for all matches
+                    await fetchAllMatchScores();
+
                     renderMatches();
                 } else {
                     throw new Error('Failed to load');
                 }
             } catch (error) {
                 console.error('Error loading matches:', error);
-                showNoMatches();
+                // Update debug status on error
+                const apiStatusEl = document.getElementById('apiStatus');
+                if (apiStatusEl) {
+                    apiStatusEl.textContent = '❌ Error: ' + error.message;
+                    apiStatusEl.style.color = '#ff4444';
+                }
+                if (isFirstLoad) {
+                    showNoMatches();
+                }
             }
         }
 
+        async function fetchAllMatchScores() {
+            // Fetch scores for all matches (not just live ones)
+            // This ensures matches that have score data but wrong status still get displayed
+            const matchesToUpdate = allMatchesData.filter(m => m.status === 'live' || m.status === 'scheduled');
+
+            const scorePromises = matchesToUpdate.map(async (match) => {
+                const matchId = match.$id || match.id;
+                try {
+                    // Add cache-busting parameter to ensure fresh data
+                    const cacheBuster = Date.now();
+                    const scoreResponse = await fetch(`${API_BASE_URL}/api/matches/${matchId}/score?cb=${cacheBuster}`, {
+                        headers: {
+                            'Cache-Control': 'no-cache',
+                            'Pragma': 'no-cache'
+                        }
+                    });
+
+                    if (scoreResponse.ok) {
+                        const scoreData = await scoreResponse.json();
+                        if (scoreData.success && scoreData.score) {
+                            const score = scoreData.score;
+
+                            console.log(`[RAW SCORE DATA] Match ${matchId}:`, JSON.stringify(score, null, 2));
+
+                            // Properly map score fields to match object
+                            // Handle both old and new field naming conventions
+                            const oldT1 = match.team1_score;
+                            const oldT2 = match.team2_score;
+
+                            match.team1_score = score.team1_score ?? score.runs ?? match.team1_score ?? 0;
+                            match.team2_score = score.team2_score ?? match.team2_score ?? 0;
+                            match.wickets = score.wickets ?? match.wickets ?? 0;
+                            match.overs = score.overs ?? match.overs ?? '0.0';
+                            match.target = score.target ?? match.target ?? 0;
+                            match.innings = score.innings ?? match.innings ?? 1;
+                            match.extras = typeof score.extras === 'string' ? JSON.parse(score.extras) : (score.extras ?? match.extras ?? {});
+                            match.current_players = typeof score.current_players === 'string' ? JSON.parse(score.current_players) : (score.current_players ?? match.current_players ?? null);
+
+                            // Handle innings data for cricket
+                            if (score.innings1Score) {
+                                match.innings1Score = typeof score.innings1Score === 'string' ? JSON.parse(score.innings1Score) : score.innings1Score;
+                            }
+
+                            // Log the change
+                            if (oldT1 !== match.team1_score || oldT2 !== match.team2_score) {
+                                console.log(`[SCORE CHANGED] Match ${matchId}: T1=${oldT1}→${match.team1_score}, T2=${oldT2}→${match.team2_score}`);
+                            } else {
+                                console.log(`[SCORE SAME] Match ${matchId}: T1=${match.team1_score}, T2=${match.team2_score}`);
+                            }
+
+                            // Mark match as having active scoring
+                            match.hasActiveScoring = true;
+
+                            // If a scheduled match has score data, treat it as live
+                            if (match.status === 'scheduled' && (match.team1_score > 0 || match.team2_score > 0)) {
+                                console.log(`Match ${matchId} has score data but status is 'scheduled', treating as live`);
+                                match.status = 'live';
+                            }
+                        } else {
+                            console.log(`[SCORE] No score data for match ${matchId}`);
+                            match.hasActiveScoring = false;
+                        }
+                    }
+                } catch (error) {
+                    console.error(`[SCORE ERROR] Error fetching score for match ${matchId}:`, error);
+                    match.hasActiveScoring = false;
+                }
+            });
+
+            await Promise.all(scorePromises);
+        }
+
         function renderMatches() {
-            const liveMatches = allMatchesData.filter(m => m.status === 'live');
+            // Store previous data for comparison BEFORE filtering
+            const previousDataStr = JSON.stringify(allMatchesData);
+
+            // Filter matches based on status AND score data
+            // Show matches that are: live OR scheduled with scores OR completed recently
+            const liveMatches = allMatchesData.filter(m => {
+                // If status is live, show it
+                if (m.status === 'live') return true;
+
+                // If status is scheduled but has score data, show it as live
+                if (m.status === 'scheduled' && m.hasActiveScoring) {
+                    console.log(`[RENDER] Showing scheduled match ${m.$id || m.id} as live (has scores)`);
+                    return true;
+                }
+
+                return false;
+            });
+
             const completedMatches = allMatchesData.filter(m => m.status === 'completed');
 
-            document.getElementById('liveMatches').innerHTML = renderMatchCards(liveMatches, 'live');
-            document.getElementById('completedMatches').innerHTML = renderMatchCards(completedMatches, 'completed');
-            document.getElementById('allMatches').innerHTML = renderMatchCards(allMatchesData, 'all');
+            console.log(`[RENDER] Live: ${liveMatches.length}, Completed: ${completedMatches.length}, Total: ${allMatchesData.length}`);
+
+            // Log details of each match
+            allMatchesData.forEach(m => {
+                console.log(`[MATCH] ${m.$id || m.id}: status=${m.status}, T1=${m.team1_score || 0}, T2=${m.team2_score || 0}, hasScoring=${m.hasActiveScoring || false}`);
+            });
+
+            // Always render on first load OR when data changed significantly
+            const dataChanged = previousDataStr !== JSON.stringify(allMatchesData);
+
+            if (isFirstLoad || dataChanged) {
+                console.log('[RENDER] Full re-render due to:', isFirstLoad ? 'first load' : 'data changed');
+                // First load or data changed: render everything
+                document.getElementById('liveMatches').innerHTML = renderMatchCards(liveMatches, 'live');
+                document.getElementById('completedMatches').innerHTML = renderMatchCards(completedMatches, 'completed');
+                isFirstLoad = false;
+            } else {
+                // Subsequent updates: only update changed scores
+                console.log('[RENDER] Updating scores only');
+                updateMatchScoresOnly(liveMatches, 'live');
+                updateMatchScoresOnly(completedMatches, 'completed');
+            }
+
+            // Update previous matches data for next comparison
+            previousMatchesData = JSON.parse(JSON.stringify(allMatchesData));
+
+            // Update last refresh timestamp
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString();
+            const lastUpdateEl = document.getElementById('lastUpdateTime');
+            if (lastUpdateEl) {
+                lastUpdateEl.textContent = `(Updated: ${timeStr})`;
+            }
+
+            // Update debug status on success
+            const apiStatusEl = document.getElementById('apiStatus');
+            const matchCountEl = document.getElementById('matchCount');
+            if (apiStatusEl) {
+                apiStatusEl.textContent = 'API Connected';
+                apiStatusEl.style.color = '#00ff88';
+            }
+            if (matchCountEl) matchCountEl.textContent = `${liveMatches.length} live, ${completedMatches.length} completed`;
+        }
+
+        // Update only the score elements without re-rendering entire cards
+        function updateMatchScoresOnly(matches, type) {
+            const containerId = type === 'live' ? 'liveMatches' : 'completedMatches';
+            const container = document.getElementById(containerId);
+
+            if (!container || matches.length === 0) return;
+
+            matches.forEach(match => {
+                const matchId = match.$id || match.id;
+                const cardElement = document.querySelector(`[data-match-id="${matchId}"]`);
+                const scoreElement = cardElement ? cardElement.querySelector('.score-text') : null;
+                const prevMatch = previousMatchesData.find(m => (m.$id || m.id) === matchId);
+
+                if (scoreElement && cardElement) {
+                    const newScoreHtml = formatDetailedScore(match);
+                    const oldScoreHtml = scoreElement.innerHTML;
+
+                    // Check if score actually changed
+                    if (newScoreHtml !== oldScoreHtml) {
+                        console.log(`[SCORE UPDATE] Match ${matchId}: Score changed`);
+                        scoreElement.innerHTML = newScoreHtml;
+
+                        // Add visual feedback for update
+                        scoreElement.style.transform = 'scale(1.05)';
+                        scoreElement.style.transition = 'transform 0.2s ease';
+                        setTimeout(() => {
+                            scoreElement.style.transform = 'scale(1)';
+                        }, 200);
+
+                        // Flash the card to indicate update
+                        cardElement.style.boxShadow = '0 0 20px rgba(230, 57, 70, 0.5)';
+                        setTimeout(() => {
+                            cardElement.style.boxShadow = '';
+                        }, 500);
+                    }
+                }
+            });
         }
 
         function renderMatchCards(matches, type) {
             if (matches.length === 0) {
+                const isLive = type === 'live';
                 return `
           <div class="empty-state">
-            <div class="empty-state-icon">${type === 'live' ? '🏟️' : '📋'}</div>
-            <h3>${type === 'live' ? 'No Live Matches' : 'No Matches Found'}</h3>
-            <p>${type === 'live' ? 'Check back later for upcoming live matches' : 'Try adjusting your search criteria'}</p>
-            ${type === 'live' ? '<a href="admin.html" class="btn btn-primary">Host a Match</a>' : ''}
+            <div class="empty-state-icon">${isLive ? '🏏' : '📋'}</div>
+            <h3>${isLive ? 'No Active Live Matches' : 'No Matches Found'}</h3>
+            <p>${isLive ? 'Matches will appear here when admins or users start scoring. <br><strong>Auto-refresh is active</strong> - scores update automatically!' : 'Try adjusting your search criteria'}</p>
+            ${isLive ? '<a href="admin.html" class="btn btn-primary" style="margin-top: 1rem;"><i class="fas fa-play"></i> Host a Match</a>' : ''}
           </div>
         `;
             }
 
             return matches.map(match => `
-        <div class="match-card-enhanced ${match.status}" onclick="viewMatch('${match.id}')">
+        <div class="match-card-enhanced ${match.status}" onclick="viewMatch('${match.$id || match.id}')" data-match-id="${match.$id || match.id}">
           <div class="match-header-enhanced">
             <div class="match-badges-enhanced">
               <span class="badge-enhanced ${match.status === 'live' ? 'badge-live-enhanced' : 'badge-completed-enhanced'}">
-                ${match.status === 'live' ? 'Live' : 'Completed'}
+                ${match.status === 'live' ? 'Live' : 'Match Ended'}
               </span>
               <span class="badge-enhanced badge-sport-${match.sport}">${capitalize(match.sport)}</span>
             </div>
           </div>
           <div class="match-teams-enhanced">
             <div class="team-display">
-              <div class="team-logo">${getTeamEmoji(match.team1_name || match.team1)}</div>
-              <div class="team-name">${match.team1_name || match.team1}</div>
+              <div class="team-logo" style="font-weight: 700; font-size: 1.5rem; color: var(--accent);">${getTeamIcon(match.team1Name, match.sport)}</div>
+              <div class="team-name">${match.team1Name}</div>
             </div>
-            <div class="vs-divider">VS</div>
+            <div class="vs-divider" style="font-weight: 700; color: var(--text-secondary); margin: 0 10px;">VS</div>
             <div class="team-display">
-              <div class="team-logo">${getTeamEmoji(match.team2_name || match.team2)}</div>
-              <div class="team-name">${match.team2_name || match.team2}</div>
+              <div class="team-logo" style="font-weight: 700; font-size: 1.5rem; color: var(--accent);">${getTeamIcon(match.team2Name, match.sport)}</div>
+              <div class="team-name">${match.team2Name}</div>
             </div>
           </div>
           <div class="match-score-enhanced">
-            <div class="score-text ${match.status === 'live' ? 'live' : ''}">${formatScore(match)}</div>
+            <div class="score-text ${match.status === 'live' ? 'live' : ''}">${formatDetailedScore(match)}</div>
           </div>
           ${match.result ? `<div class="match-result-enhanced">${match.result}</div>` : ''}
+          ${match.hosted_by ? `<div style="text-align: center; padding: 8px; background: linear-gradient(135deg, rgba(230, 57, 70, 0.1) 0%, rgba(230, 57, 70, 0.05) 100%); border-radius: 8px; margin: 8px 0; font-size: 0.85rem; color: var(--accent);">
+            <i class="fas fa-user"></i> Hosted by: <strong>${match.hosted_by}</strong>
+          </div>` : ''}
           <div class="match-footer-enhanced">
             <div class="match-info-enhanced">
-              <i class="far fa-clock"></i> ${match.status === 'live' ? 'In Progress' : 'Match Ended'}
+              <i class="far fa-clock"></i> ${match.status === 'live' ? 'In Progress' : 'Result Declared'}
             </div>
             <div style="display: flex; gap: 8px;">
-              ${match.status === 'live' ? `<button class="btn btn-primary btn-sm" onclick="event.stopPropagation(); adminScoreMatch('${match.id}', '${match.sport}')" style="padding: 6px 12px; font-size: 0.8rem;"><i class="fas fa-edit"></i> Admin Score</button>` : ''}
+              ${match.status === 'live' ? '' : ''}
               <span class="view-match-btn">View Details <i class="fas fa-arrow-right" style="margin-left: 4px;"></i></span>
             </div>
           </div>
@@ -592,40 +854,103 @@
       `).join('');
         }
 
-        function getTeamEmoji(teamName) {
-            const emojis = ['🏏', '🏐', '🤼', '⚽', '🏀', '🏈', '⚾', '🎾'];
-            let hash = 0;
-            for (let i = 0; i < teamName.length; i++) {
-                hash = teamName.charCodeAt(i) + ((hash << 5) - hash);
+        function getTeamIcon(teamName, sport) {
+            // Use simple text/letters instead of emojis/icons for maximum compatibility
+            if (sport === 'cricket') return 'C';
+            if (sport === 'kabaddi') return 'K';
+            if (sport === 'volleyball') return 'V';
+
+            // If no team name, return generic T
+            if (!teamName || teamName === 'null' || teamName === 'undefined' || teamName === '') {
+                return 'T';
             }
-            return emojis[Math.abs(hash) % emojis.length];
+
+            // Return first letter of team name, uppercase
+            return String(teamName).charAt(0).toUpperCase();
         }
 
         function formatScore(match) {
+            // Helper to formatted score for non-live or simple display
             if (match.sport === 'cricket') {
-                if (match.status === 'live') {
-                    // Get cricket-specific scores
-                    const runs = match.runs || match.team1_score || 0;
-                    const wickets = match.wickets || 0;
-                    const overs = match.overs || '0.0';
-                    return `${runs}/${wickets} (${overs} ov)`;
-                }
-                return match.result || 'Match Completed';
+                const runs = match.team1_score || match.runs || 0;
+                const wickets = match.wickets || 0;
+                const overs = match.overs || '0.0';
+                return `${runs}/${wickets} (${overs} ov)`;
             } else if (match.sport === 'kabaddi') {
                 const t1Score = match.team1_score || 0;
                 const t2Score = match.team2_score || 0;
                 return `${t1Score} - ${t2Score}`;
             } else if (match.sport === 'volleyball') {
+                const t1Sets = match.team1_sets || 0;
+                const t2Sets = match.team2_sets || 0;
+                return `${t1Sets} - ${t2Sets} sets`;
+            } else {
+                return `${match.team1_score || 0} - ${match.team2_score || 0}`;
+            }
+        }
+
+        function formatDetailedScore(match) {
+            const team1Name = match.team1Name || 'Unknown Team';
+            const team2Name = match.team2Name || 'Unknown Team';
+
+            if (match.status !== 'live') {
+                if (match.result) return match.result;
+                return formatScore(match);
+            }
+
+            if (match.sport === 'cricket') {
+                // Get scores - use team1_score and team2_score directly
+                const t1Score = match.team1_score ?? 0;
+                const t2Score = match.team2_score ?? 0;
+                const wickets = match.wickets ?? 0;
+                const overs = match.overs ?? '0.0';
+
+                console.log(`[DISPLAY] ${team1Name}: ${t1Score} vs ${team2Name}: ${t2Score}`);
+
+                // Show both team scores clearly
+                return `
+                    <div style="display: flex; justify-content: center; align-items: center; gap: 20px;">
+                        <div style="text-align: center;">
+                            <div style="font-size: 0.8rem; opacity: 0.7;">${team1Name}</div>
+                            <div style="font-size: 1.5rem; font-weight: 700; color: #fff;">${t1Score}</div>
+                            ${match.wickets > 0 ? `<div style="font-size: 0.75rem; opacity: 0.6;">${wickets} wkts</div>` : ''}
+                        </div>
+                        <div style="font-size: 1.2rem; opacity: 0.5; font-weight: 700;">-</div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 0.8rem; opacity: 0.7;">${team2Name}</div>
+                            <div style="font-size: 1.5rem; font-weight: 700; color: #fff;">${t2Score}</div>
+                        </div>
+                    </div>
+                    ${overs !== '0.0' ? `<div style="font-size: 0.85rem; opacity: 0.7; margin-top: 4px;">${overs} overs</div>` : ''}
+                `;
+            } else if (match.sport === 'volleyball') {
                 const t1Score = match.team1_score || 0;
                 const t2Score = match.team2_score || 0;
                 const t1Sets = match.team1_sets || 0;
                 const t2Sets = match.team2_sets || 0;
-                if (match.status === 'completed') {
-                    return `${t1Sets} - ${t2Sets} sets`;
-                }
-                return `Set ${match.current_set || 1}: ${t1Score}-${t2Score}`;
+                const currentSet = match.current_set || 1;
+                // The team names are already defined at the top of the function
+                return `
+                    <div style="display: flex; flex-direction: column; gap: 4px;">
+                        <div style="font-size: 0.8rem; opacity: 0.7;">Set ${currentSet}</div>
+                        <div style="display: flex; justify-content: center; align-items: center; gap: 20px;">
+                            <div style="text-align: center;">
+                                <div style="font-size: 0.7rem; opacity: 0.6;">${team1Name}</div>
+                                <div style="font-size: 1.3rem; font-weight: 700;">${t1Score}</div>
+                            </div>
+                            <div style="font-size: 0.9rem; opacity: 0.5;">-</div>
+                            <div style="text-align: center;">
+                                <div style="font-size: 0.7rem; opacity: 0.6;">${team2Name}</div>
+                                <div style="font-size: 1.3rem; font-weight: 700;">${t2Score}</div>
+                            </div>
+                        </div>
+                        <div style="font-size: 0.75rem; opacity: 0.6;">Sets: ${t1Sets}-${t2Sets}</div>
+                    </div>
+                `;
             } else {
-                return `${match.team1_score || 0} - ${match.team2_score || 0}`;
+                const t1Score = match.team1_score || 0;
+                const t2Score = match.team2_score || 0;
+                return `${t1Score} - ${t2Score}`;
             }
         }
 
@@ -637,25 +962,7 @@
             window.location.href = `scoreboard.html?id=${matchId}`;
         }
 
-        function adminScoreMatch(matchId, sport) {
-            // Store match info in localStorage before redirecting
-            const match = allMatchesData.find(m => m.id === matchId);
-            if (match) {
-                localStorage.setItem('current_match_id', matchId);
-                localStorage.setItem('current_match_sport', sport);
-                localStorage.setItem('match_team1', JSON.stringify({
-                    id: match.team1_id || 'team1',
-                    name: match.team1_name || match.team1 || 'Team 1',
-                    icon: getTeamEmoji(match.team1_name || match.team1)
-                }));
-                localStorage.setItem('match_team2', JSON.stringify({
-                    id: match.team2_id || 'team2',
-                    name: match.team2_name || match.team2 || 'Team 2',
-                    icon: getTeamEmoji(match.team2_name || match.team2)
-                }));
-                window.location.href = `admin-scoring.html?id=${matchId}&sport=${sport}`;
-            }
-        }
+
 
         function filterMatches() {
             const query = document.getElementById('searchInput').value.toLowerCase();
@@ -675,7 +982,6 @@
 
             document.getElementById('liveMatches').innerHTML = renderMatchCards(liveFiltered, 'live');
             document.getElementById('completedMatches').innerHTML = renderMatchCards(completedFiltered, 'completed');
-            document.getElementById('allMatches').innerHTML = renderMatchCards(filtered, 'all');
         }
 
         function showNoMatches() {
@@ -684,20 +990,100 @@
           <div class="empty-state-icon">🏟️</div>
           <h3>No Matches Found</h3>
           <p>Be the first to host a match and get started!</p>
-          <a href="admin.html" class="btn btn-primary">Host a Match</a>
+
         </div>
       `;
             document.getElementById('liveMatches').innerHTML = noMatchesHtml;
             document.getElementById('completedMatches').innerHTML = noMatchesHtml;
-            document.getElementById('allMatches').innerHTML = noMatchesHtml;
         }
 
-        // Auto-refresh live matches every 30 seconds
-        setInterval(() => {
-            if (document.getElementById('liveTab').classList.contains('active')) {
-                loadMatches();
+        // Force refresh - clear cache and reload
+        async function forceRefresh() {
+            console.log('[FORCE REFRESH] Clearing cache and reloading...');
+
+            // Clear cached data
+            allMatchesData = [];
+            previousMatchesData = [];
+            teamsData = {};
+            isFirstLoad = true;
+
+            // Show loading state
+            document.getElementById('liveMatches').innerHTML = `
+                <div class="loading-state">
+                    <i class="fas fa-spinner fa-spin loading-spinner"></i>
+                    <p>Refreshing data...</p>
+                </div>
+            `;
+
+            // Reload all data
+            await loadMatches();
+
+            // Update timestamp
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString();
+            const lastUpdateEl = document.getElementById('lastUpdateTime');
+            if (lastUpdateEl) {
+                lastUpdateEl.textContent = `(Manual refresh: ${timeStr})`;
             }
-        }, 30000);
+
+            console.log('[FORCE REFRESH] Complete!');
+        }
+
+        // Test API connection on page load
+        async function testApiConnection() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/health`);
+                if (response.ok) {
+                    console.log('✅ API Connection: SUCCESS');
+                } else {
+                    console.error('❌ API Connection: FAILED - Status:', response.status);
+                }
+            } catch (error) {
+                console.error('❌ API Connection: ERROR -', error.message);
+            }
+        }
+
+        // Auto-refresh live matches
+        let pollInterval;
+        let isLoading = false;
+
+        function startPolling() {
+            // Test connection first
+            testApiConnection();
+
+            // Initial load
+            loadMatches();
+
+            // Poll every 3 seconds
+            pollInterval = setInterval(async () => {
+                const searchInput = document.getElementById('searchInput');
+                // Only poll if user is not actively searching/typing and not already loading
+                if (document.activeElement !== searchInput && !isLoading) {
+                    isLoading = true;
+                    try {
+                        await loadMatches(true); // true = isUpdate
+                    } catch (error) {
+                        console.error('Error during polling:', error);
+                    } finally {
+                        isLoading = false;
+                    }
+                }
+            }, 3000);
+        }
+
+        // Start polling when page loads
+        // Note: startPolling is called in DOMContentLoaded
+
+        // Stop polling when page is hidden to save resources
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                clearInterval(pollInterval);
+            } else {
+                // Restart polling when page becomes visible again
+                clearInterval(pollInterval);
+                startPolling();
+            }
+        });
     </script>
 </body>
 

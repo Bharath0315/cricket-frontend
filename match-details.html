@@ -22,7 +22,7 @@
         </div>
         <div class="nav-links">
           <a href="index.html">Home</a>
-          <a href="register.html">Register Team</a>
+          <a href="register-step1.html">Register Team</a>
           <a href="live_score.html" class="active">Live Matches</a>
           <a href="achievements.html">Achievements</a>
           <a href="admin.html">🎮 Host Match</a>
@@ -49,13 +49,13 @@
   </footer>
 
   <script src="cricket/js/config.js?v=2"></script>
-  <script src="cricket/js/auth.js"></script>
+
   <script>
     let matchId = '';
     let matchData = null;
 
     document.addEventListener('DOMContentLoaded', async () => {
-      if (typeof updateNavAuth === 'function') updateNavAuth();
+
 
       const params = new URLSearchParams(window.location.search);
       matchId = params.get('id');
